@@ -51,7 +51,7 @@
             this.sBtnOk.Size = new System.Drawing.Size(97, 29);
             this.sBtnOk.TabIndex = 5;
             this.sBtnOk.Text = "OK";
-            this.sBtnOk.Click += new System.EventHandler(this.sBtnOk_Click);
+            this.sBtnOk.Click += new System.EventHandler(this.SBtnOk_Click);
             // 
             // sBtnCancel
             // 
@@ -61,7 +61,7 @@
             this.sBtnCancel.Size = new System.Drawing.Size(94, 29);
             this.sBtnCancel.TabIndex = 6;
             this.sBtnCancel.Text = "Cancel";
-            this.sBtnCancel.Click += new System.EventHandler(this.sBtnCancel_Click);
+            this.sBtnCancel.Click += new System.EventHandler(this.SBtnCancel_Click);
             // 
             // AnalogyExcludeMessage
             // 

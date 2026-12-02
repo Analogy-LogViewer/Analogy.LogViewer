@@ -32,7 +32,7 @@ namespace Analogy.CommonControls.Tools
         {
             InitializeComponent();
             cancellationTokenSource = new CancellationTokenSource();
-            AfterSelect += this_AfterSelect;
+            AfterSelect += This_AfterSelect;
             DoubleClick += (s, e) =>
             {
                 if (SelectedNode != null)
@@ -40,8 +40,8 @@ namespace Analogy.CommonControls.Tools
                     Clipboard.SetText(SelectedNode.Text, TextDataFormat.UnicodeText);
                 }
             };
-            MouseDown += this_MouseDown;
-            expandAllMenuItem.Click += expandAllMenuItem_Click;
+            MouseDown += This_MouseDown;
+            expandAllMenuItem.Click += ExpandAllMenuItem_Click;
 
             LoadImageList();
         }
@@ -276,7 +276,7 @@ namespace Analogy.CommonControls.Tools
             });
             treeContextMenu.Name = "treeContextMenu";
             treeContextMenu.Size = new Size(147, 30);
-            treeContextMenu.Opening += new CancelEventHandler(treeContextMenu_Opening);
+            treeContextMenu.Opening += new CancelEventHandler(TreeContextMenu_Opening);
 
             //
             // expandAllMenuItem
@@ -312,7 +312,7 @@ namespace Analogy.CommonControls.Tools
             set => base.SelectedNode = value;
         }
 
-        private void this_AfterSelect(object sender, TreeViewEventArgs e)
+        private void This_AfterSelect(object sender, TreeViewEventArgs e)
         {
             // restore previous seelcted node text and store the next
             if (previouslySelectedNode != null)
@@ -326,7 +326,7 @@ namespace Analogy.CommonControls.Tools
             OnNodeChanged?.Invoke(this, e.Node.Text);
         }
 
-        private void this_MouseDown(object sender, MouseEventArgs e)
+        private void This_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
             {
@@ -338,7 +338,7 @@ namespace Analogy.CommonControls.Tools
             }
         }
 
-        private void treeContextMenu_Opening(object sender, CancelEventArgs e)
+        private void TreeContextMenu_Opening(object sender, CancelEventArgs e)
         {
             if (SelectedNode != null)
             {
@@ -347,7 +347,7 @@ namespace Analogy.CommonControls.Tools
             }
         }
 
-        private void expandAllMenuItem_Click(object sender, EventArgs e)
+        private void ExpandAllMenuItem_Click(object sender, EventArgs e)
         {
             if (SelectedNode != null)
             {

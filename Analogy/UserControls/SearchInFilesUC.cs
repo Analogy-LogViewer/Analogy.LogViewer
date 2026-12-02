@@ -14,7 +14,7 @@ namespace Analogy.UserControls
             InitializeComponent();
         }
 
-        private async void sBtnSearch_Click(object sender, EventArgs e)
+        private async void SBtnSearch_Click(object sender, EventArgs e)
         {
             sBtnSearch.Enabled = false;
             var files = _folderAndFileSystemUc1.GetSelectedFileNames();

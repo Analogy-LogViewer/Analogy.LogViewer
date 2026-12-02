@@ -130,7 +130,7 @@ namespace Analogy.UserControls
             panelChart.Controls.Clear();
             panelChart.Controls.Add(pieChart);
         }
-        private void cbeReleases_SelectedIndexChanged(object sender, EventArgs e)
+        private void CbeReleases_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbeReleases.SelectedIndex >= 0 && cbeReleases.SelectedIndex <= Releases.Count)
             {

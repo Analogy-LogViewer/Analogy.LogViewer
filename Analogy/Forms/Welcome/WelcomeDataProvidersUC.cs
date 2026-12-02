@@ -23,13 +23,13 @@ namespace Analogy.Forms.Welcome
             InitializeComponent();
         }
 
-        private void sbtnDataProvidersSettings_Click(object sender, EventArgs e)
+        private void SbtnDataProvidersSettings_Click(object sender, EventArgs e)
         {
             ApplicationSettingsForm user = new ApplicationSettingsForm(ApplicationSettingsSelectionType.DataProvidersSettings, Settings, FactoriesManager, FoldersAccess, UpdateManager);
             user.ShowDialog(this);
         }
 
-        private void hllcDataProviders_HyperlinkClick(object sender, DevExpress.Utils.HyperlinkClickEventArgs e)
+        private void HllcDataProviders_HyperlinkClick(object sender, DevExpress.Utils.HyperlinkClickEventArgs e)
         {
             ((HyperlinkLabelControl)sender).LinkVisited = true;
             Utils.OpenLink(e.Link);

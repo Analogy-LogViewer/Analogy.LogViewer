@@ -76,7 +76,7 @@
             this.sbtnCheck.Size = new System.Drawing.Size(127, 26);
             this.sbtnCheck.TabIndex = 1;
             this.sbtnCheck.Text = "Check Now";
-            this.sbtnCheck.Click += new System.EventHandler(this.sbtnCheckUpdate_Click);
+            this.sbtnCheck.Click += new System.EventHandler(this.SbtnCheckUpdate_Click);
             // 
             // richTextBoxRelease
             // 
@@ -109,7 +109,7 @@
             this.sbtnUpdateNow.TabIndex = 5;
             this.sbtnUpdateNow.Text = "Update Now";
             this.sbtnUpdateNow.Visible = false;
-            this.sbtnUpdateNow.Click += new System.EventHandler(this.sbtnUpdateNow_Click);
+            this.sbtnUpdateNow.Click += new System.EventHandler(this.SbtnUpdateNow_Click);
             // 
             // lblDisableUpdates
             // 

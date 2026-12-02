@@ -109,12 +109,12 @@ namespace Analogy.UserControls
             }
         }
 
-        private void bbtnClear_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BbtnClear_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             listBoxClearHistory.Items.Clear();
         }
 
-        private void bbtnHide_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BbtnHide_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (IsDisposed)
             {

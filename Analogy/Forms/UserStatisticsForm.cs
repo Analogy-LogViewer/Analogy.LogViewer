@@ -25,7 +25,7 @@ namespace Analogy.Forms
             tsUserStatistics.IsOn = Settings.EnableUserStatistics;
         }
 
-        private void tsUserStatistics_Toggled(object sender, EventArgs e)
+        private void TsUserStatistics_Toggled(object sender, EventArgs e)
         {
             EnableDisableUserStatistics(tsUserStatistics.IsOn);
             Settings.EnableUserStatistics = tsUserStatistics.IsOn;
@@ -47,7 +47,7 @@ namespace Analogy.Forms
             }
         }
 
-        private void btnClearStatistics_Click(object sender, EventArgs e)
+        private void BtnClearStatistics_Click(object sender, EventArgs e)
         {
             XtraMessageBox.AllowCustomLookAndFeel = true;
             var result = XtraMessageBox.Show("Clear statistics?", "Confirmation Required", MessageBoxButtons.YesNo);

@@ -54,7 +54,7 @@
             this.dateEdit1.Properties.Mask.UseMaskAsDisplayFormat = true;
             this.dateEdit1.Size = new System.Drawing.Size(374, 22);
             this.dateEdit1.TabIndex = 0;
-            this.dateEdit1.EditValueChanged += new System.EventHandler(this.dateEdit1_EditValueChanged);
+            this.dateEdit1.EditValueChanged += new System.EventHandler(this.DateEdit1_EditValueChanged);
             // 
             // labelControl1
             // 
@@ -93,7 +93,7 @@
             this.sbtnToUnix.Size = new System.Drawing.Size(83, 20);
             this.sbtnToUnix.TabIndex = 4;
             this.sbtnToUnix.Text = "To Unix";
-            this.sbtnToUnix.Click += new System.EventHandler(this.sbtnToUnix_Click);
+            this.sbtnToUnix.Click += new System.EventHandler(this.SbtnToUnix_Click);
             // 
             // sbtnFromUnix
             // 
@@ -103,7 +103,7 @@
             this.sbtnFromUnix.Size = new System.Drawing.Size(83, 20);
             this.sbtnFromUnix.TabIndex = 5;
             this.sbtnFromUnix.Text = "From Unix";
-            this.sbtnFromUnix.Click += new System.EventHandler(this.sbtnFromUnix_Click);
+            this.sbtnFromUnix.Click += new System.EventHandler(this.SbtnFromUnix_Click);
             // 
             // UnixTimeConverter
             // 

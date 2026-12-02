@@ -163,7 +163,7 @@
             this.bbtnClear.Id = 0;
             this.bbtnClear.Name = "bbtnClear";
             this.bbtnClear.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bbtnClear.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnClear_ItemClick);
+            this.bbtnClear.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnClear_ItemClick);
             // 
             // bbtnHide
             // 
@@ -172,7 +172,7 @@
             this.bbtnHide.Id = 1;
             this.bbtnHide.Name = "bbtnHide";
             this.bbtnHide.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bbtnHide.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnHide_ItemClick);
+            this.bbtnHide.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnHide_ItemClick);
             // 
             // barDockControlTop
             // 

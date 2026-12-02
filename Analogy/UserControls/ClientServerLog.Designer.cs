@@ -186,7 +186,7 @@
             this.bBtnAdd.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bBtnAdd.ImageOptions.LargeImage")));
             this.bBtnAdd.Name = "bBtnAdd";
             this.bBtnAdd.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnAdd.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnAdd_ItemClick);
+            this.bBtnAdd.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnAdd_ItemClick);
             // 
             // bBtnRemove
             // 
@@ -196,7 +196,7 @@
             this.bBtnRemove.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bBtnRemove.ImageOptions.LargeImage")));
             this.bBtnRemove.Name = "bBtnRemove";
             this.bBtnRemove.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnRemove.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnRemove_ItemClick);
+            this.bBtnRemove.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnRemove_ItemClick);
             // 
             // bar3
             // 
@@ -235,7 +235,7 @@
             this.bBtnOpenFolder.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bBtnOpenFolder.ImageOptions.LargeImage")));
             this.bBtnOpenFolder.Name = "bBtnOpenFolder";
             this.bBtnOpenFolder.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnOpenFolder.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnOpenFolder_ItemClick);
+            this.bBtnOpenFolder.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnOpenFolder_ItemClick);
             // 
             // bBtnRefresh
             // 
@@ -245,7 +245,7 @@
             this.bBtnRefresh.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bBtnRefresh.ImageOptions.LargeImage")));
             this.bBtnRefresh.Name = "bBtnRefresh";
             this.bBtnRefresh.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnRefresh.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnRefresh_ItemClick);
+            this.bBtnRefresh.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnRefresh_ItemClick);
             // 
             // bBtnDelete
             // 
@@ -256,7 +256,7 @@
             this.bBtnDelete.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bBtnDelete.ImageOptions.LargeImage")));
             this.bBtnDelete.Name = "bBtnDelete";
             this.bBtnDelete.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnDelete.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnDelete_ItemClick);
+            this.bBtnDelete.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnDelete_ItemClick);
             // 
             // standaloneBarDockControl2
             // 

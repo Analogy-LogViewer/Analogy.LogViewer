@@ -20,14 +20,14 @@ namespace Analogy.Forms
         {
             txtbMessage.Text = m.Text;
         }
-        private void sBtnOk_Click(object sender, EventArgs e)
+        private void SBtnOk_Click(object sender, EventArgs e)
         {
             MessageText = FilterCriteriaObject.EscapeLikeValue(txtbMessage.Text);
             DialogResult = DialogResult.OK;
             Close();
         }
 
-        private void sBtnCancel_Click(object sender, EventArgs e)
+        private void SBtnCancel_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
             Close();

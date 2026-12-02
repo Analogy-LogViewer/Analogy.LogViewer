@@ -105,7 +105,7 @@ namespace Analogy.CommonControls.UserControls
             gridControlGlobal.DataSource = items;
         }
 
-        private void sBtnAdd_Click(object sender, System.EventArgs e)
+        private void SBtnAdd_Click(object sender, System.EventArgs e)
         {
             if (Statistics == null)
             {
@@ -127,7 +127,7 @@ namespace Analogy.CommonControls.UserControls
             FreeTextPie.SetDataSources("Free Text", Statistics.CalculateTextStatistics());
         }
 
-        private void chklistItems_ItemCheck(object sender, DevExpress.XtraEditors.Controls.ItemCheckEventArgs e)
+        private void ChklistItems_ItemCheck(object sender, DevExpress.XtraEditors.Controls.ItemCheckEventArgs e)
         {
             if (Statistics == null)
             {
@@ -142,7 +142,7 @@ namespace Analogy.CommonControls.UserControls
             PopulateFreeText();
         }
 
-        private void logGridSource_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        private void LogGridSource_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
             if (e.FocusedRowHandle >= 0 && logGridSource.GetFocusedRow() is LogAnalyzerLogLevel logLevel)
             {
@@ -150,7 +150,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void gridModules_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        private void GridModules_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
             if (e.FocusedRowHandle >= 0 && gridModules.GetFocusedRow() is LogAnalyzerLogLevel logLevel)
             {
@@ -158,11 +158,11 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void gridViewGlobal_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        private void GridViewGlobal_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
         }
 
-        private void gridViewFreeText_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        private void GridViewFreeText_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
         }
     }

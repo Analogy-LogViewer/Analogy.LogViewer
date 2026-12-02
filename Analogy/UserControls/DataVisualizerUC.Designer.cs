@@ -115,7 +115,7 @@
             0});
             this.seRefreshInterval.Size = new System.Drawing.Size(110, 22);
             this.seRefreshInterval.TabIndex = 5;
-            this.seRefreshInterval.EditValueChanged += new System.EventHandler(this.seRefreshInterval_EditValueChanged);
+            this.seRefreshInterval.EditValueChanged += new System.EventHandler(this.SeRefreshInterval_EditValueChanged);
             // 
             // ceAutoRefresh
             // 
@@ -126,7 +126,7 @@
             this.ceAutoRefresh.Properties.Caption = "Auto Refresh (seconds):";
             this.ceAutoRefresh.Size = new System.Drawing.Size(167, 20);
             this.ceAutoRefresh.TabIndex = 4;
-            this.ceAutoRefresh.EditValueChanged += new System.EventHandler(this.ceAutoRefresh_EditValueChanged);
+            this.ceAutoRefresh.EditValueChanged += new System.EventHandler(this.CeAutoRefresh_EditValueChanged);
             // 
             // sBtnAdd
             // 
@@ -137,7 +137,7 @@
             this.sBtnAdd.Size = new System.Drawing.Size(85, 28);
             this.sBtnAdd.TabIndex = 3;
             this.sBtnAdd.Text = "Add";
-            this.sBtnAdd.Click += new System.EventHandler(this.sBtnAdd_Click);
+            this.sBtnAdd.Click += new System.EventHandler(this.SBtnAdd_Click);
             // 
             // chklistItems
             // 
@@ -149,7 +149,7 @@
             this.chklistItems.Name = "chklistItems";
             this.chklistItems.Size = new System.Drawing.Size(497, 93);
             this.chklistItems.TabIndex = 2;
-            this.chklistItems.ItemCheck += new DevExpress.XtraEditors.Controls.ItemCheckEventHandler(this.chklistItems_ItemCheck);
+            this.chklistItems.ItemCheck += new DevExpress.XtraEditors.Controls.ItemCheckEventHandler(this.ChklistItems_ItemCheck);
             // 
             // textEdit1
             // 
@@ -266,7 +266,7 @@
             // tmrPlotting
             // 
             this.tmrPlotting.Interval = 5000;
-            this.tmrPlotting.Tick += new System.EventHandler(this.tmrPlotting_Tick);
+            this.tmrPlotting.Tick += new System.EventHandler(this.TmrPlotting_Tick);
             // 
             // DataVisualizerUC
             // 

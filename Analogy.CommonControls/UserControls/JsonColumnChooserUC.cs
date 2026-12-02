@@ -39,14 +39,14 @@ namespace Analogy.CommonControls.UserControls
             comboBoxEdit1.EditValueChanged += LookUpEdit1_EditValueChanged;
         }
 
-        private void sbtnOK_Click(object sender, EventArgs e)
+        private void SbtnOK_Click(object sender, EventArgs e)
         {
             SelectionChanged?.Invoke(this, selection);
             PopupControlContainer control = this.Parent as PopupControlContainer;
             control?.HidePopup();
         }
 
-        private void sbtnCancel_Click(object sender, EventArgs e)
+        private void SbtnCancel_Click(object sender, EventArgs e)
         {
             SelectionChanged?.Invoke(this, "");
             PopupControlContainer control = this.Parent as PopupControlContainer;

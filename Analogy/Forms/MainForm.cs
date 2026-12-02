@@ -276,7 +276,7 @@ namespace Analogy.Forms
             {
                 ribbonControlMain.SelectPage(value);
             }
-            ribbonControlMain.SelectedPageChanging += ribbonControlMain_SelectedPageChanging;
+            ribbonControlMain.SelectedPageChanging += RibbonControlMain_SelectedPageChanging;
             if (AnalogyLogManager.Instance.HasErrorMessages || AnalogyLogManager.Instance.HasWarningMessages)
             {
                 btnErrors.Visibility = BarItemVisibility.Always;
@@ -716,7 +716,7 @@ namespace Analogy.Forms
             p.Show(this);
         }
 
-        private void bItemProcess_ItemClick(object sender, ItemClickEventArgs e)
+        private void BItemProcess_ItemClick(object sender, ItemClickEventArgs e)
         {
             OpenProcessForm();
         }
@@ -744,35 +744,35 @@ namespace Analogy.Forms
             }
         }
 
-        private void bbtnItemChangeLog_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnItemChangeLog_ItemClick(object sender, ItemClickEventArgs e)
         {
             var change = new ChangeLog();
             change.ShowDialog(this);
         }
 
-        private void bbtnItemHelp_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnItemHelp_ItemClick(object sender, ItemClickEventArgs e)
         {
             AnalogyAboutBox ab = new AnalogyAboutBox();
             ab.ShowDialog(this);
         }
 
-        private void bbtnItemSettings_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnItemSettings_ItemClick(object sender, ItemClickEventArgs e)
         {
             ApplicationSettingsForm user = new ApplicationSettingsForm(Settings, FactoriesManager, FoldersAccess, UpdateManager);
             user.ShowDialog(this);
         }
 
-        private void bbtnItemExit_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnItemExit_ItemClick(object sender, ItemClickEventArgs e)
         {
             preventExit = false;
             Close();
             Application.Exit();
         }
 
-        private void bBtnClientServer_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnClientServer_ItemClick(object sender, ItemClickEventArgs e)
         {
         }
-        private void bBtnCompareLogs_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnCompareLogs_ItemClick(object sender, ItemClickEventArgs e)
         {
         }
 
@@ -1406,12 +1406,12 @@ namespace Analogy.Forms
                     dockManager1.ActivePanel = page;
                     if (single is IAnalogySingleFileDataProvider fileProvider)
                     {
-                        await fileProvider.Process(cts.Token, offlineUC.Handler);
+                        await fileProvider.Process(offlineUC.Handler, cts.Token);
                     }
 
                     if (single is IAnalogySingleDataProvider singleProvider)
                     {
-                        await singleProvider.Execute(cts.Token, offlineUC.Handler);
+                        await singleProvider.Execute(offlineUC.Handler, cts.Token);
                     }
                 };
             }
@@ -2221,7 +2221,7 @@ namespace Analogy.Forms
             //    };
             //}
         }
-        private void xtcLogs_SelectedPageChanged(object sender, TabPageChangedEventArgs e)
+        private void XtcLogs_SelectedPageChanged(object sender, TabPageChangedEventArgs e)
         {
             if (e.Page?.Tag == null)
             {
@@ -2260,14 +2260,14 @@ namespace Analogy.Forms
             tmrStatusUpdates.Start();
         }
 
-        private void bbiFileCaching_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbiFileCaching_ItemClick(object sender, ItemClickEventArgs e)
         {
             Settings.EnableFileCaching = !Settings.EnableFileCaching;
             bbiFileCaching.Caption = "File caching is " + (Settings.EnableFileCaching ? "on" : "off");
             bbiFileCaching.Appearance.BackColor = Settings.EnableFileCaching ? Color.LightGreen : Color.Empty;
         }
 
-        private void bBtnItemExportSettings_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnItemExportSettings_ItemClick(object sender, ItemClickEventArgs e)
         {
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
@@ -2284,7 +2284,7 @@ namespace Analogy.Forms
                     }
                     catch (Exception exception)
                     {
-                        AnalogyLogManager.Instance.LogError("Error during export settings: " + e, nameof(bBtnItemExportSettings_ItemClick));
+                        AnalogyLogManager.Instance.LogError("Error during export settings: " + e, nameof(BBtnItemExportSettings_ItemClick));
                         XtraMessageBox.Show("Error exporting settings: " + exception.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
@@ -2292,7 +2292,7 @@ namespace Analogy.Forms
             }
         }
 
-        private void bBtnItemImportSettings_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnItemImportSettings_ItemClick(object sender, ItemClickEventArgs e)
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
@@ -2313,12 +2313,12 @@ namespace Analogy.Forms
             }
         }
 
-        private void btnErrors_ItemClick(object sender, ItemClickEventArgs e)
+        private void BtnErrors_ItemClick(object sender, ItemClickEventArgs e)
         {
             AnalogyLogManager.Instance.Show(this);
         }
 
-        private void ribbonControlMain_SelectedPageChanging(object sender, RibbonPageChangingEventArgs e)
+        private void RibbonControlMain_SelectedPageChanging(object sender, RibbonPageChangingEventArgs e)
         {
             if (Mapping.ContainsValue(e.Page))
             {
@@ -2327,17 +2327,17 @@ namespace Analogy.Forms
             }
         }
 
-        private void bbtnDebugLog_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnDebugLog_ItemClick(object sender, ItemClickEventArgs e)
         {
             AnalogyLogManager.Instance.Show(this);
         }
 
-        private void bbtnStar_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnStar_ItemClick(object sender, ItemClickEventArgs e)
         {
             Utils.OpenLink("https://github.com/Analogy-LogViewer/Analogy.LogViewer");
         }
 
-        private void bbtnUpdates_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnUpdates_ItemClick(object sender, ItemClickEventArgs e)
         {
             OpenUpdateWindow();
         }
@@ -2348,12 +2348,12 @@ namespace Analogy.Forms
             update.Show(this);
         }
 
-        private void bbtnDataProvidersUpdates_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnDataProvidersUpdates_ItemClick(object sender, ItemClickEventArgs e)
         {
             OpenDataProvidersUpdateWindow();
         }
 
-        private void bbiUserStatistics_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbiUserStatistics_ItemClick(object sender, ItemClickEventArgs e)
         {
             var user = new UserStatisticsForm(Settings);
             user.ShowDialog(this);
@@ -2364,7 +2364,7 @@ namespace Analogy.Forms
             update.Show(this);
         }
 
-        private void bbiDownloadStatistics_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbiDownloadStatistics_ItemClick(object sender, ItemClickEventArgs e)
         {
             AnalogyAboutBox ab = new AnalogyAboutBox(2);
             ab.ShowDialog(this);
@@ -2373,21 +2373,29 @@ namespace Analogy.Forms
         private void TabbedView1_DocumentDeactivated(object sender, DevExpress.XtraBars.Docking2010.Views.DocumentEventArgs e)
         {
             if (e.Document is { Control: DockPanel { Controls.Count: > 0 } pnl })
+            {
                 if (pnl.Controls[0] is ControlContainer { Controls.Count: > 0 } cc)
+                {
                     if (cc.Controls[0] is IUserControlWithUCLogs logUc)
                     {
                         logUc.HideSecondaryWindow();
                     }
+                }
+            }
         }
 
         private void TabbedView1_DocumentActivated(object sender, DevExpress.XtraBars.Docking2010.Views.DocumentEventArgs e)
         {
             if (e.Document is { Control: DockPanel { Controls.Count: > 0 } pnl })
+            {
                 if (pnl.Controls[0] is ControlContainer { Controls.Count: > 0 } cc)
+                {
                     if (cc.Controls[0] is IUserControlWithUCLogs logUc)
                     {
                         logUc.ShowSecondaryWindow();
                     }
+                }
+            }
         }
     }
 }

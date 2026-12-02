@@ -59,7 +59,7 @@
             this.sbtnInit.Size = new System.Drawing.Size(163, 40);
             this.sbtnInit.TabIndex = 1;
             this.sbtnInit.Text = "initialize Component";
-            this.sbtnInit.Click += new System.EventHandler(this.sbtnInit_Click);
+            this.sbtnInit.Click += new System.EventHandler(this.SbtnInit_Click);
             // 
             // cbShares
             // 
@@ -103,7 +103,7 @@
             this.sBtnSend.Size = new System.Drawing.Size(163, 40);
             this.sBtnSend.TabIndex = 2;
             this.sBtnSend.Text = "Send all messages";
-            this.sBtnSend.Click += new System.EventHandler(this.sBtnSend_Click);
+            this.sBtnSend.Click += new System.EventHandler(this.SBtnSend_Click);
             // 
             // AnalogyOTAForm
             // 

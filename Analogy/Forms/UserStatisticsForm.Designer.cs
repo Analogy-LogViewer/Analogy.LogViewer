@@ -90,7 +90,7 @@ namespace Analogy.Forms
             this.btnClearStatistics.Size = new System.Drawing.Size(96, 33);
             this.btnClearStatistics.TabIndex = 0;
             this.btnClearStatistics.Text = "Clear";
-            this.btnClearStatistics.Click += new System.EventHandler(this.btnClearStatistics_Click);
+            this.btnClearStatistics.Click += new System.EventHandler(this.BtnClearStatistics_Click);
             // 
             // tsUserStatistics
             // 
@@ -102,7 +102,7 @@ namespace Analogy.Forms
             this.tsUserStatistics.Properties.OnText = "User Statistics are enabled";
             this.tsUserStatistics.Size = new System.Drawing.Size(800, 28);
             this.tsUserStatistics.TabIndex = 4;
-            this.tsUserStatistics.Toggled += new System.EventHandler(this.tsUserStatistics_Toggled);
+            this.tsUserStatistics.Toggled += new System.EventHandler(this.TsUserStatistics_Toggled);
             // 
             // UserStatisticsForm
             // 

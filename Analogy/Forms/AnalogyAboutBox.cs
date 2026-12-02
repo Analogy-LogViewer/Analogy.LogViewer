@@ -114,12 +114,12 @@ namespace Analogy.Forms
 
         #endregion
 
-        private void btnOK_Click(object sender, EventArgs e)
+        private void BtnOK_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        private async void sbtnFetchReleases_Click(object sender, EventArgs e)
+        private async void SbtnFetchReleases_Click(object sender, EventArgs e)
         {
             IReadOnlyList<Release>? releases = await Utils.GetReleases();
             if (releases == null)
@@ -139,7 +139,7 @@ namespace Analogy.Forms
             if (SelectedTab > 0)
             {
                 xtraTabControl1.SelectedTabPageIndex = SelectedTab;
-                sbtnFetchReleases_Click(sender, e);
+                SbtnFetchReleases_Click(sender, e);
             }
         }
     }

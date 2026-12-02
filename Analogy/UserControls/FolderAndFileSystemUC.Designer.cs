@@ -148,7 +148,7 @@
             this.bBtnOpen.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bBtnOpen.ImageOptions.LargeImage")));
             this.bBtnOpen.Name = "bBtnOpen";
             this.bBtnOpen.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnOpen.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnOpen_ItemClick);
+            this.bBtnOpen.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnOpen_ItemClick);
             // 
             // bar2
             // 

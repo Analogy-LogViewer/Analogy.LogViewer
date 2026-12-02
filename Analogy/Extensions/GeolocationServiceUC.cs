@@ -26,7 +26,7 @@ namespace Analogy.Extensions
             InitializeComponent();
         }
 
-        private async void sbtnQuery_Click(object sender, EventArgs e)
+        private async void SbtnQuery_Click(object sender, EventArgs e)
         {
             if (Results.TryGetValue(textEdit1.Text, out var location))
             {

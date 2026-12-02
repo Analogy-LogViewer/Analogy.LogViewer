@@ -63,7 +63,7 @@ namespace Analogy.CommonControls.Forms
             }
         }
 
-        private async void sbtnInit_Click(object sender, EventArgs e)
+        private async void SbtnInit_Click(object sender, EventArgs e)
         {
             if (cbShares.SelectedItem == null || !(cbShares.SelectedItem is ComboboxItem item))
             {
@@ -75,7 +75,7 @@ namespace Analogy.CommonControls.Forms
             sBtnSend.Enabled = true;
         }
 
-        private void sBtnSend_Click(object sender, EventArgs e)
+        private void SBtnSend_Click(object sender, EventArgs e)
         {
             if (rbList.Checked)
             {

@@ -55,7 +55,7 @@ namespace Analogy.DataProviders
 
         public override string? OptionalTitle { get; set; } = "Analogy Built-In Offline Readers";
 
-        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, CancellationToken token, ILogMessageCreatedHandler messagesHandler)
+        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, ILogMessageCreatedHandler messagesHandler, CancellationToken token)
         {
             if (fileName.EndsWith(".axml", StringComparison.InvariantCultureIgnoreCase))
             {

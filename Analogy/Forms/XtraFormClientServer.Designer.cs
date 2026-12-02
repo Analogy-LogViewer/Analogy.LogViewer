@@ -46,7 +46,7 @@
             this.sBtnAdd.Size = new System.Drawing.Size(163, 58);
             this.sBtnAdd.TabIndex = 0;
             this.sBtnAdd.Text = "Add";
-            this.sBtnAdd.Click += new System.EventHandler(this.sBtnAdd_Click);
+            this.sBtnAdd.Click += new System.EventHandler(this.SBtnAdd_Click);
             // 
             // lblPath
             // 
@@ -70,7 +70,7 @@
             this.sBtnTest.Size = new System.Drawing.Size(163, 58);
             this.sBtnTest.TabIndex = 6;
             this.sBtnTest.Text = "Test";
-            this.sBtnTest.Click += new System.EventHandler(this.sBtnTest_Click);
+            this.sBtnTest.Click += new System.EventHandler(this.SBtnTest_Click);
             // 
             // rBtnNetwork
             // 
@@ -81,7 +81,7 @@
             this.rBtnNetwork.TabIndex = 9;
             this.rBtnNetwork.Text = "Network Path";
             this.rBtnNetwork.UseVisualStyleBackColor = true;
-            this.rBtnNetwork.CheckedChanged += new System.EventHandler(this.radioButtons_CheckedChanged);
+            this.rBtnNetwork.CheckedChanged += new System.EventHandler(this.RadioButtons_CheckedChanged);
             // 
             // rBtnLocal
             // 
@@ -92,7 +92,7 @@
             this.rBtnLocal.TabIndex = 10;
             this.rBtnLocal.Text = "Local Folder";
             this.rBtnLocal.UseVisualStyleBackColor = true;
-            this.rBtnLocal.CheckedChanged += new System.EventHandler(this.radioButtons_CheckedChanged);
+            this.rBtnLocal.CheckedChanged += new System.EventHandler(this.RadioButtons_CheckedChanged);
             // 
             // txtDisplayName
             // 

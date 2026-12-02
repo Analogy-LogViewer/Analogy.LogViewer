@@ -235,7 +235,8 @@ dotnet_naming_style.begins_with_i.required_prefix = I
 dotnet_naming_style.begins_with_i.required_suffix = 
 dotnet_naming_style.begins_with_i.word_separator = 
 dotnet_naming_style.begins_with_i.capitalization = pascal_case
-dotnet_diagnostic.SA1101.severity = silent
+dotnet_diagnostic.SA0001.severity = silent
+dotnet_diagnostic.SA1101.severity = none
 dotnet_diagnostic.SA1513.severity = silent
 dotnet_diagnostic.SA1600.severity = suggestion
 dotnet_diagnostic.SA1508.severity = error
@@ -301,4 +302,14 @@ dotnet_style_require_accessibility_modifiers = for_non_interface_members:silent
 dotnet_code_quality_unused_parameters = all:suggestion
 dotnet_diagnostic.CA2200.severity = error
 dotnet_diagnostic.CA1012.severity = error
+
+# --- Native AOT / Dynamic Code Rules (IL3XXX) ---
+# Calling members marked with RequiresDynamicCode (e.g., MakeGenericType, Emit)
+dotnet_diagnostic.IL3050.severity = error
+# Accessing Assembly.Location or similar APIs that break in single-file/AOT
+dotnet_diagnostic.IL3000.severity = error
+dotnet_diagnostic.IL3001.severity = error
+# Calling P/Invokes with complex structures requiring dynamic marshaling stub generation
+dotnet_diagnostic.IL3051.severity = error
+dotnet_diagnostic.IL3052.severity = error
 dotnet_style_namespace_match_folder = true:suggestion

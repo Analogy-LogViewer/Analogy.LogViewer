@@ -19,7 +19,7 @@ namespace Analogy.UserControls
             _fileSystemUcFileSystem1.FolderChanged += (s, e) => FolderChanged?.Invoke(this, new FolderSelectionEventArgs(e.SelectedFolderPath));
         }
 
-        private async void txtbFolder_KeyUp(object sender, KeyEventArgs e)
+        private async void TxtbFolder_KeyUp(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter && Directory.Exists(txtbFolder.Text))
             {
@@ -50,7 +50,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private async void btnOpenFolder_Click(object sender, EventArgs e)
+        private async void BtnOpenFolder_Click(object sender, EventArgs e)
         {
             var folderBrowserDialog1 = new XtraFolderBrowserDialog();
             folderBrowserDialog1.SelectedPath = SelectedPath;
@@ -85,7 +85,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void sbtnRecent_MouseUp(object sender, MouseEventArgs e)
+        private void SbtnRecent_MouseUp(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {

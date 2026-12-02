@@ -31,9 +31,9 @@ jobs:
 
     # Install the .NET Core workload
     - name: Install .NET Core
-      uses: actions/setup-dotnet@v6
+      uses: actions/setup-dotnet@v6.1.0
       with:
-        dotnet-version: 10.0.x
+        dotnet-version: 11.0.x
 
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
     - name: Add msbuild to PATH
@@ -43,18 +43,12 @@ jobs:
       run: dotnet publish ./Analogy/Analogy.csproj -c=Release /p:Platform=x64 --framework net48 --runtime win-x64
       env:
         Configuration: ${{ matrix.configuration }}
-    # Publish the application NET8
-    - name: Publish the application NET8
-      run: dotnet publish ./Analogy/Analogy.csproj -c=Release /p:Platform=x64 --framework net8.0-windows --runtime win-x64
+    # Publish the application NET11
+    - name: Publish the application NET11
+      run: dotnet publish ./Analogy/Analogy.csproj -c=Release /p:Platform=x64 --framework net11.0-windows --runtime win-x64
       env:
         Configuration: ${{ matrix.configuration }}
  
-    # Publish the application NET9
-    - name: Publish the application NET9
-      run: dotnet publish ./Analogy/Analogy.csproj -c=Release /p:Platform=x64 --framework net9.0-windows --runtime win-x64
-      env:
-        Configuration: ${{ matrix.configuration }}
-
     # Publish the application NET10
     - name: Publish the application NET10
       run: dotnet publish ./Analogy/Analogy.csproj -c=Release /p:Platform=x64 --framework net10.0-windows --runtime win-x64
@@ -71,17 +65,11 @@ jobs:
        name: net48_${{ matrix.configuration }}
        path: ./Analogy/bin/x64/Release/net48/win-x64/publish
     # Publish Artifacts 
-    - name: 'Publish Artifacts NET8'
+    - name: 'Publish Artifacts NET11'
       uses: actions/upload-artifact@v7.0.2
       with:
-       name: net8.0-windows_${{ matrix.configuration }}
-       path: ./Analogy/bin/x64/Release/net8.0-windows/win-x64/publish
-    # Publish Artifacts 
-    - name: 'Publish Artifacts NET9'
-      uses: actions/upload-artifact@v7.0.2
-      with:
-       name: net9.0-windows_${{ matrix.configuration }}
-       path: ./Analogy/bin/x64/Release/net9.0-windows/win-x64/publish
+       name: net11.0-windows_${{ matrix.configuration }}
+       path: ./Analogy/bin/x64/Release/net11.0-windows/win-x64/publish
     # Publish Artifacts 
     - name: 'Publish Artifacts NET10'
       uses: actions/upload-artifact@v7.0.2

@@ -89,8 +89,8 @@ namespace DevExpress.Sync
             foreach (string fullPath in files)
             {
                 var file = Path.GetFileName(fullPath);
-                file = file.Replace("v25.1", "v25.2");
-                var targetFullPath = fullPath.Replace("v25.1", "v25.2");
+                file = file.Replace("v25.2", "v26.1");
+                var targetFullPath = fullPath.Replace("v25.2", "v26.1");
 
                 if (isNet)
                 {

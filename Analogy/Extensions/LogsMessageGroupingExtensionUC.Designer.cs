@@ -182,7 +182,7 @@ namespace Analogy.Extensions
             this.sBtnGroup.Size = new System.Drawing.Size(83, 23);
             this.sBtnGroup.TabIndex = 20;
             this.sBtnGroup.Text = "Group";
-            this.sBtnGroup.Click += new System.EventHandler(this.sBtnGroup_Click);
+            this.sBtnGroup.Click += new System.EventHandler(this.SBtnGroup_Click);
             // 
             // nudGroupBychars
             // 
@@ -206,7 +206,7 @@ namespace Analogy.Extensions
             0,
             0,
             0});
-            this.nudGroupBychars.ValueChanged += new System.EventHandler(this.nudGroupBychars_ValueChanged);
+            this.nudGroupBychars.ValueChanged += new System.EventHandler(this.NudGroupBychars_ValueChanged);
             // 
             // rbGroupByTextLength
             // 
@@ -230,7 +230,7 @@ namespace Analogy.Extensions
             this.sBtnLength.Size = new System.Drawing.Size(83, 23);
             this.sBtnLength.TabIndex = 19;
             this.sBtnLength.Text = "Set Length";
-            this.sBtnLength.Click += new System.EventHandler(this.sBtnLength_Click);
+            this.sBtnLength.Click += new System.EventHandler(this.SBtnLength_Click);
             // 
             // txtbGroupByChars
             // 
@@ -240,7 +240,7 @@ namespace Analogy.Extensions
             this.txtbGroupByChars.Name = "txtbGroupByChars";
             this.txtbGroupByChars.Size = new System.Drawing.Size(250, 22);
             this.txtbGroupByChars.TabIndex = 21;
-            this.txtbGroupByChars.EditValueChanged += new System.EventHandler(this.txtbGroupByChars_EditValueChanged);
+            this.txtbGroupByChars.EditValueChanged += new System.EventHandler(this.TxtbGroupByChars_EditValueChanged);
             // 
             // rbGroupByText
             // 

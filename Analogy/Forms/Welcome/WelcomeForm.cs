@@ -91,42 +91,42 @@ namespace Analogy.Forms
             await FactoriesManager.AddExternalDataSources();
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.General);
         }
-        private void aceGeneral_Click(object sender, EventArgs e)
+        private void AceGeneral_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.General);
         }
 
-        private void aceTheme_Click(object sender, EventArgs e)
+        private void AceTheme_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.Theme);
         }
 
-        private void aceDataProviders_Click(object sender, EventArgs e)
+        private void AceDataProviders_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.DataProvides);
         }
 
-        private void aceExtensions_Click(object sender, EventArgs e)
+        private void AceExtensions_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.Extensions);
         }
 
-        private void aceGlobalTools_Click(object sender, EventArgs e)
+        private void AceGlobalTools_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.GlobalTools);
         }
 
-        private void aceWhatIsNew_Click(object sender, EventArgs e)
+        private void AceWhatIsNew_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.WhatIsNew);
         }
 
-        private void aceShareAndSupport_Click(object sender, EventArgs e)
+        private void AceShareAndSupport_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.ShareAndSupport);
         }
 
-        private void aceFeedback_Click(object sender, EventArgs e)
+        private void AceFeedback_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationWelcomeSelectionType.Feedback);
         }

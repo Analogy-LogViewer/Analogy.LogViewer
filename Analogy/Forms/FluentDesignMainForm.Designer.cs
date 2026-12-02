@@ -486,7 +486,7 @@ namespace Analogy
             this.bbiDownloadStatistics.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bbiDownloadStatistics.ImageOptions.Image")));
             this.bbiDownloadStatistics.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbiDownloadStatistics.ImageOptions.LargeImage")));
             this.bbiDownloadStatistics.Name = "bbiDownloadStatistics";
-            this.bbiDownloadStatistics.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiDownloadStatistics_ItemClick);
+            this.bbiDownloadStatistics.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbiDownloadStatistics_ItemClick);
             // 
             // bbtnItemHelp
             // 

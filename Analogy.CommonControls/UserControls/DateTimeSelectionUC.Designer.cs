@@ -51,7 +51,7 @@ namespace Analogy.UserControls
             this.sbtnOK.Size = new System.Drawing.Size(49, 21);
             this.sbtnOK.TabIndex = 2;
             this.sbtnOK.Text = "OK";
-            this.sbtnOK.Click += new System.EventHandler(this.sbtnOK_Click);
+            this.sbtnOK.Click += new System.EventHandler(this.SbtnOK_Click);
             // 
             // comboBoxEdit1
             // 

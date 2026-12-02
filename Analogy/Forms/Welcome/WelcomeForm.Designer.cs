@@ -80,7 +80,7 @@
             this.aceGeneral.Name = "aceGeneral";
             this.aceGeneral.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceGeneral.Text = "General";
-            this.aceGeneral.Click += new System.EventHandler(this.aceGeneral_Click);
+            this.aceGeneral.Click += new System.EventHandler(this.AceGeneral_Click);
             // 
             // aceDataProviders
             // 
@@ -88,7 +88,7 @@
             this.aceDataProviders.Name = "aceDataProviders";
             this.aceDataProviders.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceDataProviders.Text = "Data Providers";
-            this.aceDataProviders.Click += new System.EventHandler(this.aceDataProviders_Click);
+            this.aceDataProviders.Click += new System.EventHandler(this.AceDataProviders_Click);
             // 
             // aceTheme
             // 
@@ -96,7 +96,7 @@
             this.aceTheme.Name = "aceTheme";
             this.aceTheme.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceTheme.Text = "Theme";
-            this.aceTheme.Click += new System.EventHandler(this.aceTheme_Click);
+            this.aceTheme.Click += new System.EventHandler(this.AceTheme_Click);
             // 
             // aceExtensions
             // 
@@ -104,7 +104,7 @@
             this.aceExtensions.Name = "aceExtensions";
             this.aceExtensions.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceExtensions.Text = "Extensions";
-            this.aceExtensions.Click += new System.EventHandler(this.aceExtensions_Click);
+            this.aceExtensions.Click += new System.EventHandler(this.AceExtensions_Click);
             // 
             // aceGlobalTools
             // 
@@ -112,7 +112,7 @@
             this.aceGlobalTools.Name = "aceGlobalTools";
             this.aceGlobalTools.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceGlobalTools.Text = "Global Tools";
-            this.aceGlobalTools.Click += new System.EventHandler(this.aceGlobalTools_Click);
+            this.aceGlobalTools.Click += new System.EventHandler(this.AceGlobalTools_Click);
             // 
             // aceWhatIsNew
             // 
@@ -120,7 +120,7 @@
             this.aceWhatIsNew.Name = "aceWhatIsNew";
             this.aceWhatIsNew.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceWhatIsNew.Text = "What\'s New";
-            this.aceWhatIsNew.Click += new System.EventHandler(this.aceWhatIsNew_Click);
+            this.aceWhatIsNew.Click += new System.EventHandler(this.AceWhatIsNew_Click);
             // 
             // aceShareAndSupport
             // 
@@ -128,7 +128,7 @@
             this.aceShareAndSupport.Name = "aceShareAndSupport";
             this.aceShareAndSupport.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceShareAndSupport.Text = "Share and support";
-            this.aceShareAndSupport.Click += new System.EventHandler(this.aceShareAndSupport_Click);
+            this.aceShareAndSupport.Click += new System.EventHandler(this.AceShareAndSupport_Click);
             // 
             // aceFeedback
             // 
@@ -136,7 +136,7 @@
             this.aceFeedback.Name = "aceFeedback";
             this.aceFeedback.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceFeedback.Text = "Gives Feedback";
-            this.aceFeedback.Click += new System.EventHandler(this.aceFeedback_Click);
+            this.aceFeedback.Click += new System.EventHandler(this.AceFeedback_Click);
             // 
             // fluentDesignFormControl1
             // 

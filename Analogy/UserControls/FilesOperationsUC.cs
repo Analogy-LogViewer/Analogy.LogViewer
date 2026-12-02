@@ -191,7 +191,7 @@ namespace Analogy.UserControls
 
         public List<IAnalogyLogMessage> GetMessages() => Messages.Select(m => m.Item2).ToList();
 
-        private void sBtnAbort_Click(object sender, EventArgs e)
+        private void SBtnAbort_Click(object sender, EventArgs e)
         {
             Aborted = true;
             sBtnAbort.Enabled = false;

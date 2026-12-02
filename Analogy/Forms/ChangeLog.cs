@@ -11,7 +11,7 @@ namespace Analogy.Forms
             InitializeComponent();
         }
 
-        private void sBtnOk_Click(object sender, EventArgs e)
+        private void SBtnOk_Click(object sender, EventArgs e)
         {
             Close();
         }

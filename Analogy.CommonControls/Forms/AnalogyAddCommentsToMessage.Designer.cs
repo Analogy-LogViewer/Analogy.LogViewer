@@ -50,7 +50,7 @@
             this.sBtnOk.Size = new System.Drawing.Size(97, 29);
             this.sBtnOk.TabIndex = 5;
             this.sBtnOk.Text = "OK";
-            this.sBtnOk.Click += new System.EventHandler(this.sBtnOk_Click);
+            this.sBtnOk.Click += new System.EventHandler(this.SBtnOk_Click);
             // 
             // sBtnCancel
             // 
@@ -60,7 +60,7 @@
             this.sBtnCancel.Size = new System.Drawing.Size(94, 29);
             this.sBtnCancel.TabIndex = 6;
             this.sBtnCancel.Text = "Cancel";
-            this.sBtnCancel.Click += new System.EventHandler(this.sBtnCancel_Click);
+            this.sBtnCancel.Click += new System.EventHandler(this.SBtnCancel_Click);
             // 
             // memoText
             // 
@@ -106,7 +106,7 @@
             this.btnFull.Size = new System.Drawing.Size(83, 61);
             this.btnFull.TabIndex = 55;
             this.btnFull.Text = "Full details";
-            this.btnFull.Click += new System.EventHandler(this.btnFull_Click);
+            this.btnFull.Click += new System.EventHandler(this.BtnFull_Click);
             // 
             // memoNoteKey
             // 
@@ -125,7 +125,7 @@
             this.btnAddNote.Size = new System.Drawing.Size(97, 29);
             this.btnAddNote.TabIndex = 57;
             this.btnAddNote.Text = "Add note";
-            this.btnAddNote.Click += new System.EventHandler(this.btnAddNote_Click);
+            this.btnAddNote.Click += new System.EventHandler(this.BtnAddNote_Click);
             // 
             // AnalogyAddCommentsToMessage
             // 

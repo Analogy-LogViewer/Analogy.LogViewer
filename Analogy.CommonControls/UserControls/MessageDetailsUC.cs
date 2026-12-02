@@ -122,7 +122,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void btnNext_Click(object sender, EventArgs e)
+        private void BtnNext_Click(object sender, EventArgs e)
         {
             LoadNextMessage();
         }
@@ -147,7 +147,7 @@ namespace Analogy.CommonControls.UserControls
             Message = Messages[Messages.IndexOf(Message) + 1];
             await LoadMessage();
         }
-        private void btnPrev_Click(object sender, EventArgs e)
+        private void BtnPrev_Click(object sender, EventArgs e)
         {
             LoadPreviousMessage();
         }

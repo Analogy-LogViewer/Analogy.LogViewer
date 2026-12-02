@@ -27,7 +27,7 @@ namespace Analogy.UserControls
             treeList1.DataSource = new object();
         }
 
-        private void treeList1_CustomDrawNodeCell(object sender, DevExpress.XtraTreeList.CustomDrawNodeCellEventArgs e)
+        private void TreeList1_CustomDrawNodeCell(object sender, DevExpress.XtraTreeList.CustomDrawNodeCellEventArgs e)
         {
             if (e.Column == this.colSize)
             {
@@ -60,7 +60,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void treeList1_GetStateImage(object sender, DevExpress.XtraTreeList.GetStateImageEventArgs e)
+        private void TreeList1_GetStateImage(object sender, DevExpress.XtraTreeList.GetStateImageEventArgs e)
         {
             if (e.Node.GetDisplayText("Type") == "Folder")
             {
@@ -76,7 +76,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void treeList1_VirtualTreeGetCellValue(object sender, DevExpress.XtraTreeList.VirtualTreeGetCellValueInfo e)
+        private void TreeList1_VirtualTreeGetCellValue(object sender, DevExpress.XtraTreeList.VirtualTreeGetCellValueInfo e)
         {
             DirectoryInfo di = new DirectoryInfo((string)e.Node);
             if (e.Column == colName)
@@ -151,7 +151,7 @@ namespace Analogy.UserControls
             return false;
         }
 
-        private void treeList1_VirtualTreeGetChildNodes(object sender, DevExpress.XtraTreeList.VirtualTreeGetChildNodesInfo e)
+        private void TreeList1_VirtualTreeGetChildNodes(object sender, DevExpress.XtraTreeList.VirtualTreeGetChildNodesInfo e)
         {
             Cursor current = Cursor.Current;
             Cursor.Current = Cursors.WaitCursor;
@@ -190,7 +190,7 @@ namespace Analogy.UserControls
             Cursor.Current = current;
         }
 
-        private void treeList1_SelectionChanged(object sender, EventArgs e)
+        private void TreeList1_SelectionChanged(object sender, EventArgs e)
         {
         }
 
@@ -201,7 +201,7 @@ namespace Analogy.UserControls
             treeList1.DataSource = new object();
         }
 
-        private void treeList1_FocusedNodeChanged(object sender, DevExpress.XtraTreeList.FocusedNodeChangedEventArgs e)
+        private void TreeList1_FocusedNodeChanged(object sender, DevExpress.XtraTreeList.FocusedNodeChangedEventArgs e)
         {
             if (e.Node == null)
             {

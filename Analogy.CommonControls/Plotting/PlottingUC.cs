@@ -188,23 +188,23 @@ namespace Analogy.CommonControls.Plotting
             Plotter.OnNewPointsData -= Plotter_OnNewPointsData;
         }
 
-        private void rbChartType_SelectedIndexChanged(object sender, System.EventArgs e)
+        private void RbChartType_SelectedIndexChanged(object sender, System.EventArgs e)
         {
             PlotState.ChartType = rbChartType.SelectedIndex;
             SetChartType();
         }
 
-        private void nudWindow_EditValueChanged(object sender, System.EventArgs e)
+        private void NudWindow_EditValueChanged(object sender, System.EventArgs e)
         {
             Manager.SetDataWindow((int)nudWindow.Value);
         }
 
-        private void nudRefreshInterval_EditValueChanged(object sender, System.EventArgs e)
+        private void NudRefreshInterval_EditValueChanged(object sender, System.EventArgs e)
         {
             Manager.SetRefreshInterval((float)nudRefreshInterval.Value);
         }
 
-        private void sbtnSaveChart_Click(object sender, System.EventArgs e)
+        private void SbtnSaveChart_Click(object sender, System.EventArgs e)
         {
             using (SaveFileDialog saveFileDialog = new SaveFileDialog { Filter = "png file|*.png|jpeg file|*.jpeg" })
             {
@@ -241,7 +241,7 @@ namespace Analogy.CommonControls.Plotting
             chart.ExportToImage(fileName, format);
         }
 
-        private void sbtnCopyChart_Click(object sender, EventArgs e)
+        private void SbtnCopyChart_Click(object sender, EventArgs e)
         {
             Image image = GetChartImage(chartControl1, ImageFormat.Png);
             Clipboard.SetImage(image);
@@ -263,13 +263,13 @@ namespace Analogy.CommonControls.Plotting
             return image;
         }
 
-        private void ceShowLegend_CheckedChanged(object sender, EventArgs e)
+        private void CeShowLegend_CheckedChanged(object sender, EventArgs e)
         {
             PlotState.ShowLegend = ceShowLegend.Checked;
             chartControl1.Legend.Visibility = ceShowLegend.Checked ? DefaultBoolean.True : DefaultBoolean.False;
         }
 
-        private void ceShowHideAll_CheckedChanged(object sender, EventArgs e)
+        private void CeShowHideAll_CheckedChanged(object sender, EventArgs e)
         {
             PlotState.ShowAll = ceShowHideAll.Checked;
             foreach (Series s in chartControl1.Series)
@@ -292,7 +292,7 @@ namespace Analogy.CommonControls.Plotting
             }
         }
 
-        private void cePoints_CheckedChanged(object sender, EventArgs e)
+        private void CePoints_CheckedChanged(object sender, EventArgs e)
         {
             foreach (Series s in chartControl1.Series)
             {

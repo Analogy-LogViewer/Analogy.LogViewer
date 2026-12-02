@@ -114,7 +114,7 @@
             superToolTip1.Items.Add(toolTipItem1);
             this.btnNext.SuperTip = superToolTip1;
             this.btnNext.TabIndex = 38;
-            this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
+            this.btnNext.Click += new System.EventHandler(this.BtnNext_Click);
             // 
             // btnPrev
             // 
@@ -127,7 +127,7 @@
             superToolTip2.Items.Add(toolTipItem2);
             this.btnPrev.SuperTip = superToolTip2;
             this.btnPrev.TabIndex = 39;
-            this.btnPrev.Click += new System.EventHandler(this.btnPrev_Click);
+            this.btnPrev.Click += new System.EventHandler(this.BtnPrev_Click);
             // 
             // simpleButton1
             // 

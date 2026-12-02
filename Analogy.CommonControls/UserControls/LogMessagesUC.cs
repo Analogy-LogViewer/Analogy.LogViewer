@@ -468,7 +468,7 @@ namespace Analogy.CommonControls.UserControls
                 wsLogs.ApplyWorkspace(fileName);
             }
         }
-        private void rgSearchMode_SelectedIndexChanged(object s, EventArgs e)
+        private void RgSearchMode_SelectedIndexChanged(object s, EventArgs e)
         {
             Settings.BuiltInSearchPanelMode = ceFilterPanelSearch.CheckState == CheckState.Checked ? BuiltInSearchPanelMode.Search : BuiltInSearchPanelMode.Filter;
             logGrid.OptionsFind.Behavior = Settings.BuiltInSearchPanelMode == BuiltInSearchPanelMode.Search
@@ -493,7 +493,7 @@ namespace Analogy.CommonControls.UserControls
 
             FilterCriteria filter = new(includeTexts);
             ClearLogs(true);
-            await (DataProvider as IAnalogyProviderSidePagingProvider).FetchMessages(0, 10, filter, CancellationToken.None, this);
+            await (DataProvider as IAnalogyProviderSidePagingProvider).FetchMessages(0, 10, filter, this, CancellationToken.None);
         }
 
         private void SetupEventsHandlers()
@@ -682,7 +682,7 @@ namespace Analogy.CommonControls.UserControls
                    logGrid.ActiveFilter.Add(filter);
                }
            };
-            bbiIncludeMessage.ItemClick += tsmiInclude_Click;
+            bbiIncludeMessage.ItemClick += TsmiInclude_Click;
             bbiIncludeSource.ItemClick += (s, e) =>
             {
                 (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
@@ -735,18 +735,18 @@ namespace Analogy.CommonControls.UserControls
                     Bookmarks.Show();
                 }
             };
-            bbiDiffTime.ItemClick += tsmiTimeDiff_Click;
-            bbiIncreaseFontSize.ItemClick += tsmiIncreaseFont_Click;
-            bbiDecreaseFontSize.ItemClick += tsmiDecreaseFont_Click;
-            bbiSaveLayout.ItemClick += tsmiSaveLayout_Click;
-            bbiExcludeModule.ItemClick += tsmiExcludeModule_Click;
-            bbiExcludeSource.ItemClick += tsmiExcludeSource_Click;
-            bbiExcludeMessage.ItemClick += tsmiExclude_Click;
-            bbiAddNoteToMessage.ItemClick += tsmiAddCommentToMessage_Click;
-            bbiCopyAllMessages.ItemClick += tsmiCopyMessages_Click;
-            bbiCopyMessage.ItemClick += tsmiCopy_Click;
-            bbiDatetiemFilterTo.ItemClick += tsmiDateFilterOlder_Click;
-            bbiDatetiemFilterFrom.ItemClick += tsmiDateFilterNewer_Click;
+            bbiDiffTime.ItemClick += TsmiTimeDiff_Click;
+            bbiIncreaseFontSize.ItemClick += TsmiIncreaseFont_Click;
+            bbiDecreaseFontSize.ItemClick += TsmiDecreaseFont_Click;
+            bbiSaveLayout.ItemClick += TsmiSaveLayout_Click;
+            bbiExcludeModule.ItemClick += TsmiExcludeModule_Click;
+            bbiExcludeSource.ItemClick += TsmiExcludeSource_Click;
+            bbiExcludeMessage.ItemClick += TsmiExclude_Click;
+            bbiAddNoteToMessage.ItemClick += TsmiAddCommentToMessage_Click;
+            bbiCopyAllMessages.ItemClick += TsmiCopyMessages_Click;
+            bbiCopyMessage.ItemClick += TsmiCopy_Click;
+            bbiDatetiemFilterTo.ItemClick += TsmiDateFilterOlder_Click;
+            bbiDatetiemFilterFrom.ItemClick += TsmiDateFilterNewer_Click;
             btsiInlineJsonViewer.CheckedChanged += (s, e) =>
             {
                 Settings.InlineJsonViewer = btsiInlineJsonViewer.Checked;
@@ -944,11 +944,11 @@ namespace Analogy.CommonControls.UserControls
             logGrid.CustomSummaryCalculate += LogGrid_CustomSummaryCalculate;
             logGrid.CustomDrawRowIndicator += LogGrid_CustomDrawRowIndicator;
             logGrid.SelectionChanged += LogGridView_SelectionChanged;
-            logGrid.FocusedRowChanged += logGrid_FocusedRowChanged;
+            logGrid.FocusedRowChanged += LogGrid_FocusedRowChanged;
             logGrid.ColumnPositionChanged += LogGrid_ColumnPositionChanged;
             #endregion
-            ceFilterPanelFilter.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
-            ceFilterPanelSearch.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
+            ceFilterPanelFilter.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
+            ceFilterPanelSearch.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
             clbInclude.ItemCheck += async (_, _) => await FilterHasChanged();
             clbExclude.ItemCheck += async (_, _) => await FilterHasChanged();
             deNewerThanFilter.EditValueChanged += async (s, e) =>
@@ -1321,21 +1321,21 @@ namespace Analogy.CommonControls.UserControls
             }
             if (e.Control && e.KeyCode == Keys.F)
             {
-                ceFilterPanelFilter.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
                 ToggleSearch();
                 ceFilterPanelSearch.CheckState = CheckState.Checked;
-                ceFilterPanelFilter.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
             }
             if (e.Alt && e.KeyCode == Keys.F)
             {
-                ceFilterPanelFilter.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
                 ToggleFilter();
                 ceFilterPanelFilter.CheckState = CheckState.Checked;
-                ceFilterPanelFilter.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
             }
 
             if ((e.Alt && e.KeyCode == Keys.E) || (e.Alt && e.KeyCode == Keys.W))
@@ -1387,22 +1387,22 @@ namespace Analogy.CommonControls.UserControls
 
             if (e.Control && e.KeyCode == Keys.F)
             {
-                ceFilterPanelFilter.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
                 ToggleSearch();
                 ceFilterPanelSearch.CheckState = CheckState.Checked;
-                ceFilterPanelFilter.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
                 return true;
             }
             if (e.Alt && e.KeyCode == Keys.F)
             {
-                ceFilterPanelFilter.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged -= rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged -= RgSearchMode_SelectedIndexChanged;
                 ToggleFilter();
                 ceFilterPanelFilter.CheckState = CheckState.Checked;
-                ceFilterPanelFilter.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
-                ceFilterPanelSearch.CheckStateChanged += rgSearchMode_SelectedIndexChanged;
+                ceFilterPanelFilter.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
+                ceFilterPanelSearch.CheckStateChanged += RgSearchMode_SelectedIndexChanged;
                 return true;
             }
 
@@ -1634,7 +1634,7 @@ namespace Analogy.CommonControls.UserControls
 
         #region UI events
 
-        private void tsmiCopy_Click(object sender, EventArgs e)
+        private void TsmiCopy_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage m, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (m != null)
@@ -1643,7 +1643,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void tsmiEmail_Click(object sender, EventArgs e)
+        private void TsmiEmail_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (message == null)
@@ -1684,7 +1684,7 @@ namespace Analogy.CommonControls.UserControls
             await RefreshData(filterToken);
         }
 
-        private async void tsmiExclude_Click(object sender, EventArgs e)
+        private async void TsmiExclude_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (message == null)
@@ -1704,7 +1704,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private async void tsmiInclude_Click(object sender, EventArgs e)
+        private async void TsmiInclude_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (message == null)
@@ -2200,7 +2200,7 @@ namespace Analogy.CommonControls.UserControls
                             _filterCriteria.Levels =
                             [
                                 AnalogyLogLevel.Trace,
-                                AnalogyLogLevel.Unknown
+                                AnalogyLogLevel.Unknown,
                             ];
                         }
                     }
@@ -2219,7 +2219,7 @@ namespace Analogy.CommonControls.UserControls
                             _filterCriteria.Levels =
                             [
                                 AnalogyLogLevel.Error, AnalogyLogLevel.Critical,
-                                AnalogyLogLevel.Unknown
+                                AnalogyLogLevel.Unknown,
                             ];
                         }
                     }
@@ -2237,7 +2237,7 @@ namespace Analogy.CommonControls.UserControls
                             _filterCriteria.Levels =
                             [
                                 AnalogyLogLevel.Warning,
-                                AnalogyLogLevel.Unknown
+                                AnalogyLogLevel.Unknown,
                             ];
                         }
                     }
@@ -2255,7 +2255,7 @@ namespace Analogy.CommonControls.UserControls
                             _filterCriteria.Levels =
                             [
                                 AnalogyLogLevel.Debug,
-                                AnalogyLogLevel.Unknown
+                                AnalogyLogLevel.Unknown,
                             ];
                         }
                     }
@@ -2273,7 +2273,7 @@ namespace Analogy.CommonControls.UserControls
                             _filterCriteria.Levels =
                             [
                                 AnalogyLogLevel.Verbose,
-                                AnalogyLogLevel.Unknown
+                                AnalogyLogLevel.Unknown,
                             ];
                         }
                     }
@@ -2562,7 +2562,7 @@ namespace Analogy.CommonControls.UserControls
 
         #region Log grid Event Handlers
 
-        private void logGrid_Click(object sender, EventArgs e)
+        private void LogGrid_Click(object sender, EventArgs e)
         {
             if (!(e is DXMouseEventArgs args))
             {
@@ -2803,7 +2803,7 @@ namespace Analogy.CommonControls.UserControls
 
         #endregion
 
-        private void tmrNewData_Tick(object sender, EventArgs e)
+        private void TmrNewData_Tick(object sender, EventArgs e)
         {
             if (NewDataExist)
             {
@@ -2881,14 +2881,14 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private async void txtbHighlight_KeyUp(object sender, KeyEventArgs e)
+        private async void TxtbHighlight_KeyUp(object sender, KeyEventArgs e)
         {
             chkbHighlight.Checked = !string.IsNullOrEmpty(txtbHighlight.Text);
             HighlightRows.Clear();
             await FilterHasChanged();
         }
 
-        private void tsmiExcludeSource_Click(object sender, EventArgs e)
+        private void TsmiExcludeSource_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (!string.IsNullOrEmpty(message?.Source))
@@ -2897,7 +2897,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void tsmiExcludeModule_Click(object sender, EventArgs e)
+        private void TsmiExcludeModule_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (!string.IsNullOrEmpty(message?.Module))
@@ -2906,7 +2906,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void tsmiTimeDiff_Click(object sender, EventArgs e)
+        private void TsmiTimeDiff_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (message != null)
@@ -2937,13 +2937,13 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void btswitchExpand_CheckedChanged(object sender, ItemClickEventArgs e)
+        private void BtswitchExpand_CheckedChanged(object sender, ItemClickEventArgs e)
         {
             Settings.ShowMessageDetails = btswitchMessageDetails.Checked;
             dockPanelMessageInfo.Visibility = btswitchMessageDetails.Checked ? DockVisibility.Visible : DockVisibility.Hidden;
         }
 
-        private void btswitchRefreshLog_CheckedChanged(object sender, ItemClickEventArgs e)
+        private void BtswitchRefreshLog_CheckedChanged(object sender, ItemClickEventArgs e)
         {
             _realtimeUpdate = btswitchRefreshLog.Checked;
             AcceptChanges(false);
@@ -2951,7 +2951,7 @@ namespace Analogy.CommonControls.UserControls
             //btswitchRefreshLog.Caption = _realtimeUpdate ? "Refresh log:" : "Paused:";
         }
 
-        private void bBtnSaveLog_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnSaveLog_ItemClick(object sender, ItemClickEventArgs e)
         {
             var messages = Messages;
             SaveMessagesToLog(FileDataProvider, messages);
@@ -2994,7 +2994,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private async void bBtnImport_ItemClick(object sender, ItemClickEventArgs e)
+        private async void BBtnImport_ItemClick(object sender, ItemClickEventArgs e)
         {
             if (FileDataProvider != null)
             {
@@ -3019,12 +3019,12 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void bBtnClearLog_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnClearLog_ItemClick(object sender, ItemClickEventArgs e)
         {
             ClearLogs(true);
         }
 
-        private async void sBtnMostCommon_Click(object sender, EventArgs e)
+        private async void SBtnMostCommon_Click(object sender, EventArgs e)
         {
             List<string> items;
 
@@ -3041,30 +3041,30 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private async void chkLstLogLevel_SelectedIndexChanged(object sender, EventArgs e)
+        private async void ChkLstLogLevel_SelectedIndexChanged(object sender, EventArgs e)
         {
             await FilterHasChanged();
         }
 
-        private async void chkLstLogLevel_ItemCheck(object sender, DevExpress.XtraEditors.Controls.ItemCheckEventArgs e)
+        private async void ChkLstLogLevel_ItemCheck(object sender, DevExpress.XtraEditors.Controls.ItemCheckEventArgs e)
         {
             await FilterHasChanged();
         }
 
-        private void bBtnCopyButtom_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnCopyButtom_ItemClick(object sender, ItemClickEventArgs e)
         {
             Clipboard.SetText(recMessageDetails.Text);
         }
 
-        private void bBtnButtomExpand_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnButtomExpand_ItemClick(object sender, ItemClickEventArgs e)
         {
         }
-        private void barToggleSwitchItem1_CheckedChanged(object sender, ItemClickEventArgs e)
+        private void BarToggleSwitchItem1_CheckedChanged(object sender, ItemClickEventArgs e)
         {
             dockPanelFiltering.Visible = !btSwitchExpandButtomMessage.Checked;
         }
 
-        private void tsmiSaveLayout_Click(object sender, EventArgs e)
+        private void TsmiSaveLayout_Click(object sender, EventArgs e)
         {
             SaveGridLayout();
         }
@@ -3141,28 +3141,28 @@ namespace Analogy.CommonControls.UserControls
             return messages;
         }
 
-        private void tsmiCopyMessages_Click(object sender, EventArgs e)
+        private void TsmiCopyMessages_Click(object sender, EventArgs e)
         {
             var messages = Messages;
             string all = string.Join(Environment.NewLine, messages.Select(m => $"{m.Date.ToString()}: {m.Text}"));
             Clipboard.SetText(all);
         }
-        private void btsAutoScrollToBottom_CheckedChanged(object sender, ItemClickEventArgs e)
+        private void BtsAutoScrollToBottom_CheckedChanged(object sender, ItemClickEventArgs e)
         {
             Settings.AutoScrollToLastMessage = btsAutoScrollToBottom.Checked;
         }
 
-        private void sbtnPageFirst_Click(object sender, EventArgs e)
+        private void SbtnPageFirst_Click(object sender, EventArgs e)
         {
             UpdatePage(PagingManager.FirstPage());
         }
 
-        private void sbtnPagePrevious_Click(object sender, EventArgs e)
+        private void SbtnPagePrevious_Click(object sender, EventArgs e)
         {
             UpdatePage(PagingManager.PrevPage().Data);
         }
 
-        private void sBtnPageNext_Click(object sender, EventArgs e)
+        private void SBtnPageNext_Click(object sender, EventArgs e)
         {
             if (PageNumber == TotalPages)
             {
@@ -3172,12 +3172,12 @@ namespace Analogy.CommonControls.UserControls
             UpdatePage(PagingManager.NextPage().Data);
         }
 
-        private void sBtnLastPage_Click(object sender, EventArgs e)
+        private void SBtnLastPage_Click(object sender, EventArgs e)
         {
             UpdatePage(PagingManager.LastPage());
         }
 
-        private void bBtnExportExcel_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnExportExcel_ItemClick(object sender, ItemClickEventArgs e)
         {
             var count = LogGrid.RowCount;
 
@@ -3213,7 +3213,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void bBtnExportCSV_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnExportCSV_ItemClick(object sender, ItemClickEventArgs e)
         {
             SaveFileDialog saveFileDialog = new();
             saveFileDialog.Filter = "Comma Separated File (*.csv)|*.csv";
@@ -3225,7 +3225,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void bBtnExportHtml_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnExportHtml_ItemClick(object sender, ItemClickEventArgs e)
         {
             SaveFileDialog saveFileDialog = new();
             saveFileDialog.Filter = "HTML File (*.html)|*.html";
@@ -3250,7 +3250,7 @@ namespace Analogy.CommonControls.UserControls
                     MessageBoxIcon.Error);
             }
         }
-        private void bBtnUndockView_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnUndockView_ItemClick(object sender, ItemClickEventArgs e)
         {
             var msg = Messages;
             if (!msg.Any())
@@ -3279,13 +3279,13 @@ namespace Analogy.CommonControls.UserControls
             grid.Show(this);
         }
 
-        private void bBtnSaveEntireLog_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnSaveEntireLog_ItemClick(object sender, ItemClickEventArgs e)
         {
             var messages = PagingManager.GetAllMessages();
             SaveMessagesToLog(FileDataProvider, messages);
         }
 
-        private async void logGrid_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
+        private async void LogGrid_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
         {
             int row = e.FocusedRowHandle;
 
@@ -3317,14 +3317,14 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void tsmiIncreaseFont_Click(object sender, EventArgs e)
+        private void TsmiIncreaseFont_Click(object sender, EventArgs e)
         {
             var fontSize = Settings.FontSettings.GridFontSize = LogGrid.Appearance.Row.Font.Size + 2;
             LogGrid.Appearance.Row.Font = new Font(LogGrid.Appearance.Row.Font.Name, fontSize);
             SaveGridLayout();
         }
 
-        private void tsmiDecreaseFont_Click(object sender, EventArgs e)
+        private void TsmiDecreaseFont_Click(object sender, EventArgs e)
         {
             if (LogGrid.Appearance.Row.Font.Size < 5)
             {
@@ -3338,19 +3338,19 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void bBtnDataVisualizer_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnDataVisualizer_ItemClick(object sender, ItemClickEventArgs e)
         {
             frmDataVisualizer = new DataVisualizerForm(Settings, () => Messages, Logger);
             frmDataVisualizer.Show(this);
         }
 
-        private void bbiScreenshot_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbiScreenshot_ItemClick(object sender, ItemClickEventArgs e)
         {
-            Bitmap image = takeComponentScreenShot(gridControl);
+            Bitmap image = TakeComponentScreenShot(gridControl);
             Clipboard.SetImage(image);
             MessageBox.Show("Screenshot of messages was copied to clipboard.", "Image was taken", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        private static Bitmap takeComponentScreenShot(Control control)
+        private static Bitmap TakeComponentScreenShot(Control control)
         {
             // find absolute position of the control in the screen.
             Control ctrl = control;
@@ -3382,7 +3382,7 @@ namespace Analogy.CommonControls.UserControls
             SaveMessagesToLog(AnalogyOfflineDataProvider, messages);
         }
 
-        private void bBtnUndockViewPerProcess_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnUndockViewPerProcess_ItemClick(object sender, ItemClickEventArgs e)
         {
             UndockViewPerProcess();
         }
@@ -3420,27 +3420,27 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void sbtnTextInclude_Click(object sender, EventArgs e)
+        private void SbtnTextInclude_Click(object sender, EventArgs e)
         {
             SetTextIfDifferent(txtbInclude, "");
         }
 
-        private void sbtnTextExclude_Click(object sender, EventArgs e)
+        private void SbtnTextExclude_Click(object sender, EventArgs e)
         {
             SetTextIfDifferent(txtbExclude, "");
         }
 
-        private void sbtnIncludeSources_Click(object sender, EventArgs e)
+        private void SbtnIncludeSources_Click(object sender, EventArgs e)
         {
             SetTextIfDifferent(txtbSource, "");
         }
 
-        private void sbtnIncludeModules_Click(object sender, EventArgs e)
+        private void SbtnIncludeModules_Click(object sender, EventArgs e)
         {
             SetTextIfDifferent(txtbModule, "");
         }
 
-        private void tsmiDateFilterNewer_Click(object sender, EventArgs e)
+        private void TsmiDateFilterNewer_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (message != null)
@@ -3459,7 +3459,7 @@ namespace Analogy.CommonControls.UserControls
             };
             this.sbtnMoreHighlight.Visible = true;
         }
-        private void tsmiDateFilterOlder_Click(object sender, EventArgs e)
+        private void TsmiDateFilterOlder_Click(object sender, EventArgs e)
         {
             (AnalogyLogMessage message, _) = GetMessageFromSelectedFocusedRowInGrid();
             if (message != null)
@@ -3470,11 +3470,11 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void sbtnMoreHighlight_Click(object sender, EventArgs e)
+        private void SbtnMoreHighlight_Click(object sender, EventArgs e)
         {
         }
 
-        private void sbtnPreDefinedFilters_Click(object sender, EventArgs e)
+        private void SbtnPreDefinedFilters_Click(object sender, EventArgs e)
         {
             if (!Settings.PreDefinedQueries.Filters.Any())
             {
@@ -3506,17 +3506,17 @@ namespace Analogy.CommonControls.UserControls
 
         public void SetReloadColorDate(DateTimeOffset value) => reloadDateTime = value;
 
-        private void bBtnSaveCurrentSelectionCustomFormat_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnSaveCurrentSelectionCustomFormat_ItemClick(object sender, ItemClickEventArgs e)
         {
             SaveMessagesToLog(FileDataProvider, GetMessagesFromSelectedRowInGrid(out _));
         }
 
-        private void bBtnSaveCurrentSelectionAnalogyFormat_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnSaveCurrentSelectionAnalogyFormat_ItemClick(object sender, ItemClickEventArgs e)
         {
             SaveMessagesToLog(AnalogyOfflineDataProvider, GetMessagesFromSelectedRowInGrid(out _));
         }
 
-        private void bBtnUndockSelection_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnUndockSelection_ItemClick(object sender, ItemClickEventArgs e)
         {
             var msg = GetMessagesFromSelectedRowInGrid(out var source);
             if (!msg.Any() || source == null)
@@ -3539,7 +3539,7 @@ namespace Analogy.CommonControls.UserControls
             grid.Show(this);
         }
 
-        private void tsmiAddCommentToMessage_Click(object sender, EventArgs e)
+        private void TsmiAddCommentToMessage_Click(object sender, EventArgs e)
         {
             var msg = GetMessageFromSelectedFocusedRowInGrid();
             if (msg.Message != null)
@@ -3549,7 +3549,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void txtbInclude_KeyPress(object sender, KeyPressEventArgs e)
+        private void TxtbInclude_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (IsDisposed)
             {
@@ -3559,7 +3559,7 @@ namespace Analogy.CommonControls.UserControls
             xtcFilters.SelectedTabPage = xtpFiltersIncludes;
         }
 
-        private void txtbExclude_EditValueChanged(object sender, EventArgs e)
+        private void TxtbExclude_EditValueChanged(object sender, EventArgs e)
         {
             if (IsDisposed)
             {

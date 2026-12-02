@@ -32,9 +32,9 @@ jobs:
 
     # Install the .NET Core workload
     - name: Install .NET Core
-      uses: actions/setup-dotnet@v6
+      uses: actions/setup-dotnet@v6.1.0
       with:
-        dotnet-version: 6.0.100
+        dotnet-version: 11.0.x
 
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
     - name: Add msbuild to PATH
@@ -75,6 +75,10 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - name: Install .NET 11
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 11.0.x
       - name: 'Download Artifact'
         uses: actions/download-artifact@v8.0.2
         with:

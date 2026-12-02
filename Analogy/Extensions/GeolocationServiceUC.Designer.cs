@@ -98,7 +98,7 @@
             this.sbtnQuery.Size = new System.Drawing.Size(71, 39);
             this.sbtnQuery.TabIndex = 2;
             this.sbtnQuery.Text = "Query";
-            this.sbtnQuery.Click += new System.EventHandler(this.sbtnQuery_Click);
+            this.sbtnQuery.Click += new System.EventHandler(this.SbtnQuery_Click);
             // 
             // lblQuery
             // 

@@ -76,7 +76,7 @@
             this.sBtnAbort.Size = new System.Drawing.Size(91, 25);
             this.sBtnAbort.TabIndex = 6;
             this.sBtnAbort.Text = "Abort";
-            this.sBtnAbort.Click += new System.EventHandler(this.sBtnAbort_Click);
+            this.sBtnAbort.Click += new System.EventHandler(this.SBtnAbort_Click);
             // 
             // richTextBoxFound
             // 

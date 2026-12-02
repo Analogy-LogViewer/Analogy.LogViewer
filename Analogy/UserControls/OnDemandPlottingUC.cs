@@ -174,17 +174,17 @@ namespace Analogy.UserControls
 
             SetChartType();
         }
-        private void nudRefreshInterval_ValueChanged(object sender, System.EventArgs e)
+        private void NudRefreshInterval_ValueChanged(object sender, System.EventArgs e)
         {
             Manager.SetRefreshInterval((float)nudRefreshInterval.Value);
         }
 
-        private void nudWindow_ValueChanged(object sender, System.EventArgs e)
+        private void NudWindow_ValueChanged(object sender, System.EventArgs e)
         {
             Manager.SetDataWindow((int)nudWindow.Value);
         }
 
-        private void rbChartType_SelectedIndexChanged(object sender, System.EventArgs e)
+        private void RbChartType_SelectedIndexChanged(object sender, System.EventArgs e)
         {
             SetChartType();
         }

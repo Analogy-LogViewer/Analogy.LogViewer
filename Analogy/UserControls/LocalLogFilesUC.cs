@@ -179,7 +179,7 @@ namespace Analogy.UserControls
             ucLogs1.OnFocusedRowChanged += UcLogs1_OnFocusedRowChanged;
         }
 
-        private void bBtnOpen_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnOpen_ItemClick(object sender, ItemClickEventArgs e)
         {
             if (treeList1.Selection.Any())
             {
@@ -193,7 +193,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void bBtnDelete_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnDelete_ItemClick(object sender, ItemClickEventArgs e)
         {
             if (treeList1.Selection.Any())
             {
@@ -222,12 +222,12 @@ namespace Analogy.UserControls
             }
         }
 
-        private void bBtnRefresh_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnRefresh_ItemClick(object sender, ItemClickEventArgs e)
         {
             PopulateFiles(SelectedPath);
         }
 
-        private void bBtnSelectAll_ItemClick(object sender, ItemClickEventArgs e)
+        private void BBtnSelectAll_ItemClick(object sender, ItemClickEventArgs e)
         {
             treeList1.SelectAll();
         }
@@ -238,7 +238,7 @@ namespace Analogy.UserControls
             await LoadFilesAsync(files, chkbSelectionMode.Checked);
         }
 
-        private void treeList1_PopupMenuShowing(object sender, DevExpress.XtraTreeList.PopupMenuShowingEventArgs e)
+        private void TreeList1_PopupMenuShowing(object sender, DevExpress.XtraTreeList.PopupMenuShowingEventArgs e)
         {
             async void OpenFileInSeparateWindow(string filename)
             {

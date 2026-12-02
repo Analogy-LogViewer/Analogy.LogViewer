@@ -163,13 +163,13 @@ namespace Analogy.CommonControls.UserControls
             return tbl;
         }
 
-        private void chklistItems_ItemCheck(object sender, DevExpress.XtraEditors.Controls.ItemCheckEventArgs e)
+        private void ChklistItems_ItemCheck(object sender, DevExpress.XtraEditors.Controls.ItemCheckEventArgs e)
         {
             Items = chklistItems.CheckedItems.Cast<CheckedListBoxItem>().Select(i => i.Value.ToString()).ToList();
             Plot();
         }
 
-        private void sBtnAdd_Click(object sender, EventArgs e)
+        private void SBtnAdd_Click(object sender, EventArgs e)
         {
             string text = !string.IsNullOrEmpty(textEdit1.Text) ? textEdit1.Text : "";
             if (!Items.Contains(text, StringComparer.OrdinalIgnoreCase))
@@ -182,13 +182,13 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void seRefreshInterval_EditValueChanged(object sender, EventArgs e)
+        private void SeRefreshInterval_EditValueChanged(object sender, EventArgs e)
         {
             ceAutoRefresh.CheckState = CheckState.Checked;
             tmrPlotting.Interval = (int)seRefreshInterval.Value * 1000;
         }
 
-        private void ceAutoRefresh_EditValueChanged(object sender, EventArgs e)
+        private void CeAutoRefresh_EditValueChanged(object sender, EventArgs e)
         {
             if (ceAutoRefresh.Checked)
             {
@@ -201,7 +201,7 @@ namespace Analogy.CommonControls.UserControls
             }
         }
 
-        private void tmrPlotting_Tick(object sender, EventArgs e)
+        private void TmrPlotting_Tick(object sender, EventArgs e)
         {
             tmrPlotting.Enabled = false;
             Plot();

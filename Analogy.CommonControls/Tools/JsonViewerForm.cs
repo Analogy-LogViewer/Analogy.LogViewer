@@ -66,7 +66,7 @@ namespace Analogy.CommonControls.Tools
             }
         }
 
-        private async void sbtnLoad_Click(object sender, EventArgs e)
+        private async void SbtnLoad_Click(object sender, EventArgs e)
         {
             await _jsonTreeView.ShowJson(memoEdit1.Text);
         }

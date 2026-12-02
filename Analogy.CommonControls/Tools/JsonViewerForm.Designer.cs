@@ -87,7 +87,7 @@
             this.sbtnLoad.Size = new System.Drawing.Size(60, 21);
             this.sbtnLoad.TabIndex = 1;
             this.sbtnLoad.Text = "Load";
-            this.sbtnLoad.Click += new System.EventHandler(this.sbtnLoad_Click);
+            this.sbtnLoad.Click += new System.EventHandler(this.SbtnLoad_Click);
             // 
             // JsonViewerForm
             // 

@@ -472,7 +472,7 @@ namespace Analogy.CommonControls.UserControls
             this.logGrid.OptionsView.ShowGroupPanel = false;
             this.logGrid.ShowFilterPopupListBox += new DevExpress.XtraGrid.Views.Grid.FilterPopupListBoxEventHandler(this.GridViewShowFilterPopupListBox);
             this.logGrid.CustomColumnDisplayText += new DevExpress.XtraGrid.Views.Base.CustomColumnDisplayTextEventHandler(this.LogGridViewCustomColumnDisplayText);
-            this.logGrid.Click += new System.EventHandler(this.logGrid_Click);
+            this.logGrid.Click += new System.EventHandler(this.LogGrid_Click);
             this.logGrid.DoubleClick += new System.EventHandler(this.LogGrid_DoubleClick);
             // 
             // gridColumnDataSource
@@ -899,7 +899,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnClearLog.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.Action_Delete_32x32;
             this.bBtnClearLog.Name = "bBtnClearLog";
             this.bBtnClearLog.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnClearLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnClearLog_ItemClick);
+            this.bBtnClearLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnClearLog_ItemClick);
             // 
             // bbtnReload
             // 
@@ -919,21 +919,21 @@ namespace Analogy.CommonControls.UserControls
             this.btswitchMessageDetails.Hint = "Show/Hide selected message details (CTRL+D)";
             this.btswitchMessageDetails.Id = 2;
             this.btswitchMessageDetails.Name = "btswitchMessageDetails";
-            this.btswitchMessageDetails.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.btswitchExpand_CheckedChanged);
+            this.btswitchMessageDetails.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.BtswitchExpand_CheckedChanged);
             // 
             // btswitchRefreshLog
             // 
             this.btswitchRefreshLog.Caption = "Refresh log:";
             this.btswitchRefreshLog.Id = 3;
             this.btswitchRefreshLog.Name = "btswitchRefreshLog";
-            this.btswitchRefreshLog.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.btswitchRefreshLog_CheckedChanged);
+            this.btswitchRefreshLog.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.BtswitchRefreshLog_CheckedChanged);
             // 
             // btsAutoScrollToBottom
             // 
             this.btsAutoScrollToBottom.Caption = "Scroll to newest message:";
             this.btsAutoScrollToBottom.Id = 18;
             this.btsAutoScrollToBottom.Name = "btsAutoScrollToBottom";
-            this.btsAutoScrollToBottom.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.btsAutoScrollToBottom_CheckedChanged);
+            this.btsAutoScrollToBottom.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.BtsAutoScrollToBottom_CheckedChanged);
             // 
             // btsiInlineJsonViewer
             // 
@@ -1003,7 +1003,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnSaveCurrentSelectionAnalogyFormat.ImageOptions.Image = global::Analogy.CommonControls.Properties.Resources.Save_16x16;
             this.bBtnSaveCurrentSelectionAnalogyFormat.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.SaveDialog_32x32;
             this.bBtnSaveCurrentSelectionAnalogyFormat.Name = "bBtnSaveCurrentSelectionAnalogyFormat";
-            this.bBtnSaveCurrentSelectionAnalogyFormat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnSaveCurrentSelectionAnalogyFormat_ItemClick);
+            this.bBtnSaveCurrentSelectionAnalogyFormat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnSaveCurrentSelectionAnalogyFormat_ItemClick);
             // 
             // bBtnSaveEntireLog
             // 
@@ -1013,7 +1013,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnSaveEntireLog.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.SaveTo_32x32;
             this.bBtnSaveEntireLog.Name = "bBtnSaveEntireLog";
             this.bBtnSaveEntireLog.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnSaveEntireLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnSaveEntireLog_ItemClick);
+            this.bBtnSaveEntireLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnSaveEntireLog_ItemClick);
             // 
             // bBtnSaveLog
             // 
@@ -1023,7 +1023,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnSaveLog.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.SaveDialog_32x32;
             this.bBtnSaveLog.Name = "bBtnSaveLog";
             this.bBtnSaveLog.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnSaveLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnSaveLog_ItemClick);
+            this.bBtnSaveLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnSaveLog_ItemClick);
             // 
             // bBtnSaveCurrentSelectionCustomFormat
             // 
@@ -1032,7 +1032,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnSaveCurrentSelectionCustomFormat.ImageOptions.Image = global::Analogy.CommonControls.Properties.Resources.SaveTo_16x16;
             this.bBtnSaveCurrentSelectionCustomFormat.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.SaveTo_32x32;
             this.bBtnSaveCurrentSelectionCustomFormat.Name = "bBtnSaveCurrentSelectionCustomFormat";
-            this.bBtnSaveCurrentSelectionCustomFormat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnSaveCurrentSelectionCustomFormat_ItemClick);
+            this.bBtnSaveCurrentSelectionCustomFormat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnSaveCurrentSelectionCustomFormat_ItemClick);
             // 
             // bBtnFullGrid
             // 
@@ -1063,7 +1063,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnUndockView.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.FullExtent_32x32;
             this.bBtnUndockView.Name = "bBtnUndockView";
             this.bBtnUndockView.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnUndockView.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnUndockView_ItemClick);
+            this.bBtnUndockView.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnUndockView_ItemClick);
             // 
             // bBtnUndockViewPerProcess
             // 
@@ -1072,7 +1072,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnUndockViewPerProcess.ImageOptions.Image = global::Analogy.CommonControls.Properties.Resources.FullExtent_16x16;
             this.bBtnUndockViewPerProcess.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.FullExtent_32x32;
             this.bBtnUndockViewPerProcess.Name = "bBtnUndockViewPerProcess";
-            this.bBtnUndockViewPerProcess.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnUndockViewPerProcess_ItemClick);
+            this.bBtnUndockViewPerProcess.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnUndockViewPerProcess_ItemClick);
             // 
             // bBtnUndockSelection
             // 
@@ -1081,7 +1081,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnUndockSelection.ImageOptions.Image = global::Analogy.CommonControls.Properties.Resources.FullExtent_16x16;
             this.bBtnUndockSelection.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.FullExtent_32x32;
             this.bBtnUndockSelection.Name = "bBtnUndockSelection";
-            this.bBtnUndockSelection.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnUndockSelection_ItemClick);
+            this.bBtnUndockSelection.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnUndockSelection_ItemClick);
             // 
             // bsiSettings
             // 
@@ -1110,7 +1110,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnImport.Name = "bBtnImport";
             this.bBtnImport.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             this.bBtnImport.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-            this.bBtnImport.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnImport_ItemClick);
+            this.bBtnImport.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnImport_ItemClick);
             // 
             // bSMExports
             // 
@@ -1133,7 +1133,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnExportExcel.ImageOptions.Image = global::Analogy.CommonControls.Properties.Resources.ExportToXLS_16x16;
             this.bBtnExportExcel.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.ExportToXLS_32x32;
             this.bBtnExportExcel.Name = "bBtnExportExcel";
-            this.bBtnExportExcel.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnExportExcel_ItemClick);
+            this.bBtnExportExcel.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnExportExcel_ItemClick);
             // 
             // bBtnExportCSV
             // 
@@ -1142,7 +1142,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnExportCSV.ImageOptions.Image = global::Analogy.CommonControls.Properties.Resources.ExportToCSV_16x16;
             this.bBtnExportCSV.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.ExportToCSV_32x32;
             this.bBtnExportCSV.Name = "bBtnExportCSV";
-            this.bBtnExportCSV.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnExportCSV_ItemClick);
+            this.bBtnExportCSV.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnExportCSV_ItemClick);
             // 
             // bBtnExportHtml
             // 
@@ -1153,7 +1153,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnExportHtml.Name = "bBtnExportHtml";
             this.bBtnExportHtml.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             this.bBtnExportHtml.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-            this.bBtnExportHtml.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnExportHtml_ItemClick);
+            this.bBtnExportHtml.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnExportHtml_ItemClick);
             // 
             // bbiExportToSimpleList
             // 
@@ -1179,7 +1179,7 @@ namespace Analogy.CommonControls.UserControls
             this.bbiScreenshot.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.ImportImage_32x32;
             this.bbiScreenshot.Name = "bbiScreenshot";
             this.bbiScreenshot.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bbiScreenshot.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiScreenshot_ItemClick);
+            this.bbiScreenshot.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbiScreenshot_ItemClick);
             // 
             // bsiLayouts
             // 
@@ -1253,7 +1253,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnDataVisualizer.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.Line_32x32;
             this.bBtnDataVisualizer.Name = "bBtnDataVisualizer";
             this.bBtnDataVisualizer.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnDataVisualizer.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnDataVisualizer_ItemClick);
+            this.bBtnDataVisualizer.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnDataVisualizer_ItemClick);
             // 
             // barMessage
             // 
@@ -1285,7 +1285,7 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnCopyButtom.ImageOptions.Image = global::Analogy.CommonControls.Properties.Resources.Copy_16x16;
             this.bBtnCopyButtom.Name = "bBtnCopyButtom";
             this.bBtnCopyButtom.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnCopyButtom.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnCopyButtom_ItemClick);
+            this.bBtnCopyButtom.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnCopyButtom_ItemClick);
             // 
             // bbiGoToMessage
             // 
@@ -1467,14 +1467,14 @@ namespace Analogy.CommonControls.UserControls
             this.bBtnButtomExpand.ImageOptions.LargeImage = global::Analogy.CommonControls.Properties.Resources.FullExtent_32x32;
             this.bBtnButtomExpand.Name = "bBtnButtomExpand";
             this.bBtnButtomExpand.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bBtnButtomExpand.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnButtomExpand_ItemClick);
+            this.bBtnButtomExpand.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnButtomExpand_ItemClick);
             // 
             // btSwitchExpandButtomMessage
             // 
             this.btSwitchExpandButtomMessage.Caption = "Expand";
             this.btSwitchExpandButtomMessage.Id = 11;
             this.btSwitchExpandButtomMessage.Name = "btSwitchExpandButtomMessage";
-            this.btSwitchExpandButtomMessage.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.barToggleSwitchItem1_CheckedChanged);
+            this.btSwitchExpandButtomMessage.CheckedChanged += new DevExpress.XtraBars.ItemClickEventHandler(this.BarToggleSwitchItem1_CheckedChanged);
             // 
             // bbiDiffTime
             // 
@@ -1691,7 +1691,7 @@ namespace Analogy.CommonControls.UserControls
             this.sbtnIncludeModules.StyleController = this.layoutControl1;
             this.sbtnIncludeModules.TabIndex = 24;
             this.sbtnIncludeModules.ToolTip = "Clear the text";
-            this.sbtnIncludeModules.Click += new System.EventHandler(this.sbtnIncludeModules_Click);
+            this.sbtnIncludeModules.Click += new System.EventHandler(this.SbtnIncludeModules_Click);
             // 
             // ceOlderThanFilter
             // 
@@ -1780,7 +1780,7 @@ namespace Analogy.CommonControls.UserControls
             this.sbtnIncludeSources.StyleController = this.layoutControl1;
             this.sbtnIncludeSources.TabIndex = 24;
             this.sbtnIncludeSources.ToolTip = "Clear the text";
-            this.sbtnIncludeSources.Click += new System.EventHandler(this.sbtnIncludeSources_Click);
+            this.sbtnIncludeSources.Click += new System.EventHandler(this.SbtnIncludeSources_Click);
             // 
             // ceSources
             // 
@@ -1823,7 +1823,7 @@ namespace Analogy.CommonControls.UserControls
             this.sbtnTextExclude.StyleController = this.layoutControl1;
             this.sbtnTextExclude.TabIndex = 20;
             this.sbtnTextExclude.ToolTip = "Clear the text";
-            this.sbtnTextExclude.Click += new System.EventHandler(this.sbtnTextExclude_Click);
+            this.sbtnTextExclude.Click += new System.EventHandler(this.SbtnTextExclude_Click);
             // 
             // txtbExclude
             // 
@@ -1834,7 +1834,7 @@ namespace Analogy.CommonControls.UserControls
             this.txtbExclude.Size = new System.Drawing.Size(1124, 22);
             this.txtbExclude.StyleController = this.layoutControl1;
             this.txtbExclude.TabIndex = 20;
-            this.txtbExclude.EditValueChanged += new System.EventHandler(this.txtbExclude_EditValueChanged);
+            this.txtbExclude.EditValueChanged += new System.EventHandler(this.TxtbExclude_EditValueChanged);
             // 
             // sBtnMostCommon
             // 
@@ -1845,7 +1845,7 @@ namespace Analogy.CommonControls.UserControls
             this.sBtnMostCommon.StyleController = this.layoutControl1;
             this.sBtnMostCommon.TabIndex = 8;
             this.sBtnMostCommon.Text = "Most Common";
-            this.sBtnMostCommon.Click += new System.EventHandler(this.sBtnMostCommon_Click);
+            this.sBtnMostCommon.Click += new System.EventHandler(this.SBtnMostCommon_Click);
             // 
             // ceExcludeText
             // 
@@ -1873,7 +1873,7 @@ namespace Analogy.CommonControls.UserControls
             this.sbtnPreDefinedFilters.StyleController = this.layoutControl1;
             this.sbtnPreDefinedFilters.TabIndex = 21;
             this.sbtnPreDefinedFilters.ToolTip = "Pre-defined filters";
-            this.sbtnPreDefinedFilters.Click += new System.EventHandler(this.sbtnPreDefinedFilters_Click);
+            this.sbtnPreDefinedFilters.Click += new System.EventHandler(this.SbtnPreDefinedFilters_Click);
             // 
             // txtbInclude
             // 
@@ -1884,7 +1884,7 @@ namespace Analogy.CommonControls.UserControls
             this.txtbInclude.Size = new System.Drawing.Size(1055, 22);
             this.txtbInclude.StyleController = this.layoutControl1;
             this.txtbInclude.TabIndex = 19;
-            this.txtbInclude.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbInclude_KeyPress);
+            this.txtbInclude.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtbInclude_KeyPress);
             // 
             // sbtnTextInclude
             // 
@@ -1895,7 +1895,7 @@ namespace Analogy.CommonControls.UserControls
             this.sbtnTextInclude.StyleController = this.layoutControl1;
             this.sbtnTextInclude.TabIndex = 20;
             this.sbtnTextInclude.ToolTip = "Clear the text";
-            this.sbtnTextInclude.Click += new System.EventHandler(this.sbtnTextInclude_Click);
+            this.sbtnTextInclude.Click += new System.EventHandler(this.SbtnTextInclude_Click);
             // 
             // ceIncludeText
             // 
@@ -2187,7 +2187,7 @@ namespace Analogy.CommonControls.UserControls
             this.sbtnPageFirst.StyleController = this.layoutControlLogs;
             this.sbtnPageFirst.TabIndex = 5;
             this.sbtnPageFirst.Text = "first Page";
-            this.sbtnPageFirst.Click += new System.EventHandler(this.sbtnPageFirst_Click);
+            this.sbtnPageFirst.Click += new System.EventHandler(this.SbtnPageFirst_Click);
             // 
             // sbtnMoreHighlight
             // 
@@ -2209,7 +2209,7 @@ namespace Analogy.CommonControls.UserControls
             this.sbtnPagePrevious.StyleController = this.layoutControlLogs;
             this.sbtnPagePrevious.TabIndex = 6;
             this.sbtnPagePrevious.Text = "Previous Page";
-            this.sbtnPagePrevious.Click += new System.EventHandler(this.sbtnPagePrevious_Click);
+            this.sbtnPagePrevious.Click += new System.EventHandler(this.SbtnPagePrevious_Click);
             // 
             // sBtnPageNext
             // 
@@ -2221,7 +2221,7 @@ namespace Analogy.CommonControls.UserControls
             this.sBtnPageNext.StyleController = this.layoutControlLogs;
             this.sBtnPageNext.TabIndex = 7;
             this.sBtnPageNext.Text = "Next Page";
-            this.sBtnPageNext.Click += new System.EventHandler(this.sBtnPageNext_Click);
+            this.sBtnPageNext.Click += new System.EventHandler(this.SBtnPageNext_Click);
             // 
             // sBtnLastPage
             // 
@@ -2233,7 +2233,7 @@ namespace Analogy.CommonControls.UserControls
             this.sBtnLastPage.StyleController = this.layoutControlLogs;
             this.sBtnLastPage.TabIndex = 8;
             this.sBtnLastPage.Text = "Last Page";
-            this.sBtnLastPage.Click += new System.EventHandler(this.sBtnLastPage_Click);
+            this.sBtnLastPage.Click += new System.EventHandler(this.SBtnLastPage_Click);
             // 
             // txtbHighlight
             // 
@@ -2243,7 +2243,7 @@ namespace Analogy.CommonControls.UserControls
             this.txtbHighlight.Size = new System.Drawing.Size(1020, 22);
             this.txtbHighlight.StyleController = this.layoutControlLogs;
             this.txtbHighlight.TabIndex = 3;
-            this.txtbHighlight.KeyUp += new System.Windows.Forms.KeyEventHandler(this.txtbHighlight_KeyUp);
+            this.txtbHighlight.KeyUp += new System.Windows.Forms.KeyEventHandler(this.TxtbHighlight_KeyUp);
             // 
             // layoutControlGroup1
             // 
@@ -2354,8 +2354,8 @@ namespace Analogy.CommonControls.UserControls
             this.chkLstLogLevel.Name = "chkLstLogLevel";
             this.chkLstLogLevel.Size = new System.Drawing.Size(137, 142);
             this.chkLstLogLevel.TabIndex = 22;
-            this.chkLstLogLevel.ItemCheck += new DevExpress.XtraEditors.Controls.ItemCheckEventHandler(this.chkLstLogLevel_ItemCheck);
-            this.chkLstLogLevel.SelectedIndexChanged += new System.EventHandler(this.chkLstLogLevel_SelectedIndexChanged);
+            this.chkLstLogLevel.ItemCheck += new DevExpress.XtraEditors.Controls.ItemCheckEventHandler(this.ChkLstLogLevel_ItemCheck);
+            this.chkLstLogLevel.SelectedIndexChanged += new System.EventHandler(this.ChkLstLogLevel_SelectedIndexChanged);
             // 
             // imageListBottom
             // 
@@ -2369,7 +2369,7 @@ namespace Analogy.CommonControls.UserControls
             // 
             this.tmrNewData.Enabled = true;
             this.tmrNewData.Interval = 1000;
-            this.tmrNewData.Tick += new System.EventHandler(this.tmrNewData_Tick);
+            this.tmrNewData.Tick += new System.EventHandler(this.TmrNewData_Tick);
             // 
             // ceFilterPanelFilter
             // 

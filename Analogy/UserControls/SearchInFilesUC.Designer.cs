@@ -106,7 +106,7 @@
             this.sBtnSearch.Size = new System.Drawing.Size(81, 41);
             this.sBtnSearch.TabIndex = 4;
             this.sBtnSearch.Text = "Search";
-            this.sBtnSearch.Click += new System.EventHandler(this.sBtnSearch_Click);
+            this.sBtnSearch.Click += new System.EventHandler(this.SBtnSearch_Click);
             // 
             // SearchInFilesUC
             // 

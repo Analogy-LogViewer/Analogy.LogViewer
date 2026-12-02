@@ -38,7 +38,7 @@ namespace Analogy.Forms
             chklistLogs.Items.AddRange(Logs.Select(l => new LogItem { Window = l.Window, Header = l.Text }).ToArray());
         }
 
-        private void btnCombineSelected_Click(object sender, EventArgs e)
+        private void BtnCombineSelected_Click(object sender, EventArgs e)
         {
             XtraFormLogGrid msg = new XtraFormLogGrid(Settings);
 

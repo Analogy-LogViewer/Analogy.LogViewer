@@ -158,7 +158,7 @@
             this.btnOK.Size = new System.Drawing.Size(66, 37);
             this.btnOK.TabIndex = 26;
             this.btnOK.Text = "OK";
-            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            this.btnOK.Click += new System.EventHandler(this.BtnOK_Click);
             // 
             // xtraTabControl1
             // 
@@ -225,7 +225,7 @@
             this.sbtnFetchReleases.Size = new System.Drawing.Size(116, 29);
             this.sbtnFetchReleases.TabIndex = 0;
             this.sbtnFetchReleases.Text = "Fetch Releases";
-            this.sbtnFetchReleases.Click += new System.EventHandler(this.sbtnFetchReleases_Click);
+            this.sbtnFetchReleases.Click += new System.EventHandler(this.SbtnFetchReleases_Click);
             // 
             // AnalogyAboutBox
             // 

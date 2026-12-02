@@ -53,7 +53,7 @@
             this.sbtnExtensionsSettings.Size = new System.Drawing.Size(149, 33);
             this.sbtnExtensionsSettings.TabIndex = 4;
             this.sbtnExtensionsSettings.Text = "Extensions";
-            this.sbtnExtensionsSettings.Click += new System.EventHandler(this.sbtnExtensionsSettings_Click);
+            this.sbtnExtensionsSettings.Click += new System.EventHandler(this.SbtnExtensionsSettings_Click);
             // 
             // WelcomeExtensionsUC
             // 

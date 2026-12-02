@@ -21,7 +21,7 @@ namespace Analogy.Forms
             gridControl1.DataSource = processes;
         }
 
-        private void textBox1_KeyUp(object sender, KeyEventArgs e)
+        private void TextBox1_KeyUp(object sender, KeyEventArgs e)
         {
             label1.Text = "NA";
             if (e.KeyCode == Keys.Enter)

@@ -23,13 +23,13 @@ namespace Analogy.CommonControls.Forms
             Message = m;
             Settings = settings;
         }
-        private void sBtnOk_Click(object sender, EventArgs e)
+        private void SBtnOk_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.OK;
             Close();
         }
 
-        private void sBtnCancel_Click(object sender, EventArgs e)
+        private void SBtnCancel_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
             Close();
@@ -40,13 +40,13 @@ namespace Analogy.CommonControls.Forms
             lblMessage.Text = $"Message: {Message.Text}";
         }
 
-        private void btnFull_Click(object sender, EventArgs e)
+        private void BtnFull_Click(object sender, EventArgs e)
         {
             var details = new FormMessageDetails(Message, new List<IAnalogyLogMessage>() { Message }, "", Settings);
             details.Show();
         }
 
-        private void btnAddNote_Click(object sender, EventArgs e)
+        private void BtnAddNote_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(memoNoteKey.Text))
             {

@@ -75,7 +75,7 @@ namespace Analogy.Common.DataTypes
                         Settings.AddToRecentFiles(fileDataProvider.Id, filename);
                     }
 
-                    var messages = (await fileDataProvider.Process(filename, token, DataWindow).ConfigureAwait(false))
+                    var messages = (await fileDataProvider.Process(filename, DataWindow, token).ConfigureAwait(false))
                         .ToList();
                     FileProcessingManager.DoneProcessingFile(messages.ToList(), filename);
                     if (messages.Any())

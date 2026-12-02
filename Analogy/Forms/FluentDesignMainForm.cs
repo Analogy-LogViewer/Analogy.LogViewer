@@ -1348,12 +1348,12 @@ namespace Analogy
                     dockManager1.ActivePanel = page;
                     if (single is IAnalogySingleFileDataProvider fileProvider)
                     {
-                        await fileProvider.Process(cts.Token, offlineUC.Handler);
+                        await fileProvider.Process(offlineUC.Handler, cts.Token);
                     }
 
                     if (single is IAnalogySingleDataProvider singleProvider)
                     {
-                        await singleProvider.Execute(cts.Token, offlineUC.Handler);
+                        await singleProvider.Execute(offlineUC.Handler, cts.Token);
                     }
                 };
             }
@@ -1542,7 +1542,7 @@ namespace Analogy
             }
         }
 
-        private void bbiDownloadStatistics_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbiDownloadStatistics_ItemClick(object sender, ItemClickEventArgs e)
         {
             AnalogyAboutBox ab = new AnalogyAboutBox(2);
             ab.ShowDialog(this);

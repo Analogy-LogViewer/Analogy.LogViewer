@@ -13,7 +13,7 @@ namespace Analogy.UserControls
             InitializeComponent();
         }
 
-        private async void sBtnCombined_Click(object sender, EventArgs e)
+        private async void SBtnCombined_Click(object sender, EventArgs e)
         {
             var files = _folderAndFileSystemUc1.GetSelectedFileNames();
             processFilesUC1.SetFilesToProcess(files);
@@ -21,7 +21,7 @@ namespace Analogy.UserControls
             sBtnSave.Visible = true;
         }
 
-        private async void sBtnSave_Click(object sender, EventArgs e)
+        private async void SBtnSave_Click(object sender, EventArgs e)
         {
             if (offlineAnalogy.CanSaveToLogFile)
             {

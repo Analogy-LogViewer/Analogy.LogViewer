@@ -101,7 +101,7 @@
             this.sBtnLeft.Size = new System.Drawing.Size(66, 28);
             this.sBtnLeft.TabIndex = 2;
             this.sBtnLeft.Text = "..";
-            this.sBtnLeft.Click += new System.EventHandler(this.sBtnLeft_Click);
+            this.sBtnLeft.Click += new System.EventHandler(this.SBtnLeft_Click);
             // 
             // panelControlRight
             // 
@@ -135,7 +135,7 @@
             this.simpleButtonRight.Size = new System.Drawing.Size(66, 28);
             this.simpleButtonRight.TabIndex = 3;
             this.simpleButtonRight.Text = "..";
-            this.simpleButtonRight.Click += new System.EventHandler(this.simpleButtonRight_Click);
+            this.simpleButtonRight.Click += new System.EventHandler(this.SimpleButtonRight_Click);
             // 
             // splitContainerControl1
             // 

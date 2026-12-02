@@ -60,7 +60,7 @@
             this.btnClose.Size = new System.Drawing.Size(103, 33);
             this.btnClose.TabIndex = 1;
             this.btnClose.Text = "Close";
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            this.btnClose.Click += new System.EventHandler(this.BtnClose_Click);
             // 
             // FormMessageDetails
             // 

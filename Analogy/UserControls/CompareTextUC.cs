@@ -18,7 +18,7 @@ namespace Analogy.UserControls
             InitializeComponent();
         }
 
-        private void sBtnLeft_Click(object sender, EventArgs e)
+        private void SBtnLeft_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
@@ -31,7 +31,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void simpleButtonRight_Click(object sender, EventArgs e)
+        private void SimpleButtonRight_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";

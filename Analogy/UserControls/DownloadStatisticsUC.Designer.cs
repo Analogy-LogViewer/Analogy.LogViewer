@@ -68,7 +68,7 @@
             this.cbeReleases.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             this.cbeReleases.Size = new System.Drawing.Size(268, 22);
             this.cbeReleases.TabIndex = 1;
-            this.cbeReleases.SelectedIndexChanged += new System.EventHandler(this.cbeReleases_SelectedIndexChanged);
+            this.cbeReleases.SelectedIndexChanged += new System.EventHandler(this.CbeReleases_SelectedIndexChanged);
             // 
             // lblTotal
             // 

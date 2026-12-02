@@ -24,12 +24,12 @@ namespace Analogy.Forms
             }
         }
 
-        private void radioButtons_CheckedChanged(object sender, EventArgs e)
+        private void RadioButtons_CheckedChanged(object sender, EventArgs e)
         {
             UpdateUI();
         }
 
-        private void sBtnTest_Click(object sender, EventArgs e)
+        private void SBtnTest_Click(object sender, EventArgs e)
         {
             var valid = TestConnection();
             sBtnTest.Image = valid ? Properties.Resources.OK_32x32 : Properties.Resources.NotOk_32x32;
@@ -49,7 +49,7 @@ namespace Analogy.Forms
             }
         }
 
-        private void sBtnAdd_Click(object sender, EventArgs e)
+        private void SBtnAdd_Click(object sender, EventArgs e)
         {
             var valid = TestConnection();
             if (valid)

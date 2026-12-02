@@ -53,7 +53,7 @@
             this.sbtnFeedbackGithubLink.Size = new System.Drawing.Size(149, 33);
             this.sbtnFeedbackGithubLink.TabIndex = 5;
             this.sbtnFeedbackGithubLink.Text = "Github Feedback";
-            this.sbtnFeedbackGithubLink.Click += new System.EventHandler(this.sbtnFeedbackGithubLink_Click);
+            this.sbtnFeedbackGithubLink.Click += new System.EventHandler(this.SbtnFeedbackGithubLink_Click);
             // 
             // WelcomeFeedbackUC
             // 

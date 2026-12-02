@@ -133,7 +133,7 @@
             this.btnOK.Size = new System.Drawing.Size(64, 39);
             this.btnOK.TabIndex = 24;
             this.btnOK.Text = "OK";
-            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            this.btnOK.Click += new System.EventHandler(this.BtnOK_Click);
             // 
             // meDescription
             // 

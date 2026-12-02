@@ -420,7 +420,7 @@
             this.btnNext.TabIndex = 2;
             this.btnNext.Tag = "0";
             this.btnNext.Text = "Next";
-            this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
+            this.btnNext.Click += new System.EventHandler(this.BtnNext_Click);
             // 
             // btnBack
             // 
@@ -430,7 +430,7 @@
             this.btnBack.TabIndex = 8;
             this.btnBack.Tag = "2";
             this.btnBack.Text = "Back";
-            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
+            this.btnBack.Click += new System.EventHandler(this.BtnBack_Click);
             // 
             // stepProgressBar1
             // 

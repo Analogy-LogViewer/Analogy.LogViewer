@@ -16,17 +16,17 @@ namespace Analogy.Forms
             Icon = ServicesProvider.Instance.GetService<IAnalogyUserSettings>().GetIcon();
         }
 
-        private void dateEdit1_EditValueChanged(object sender, EventArgs e)
+        private void DateEdit1_EditValueChanged(object sender, EventArgs e)
         {
             textEdit1.Text = new DateTimeOffset(dateEdit1.DateTime).ToUnixTimeMilliseconds().ToString();
         }
 
-        private void sbtnToUnix_Click(object sender, EventArgs e)
+        private void SbtnToUnix_Click(object sender, EventArgs e)
         {
             textEdit1.Text = new DateTimeOffset(dateEdit1.DateTime).ToUnixTimeMilliseconds().ToString();
         }
 
-        private void sbtnFromUnix_Click(object sender, EventArgs e)
+        private void SbtnFromUnix_Click(object sender, EventArgs e)
         {
             if (long.TryParse(textEdit1.Text, NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint, NumberFormatInfo.InvariantInfo, out var val))
             {

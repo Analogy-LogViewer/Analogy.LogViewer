@@ -53,7 +53,7 @@
             this.sbtnGithubHistory.Size = new System.Drawing.Size(149, 33);
             this.sbtnGithubHistory.TabIndex = 6;
             this.sbtnGithubHistory.Text = "Releases History";
-            this.sbtnGithubHistory.Click += new System.EventHandler(this.sbtnGithubHistory_Click);
+            this.sbtnGithubHistory.Click += new System.EventHandler(this.SbtnGithubHistory_Click);
             // 
             // WelcomeWhatIsNewUC
             // 

@@ -34,17 +34,17 @@ namespace Analogy.UserControls
 
         private void TvFolderUC_FolderChanged(object sender, FolderSelectionEventArgs e)
         {
-            lBoxFiles.SelectedIndexChanged -= lBoxFiles_SelectedIndexChanged;
+            lBoxFiles.SelectedIndexChanged -= LBoxFiles_SelectedIndexChanged;
             DirectoryInfo dirInfo = new DirectoryInfo(e.SelectedFolderPath);
             bool recursive = checkEditRecursiveLoad.Checked;
             ServicesProvider.Instance.GetService<IAnalogyUserSettings>().AddToRecentFolders(DataProvider.Id, e.SelectedFolderPath);
             List<FileInfo> fileInfos = DataProvider.GetSupportedFiles(dirInfo, recursive).Distinct(new FileInfoComparer()).OrderByDescending(f => f.LastWriteTime).ToList();
             lBoxFiles.DisplayMember = recursive ? "FullName" : "Name";
             lBoxFiles.DataSource = fileInfos;
-            lBoxFiles.SelectedIndexChanged += lBoxFiles_SelectedIndexChanged;
+            lBoxFiles.SelectedIndexChanged += LBoxFiles_SelectedIndexChanged;
             SelectionChangedNotify();
         }
-        private void lBoxFiles_SelectedIndexChanged(object sender, EventArgs e)
+        private void LBoxFiles_SelectedIndexChanged(object sender, EventArgs e)
         {
             SelectionChangedNotify();
         }
@@ -57,7 +57,7 @@ namespace Analogy.UserControls
         public List<string> GetSelectedFileNames() =>
             lBoxFiles.SelectedItems.Cast<FileInfo>().Select(f => f.FullName).ToList();
 
-        private void bBtnOpen_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BBtnOpen_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (lBoxFiles.SelectedItem != null)
             {

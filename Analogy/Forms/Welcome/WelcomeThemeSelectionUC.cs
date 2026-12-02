@@ -26,7 +26,7 @@ namespace Analogy.Forms.Welcome
         {
         }
 
-        private void sbtnSettingsTheme_Click(object sender, EventArgs e)
+        private void SbtnSettingsTheme_Click(object sender, EventArgs e)
         {
             ApplicationSettingsForm user = new ApplicationSettingsForm(ApplicationSettingsSelectionType.ApplicationUISettings, Settings, FactoriesManager, FoldersAccess, UpdateManager);
             user.ShowDialog(this);

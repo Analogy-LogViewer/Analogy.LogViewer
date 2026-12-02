@@ -45,20 +45,20 @@ namespace Analogy.CommonControls.Forms
             }
         }
 
-        private void sBtnOk_Click(object sender, EventArgs e)
+        private void SBtnOk_Click(object sender, EventArgs e)
         {
             GlobalExclusion = checkedListBoxControl1.CheckedItems.Cast<DevExpress.XtraEditors.Controls.CheckedListBoxItem>().Select(i => FilterCriteriaObject.EscapeLikeValue((i.Value as AnalogyCheckListItem)?.Text)).ToList();
             DialogResult = DialogResult.OK;
             Close();
         }
 
-        private void sBtnCancel_Click(object sender, EventArgs e)
+        private void SBtnCancel_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
             Close();
         }
 
-        private void simpleButton2_Click(object sender, EventArgs e)
+        private void SimpleButton2_Click(object sender, EventArgs e)
         {
             foreach (int i in checkedListBoxControl1.CheckedIndices)
             {

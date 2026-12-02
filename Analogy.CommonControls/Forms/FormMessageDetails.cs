@@ -27,7 +27,7 @@ namespace Analogy.CommonControls.Forms
             uc.Dock = DockStyle.Fill;
         }
 
-        private void btnClose_Click(object sender, EventArgs e)
+        private void BtnClose_Click(object sender, EventArgs e)
         {
             Close();
         }

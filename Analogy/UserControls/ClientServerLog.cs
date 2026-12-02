@@ -43,10 +43,10 @@ namespace Analogy.UserControls
             lBoxSources.DataSource = ClientServerDataSourceManager.Instance.DataSources;
             ucLogs1.HideRefreshAndScrolling();
             lBoxSources.SelectedIndex = -1;
-            lBoxSources.SelectedValueChanged += lBoxSources_SelectedValueChanged;
+            lBoxSources.SelectedValueChanged += LBoxSources_SelectedValueChanged;
         }
 
-        private async void lBoxFiles_SelectedIndexChanged(object sender, EventArgs e)
+        private async void LBoxFiles_SelectedIndexChanged(object sender, EventArgs e)
         {
             await LoadFilesAsync(lBoxFiles.SelectedItems.Cast<FileInfo>().Select(f => f.FullName).ToList(), chkbSelectionMode.Checked);
         }
@@ -57,14 +57,14 @@ namespace Analogy.UserControls
                 return;
             }
 
-            lBoxFiles.SelectedIndexChanged -= lBoxFiles_SelectedIndexChanged;
+            lBoxFiles.SelectedIndexChanged -= LBoxFiles_SelectedIndexChanged;
             bool recursiveLoad = checkEditRecursiveLoad.Checked;
             ServicesProvider.Instance.GetService<IAnalogyUserSettings>().AddToRecentFolders(DataProvider.Id, folder);
             DirectoryInfo dirInfo = new DirectoryInfo(folder);
             var fileInfos = DataProvider.GetSupportedFiles(dirInfo, recursiveLoad).Distinct(new FileInfoComparer()).OrderByDescending(f => f.LastWriteTime);
             lBoxFiles.DisplayMember = recursiveLoad ? "FullName" : "Name";
             lBoxFiles.DataSource = fileInfos;
-            lBoxFiles.SelectedIndexChanged += lBoxFiles_SelectedIndexChanged;
+            lBoxFiles.SelectedIndexChanged += LBoxFiles_SelectedIndexChanged;
         }
 
         public async Task LoadFilesAsync(List<string> fileNames, bool clearLog)
@@ -72,7 +72,7 @@ namespace Analogy.UserControls
             await ucLogs1.LoadFilesAsync(fileNames, clearLog);
         }
 
-        private void lBoxSources_SelectedValueChanged(object sender, EventArgs e)
+        private void LBoxSources_SelectedValueChanged(object sender, EventArgs e)
         {
             if (lBoxSources.SelectedItem is DataSource data)
             {
@@ -81,14 +81,14 @@ namespace Analogy.UserControls
             }
         }
 
-        private void bBtnAdd_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BBtnAdd_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             XtraFormClientServer f = new XtraFormClientServer();
             f.ShowDialog(this);
             lBoxSources.DataSource = ClientServerDataSourceManager.Instance.DataSources;
         }
 
-        private void bBtnRemove_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BBtnRemove_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (lBoxSources.SelectedItem is DataSource data)
             {
@@ -100,7 +100,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void bBtnOpenFolder_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BBtnOpenFolder_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (lBoxFiles.SelectedItem != null)
             {
@@ -121,7 +121,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void bBtnDelete_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BBtnDelete_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (lBoxFiles.SelectedItem != null)
             {
@@ -150,7 +150,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private void bBtnRefresh_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BBtnRefresh_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (string.IsNullOrEmpty(SelectedPath) || !Directory.Exists(SelectedPath))
             {

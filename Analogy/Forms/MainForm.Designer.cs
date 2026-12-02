@@ -291,7 +291,7 @@
             this.bbtnItemSettings.Id = 30;
             this.bbtnItemSettings.ImageOptions.Image = global::Analogy.Properties.Resources.PageSetup_32x32;
             this.bbtnItemSettings.Name = "bbtnItemSettings";
-            this.bbtnItemSettings.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnItemSettings_ItemClick);
+            this.bbtnItemSettings.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnItemSettings_ItemClick);
             // 
             // bBtnItemExportSettings
             // 
@@ -299,7 +299,7 @@
             this.bBtnItemExportSettings.Id = 70;
             this.bBtnItemExportSettings.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bBtnItemExportSettings.ImageOptions.Image")));
             this.bBtnItemExportSettings.Name = "bBtnItemExportSettings";
-            this.bBtnItemExportSettings.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnItemExportSettings_ItemClick);
+            this.bBtnItemExportSettings.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnItemExportSettings_ItemClick);
             // 
             // bBtnItemImportSettings
             // 
@@ -307,7 +307,7 @@
             this.bBtnItemImportSettings.Id = 71;
             this.bBtnItemImportSettings.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bBtnItemImportSettings.ImageOptions.Image")));
             this.bBtnItemImportSettings.Name = "bBtnItemImportSettings";
-            this.bBtnItemImportSettings.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnItemImportSettings_ItemClick);
+            this.bBtnItemImportSettings.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnItemImportSettings_ItemClick);
             // 
             // bbtnItemExit
             // 
@@ -316,7 +316,7 @@
             this.bbtnItemExit.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bbtnItemExit.ImageOptions.Image")));
             this.bbtnItemExit.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnItemExit.ImageOptions.LargeImage")));
             this.bbtnItemExit.Name = "bbtnItemExit";
-            this.bbtnItemExit.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnItemExit_ItemClick);
+            this.bbtnItemExit.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnItemExit_ItemClick);
             // 
             // bsiGlobalTools
             // 
@@ -389,7 +389,7 @@
             this.bbtnItemChangeLog.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bbtnItemChangeLog.ImageOptions.Image")));
             this.bbtnItemChangeLog.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnItemChangeLog.ImageOptions.LargeImage")));
             this.bbtnItemChangeLog.Name = "bbtnItemChangeLog";
-            this.bbtnItemChangeLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnItemChangeLog_ItemClick);
+            this.bbtnItemChangeLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnItemChangeLog_ItemClick);
             // 
             // bbtnDebugLog
             // 
@@ -397,7 +397,7 @@
             this.bbtnDebugLog.Id = 73;
             this.bbtnDebugLog.ImageOptions.Image = global::Analogy.Properties.Resources.Analogy_image_16x16;
             this.bbtnDebugLog.Name = "bbtnDebugLog";
-            this.bbtnDebugLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnDebugLog_ItemClick);
+            this.bbtnDebugLog.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnDebugLog_ItemClick);
             // 
             // bbtnUpdates
             // 
@@ -406,7 +406,7 @@
             this.bbtnUpdates.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bbtnUpdates.ImageOptions.Image")));
             this.bbtnUpdates.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnUpdates.ImageOptions.LargeImage")));
             this.bbtnUpdates.Name = "bbtnUpdates";
-            this.bbtnUpdates.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnUpdates_ItemClick);
+            this.bbtnUpdates.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnUpdates_ItemClick);
             // 
             // bbtnDataProvidersUpdates
             // 
@@ -414,7 +414,7 @@
             this.bbtnDataProvidersUpdates.Id = 105;
             this.bbtnDataProvidersUpdates.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnDataProvidersUpdates.ImageOptions.LargeImage")));
             this.bbtnDataProvidersUpdates.Name = "bbtnDataProvidersUpdates";
-            this.bbtnDataProvidersUpdates.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnDataProvidersUpdates_ItemClick);
+            this.bbtnDataProvidersUpdates.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnDataProvidersUpdates_ItemClick);
             // 
             // bbiUserSettingsStatistics
             // 
@@ -423,7 +423,7 @@
             this.bbiUserSettingsStatistics.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bbiUserSettingsStatistics.ImageOptions.Image")));
             this.bbiUserSettingsStatistics.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbiUserSettingsStatistics.ImageOptions.LargeImage")));
             this.bbiUserSettingsStatistics.Name = "bbiUserSettingsStatistics";
-            this.bbiUserSettingsStatistics.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiUserStatistics_ItemClick);
+            this.bbiUserSettingsStatistics.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbiUserStatistics_ItemClick);
             // 
             // bbiDownloadStatistics
             // 
@@ -432,7 +432,7 @@
             this.bbiDownloadStatistics.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bbiDownloadStatistics.ImageOptions.Image")));
             this.bbiDownloadStatistics.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbiDownloadStatistics.ImageOptions.LargeImage")));
             this.bbiDownloadStatistics.Name = "bbiDownloadStatistics";
-            this.bbiDownloadStatistics.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiDownloadStatistics_ItemClick);
+            this.bbiDownloadStatistics.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbiDownloadStatistics_ItemClick);
             // 
             // bbtnItemHelp
             // 
@@ -441,7 +441,7 @@
             this.bbtnItemHelp.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bbtnItemHelp.ImageOptions.Image")));
             this.bbtnItemHelp.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnItemHelp.ImageOptions.LargeImage")));
             this.bbtnItemHelp.Name = "bbtnItemHelp";
-            this.bbtnItemHelp.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnItemHelp_ItemClick);
+            this.bbtnItemHelp.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnItemHelp_ItemClick);
             // 
             // btnItemLocalLogs
             // 
@@ -464,7 +464,7 @@
             this.bItemProcess.RibbonStyle = ((DevExpress.XtraBars.Ribbon.RibbonItemStyles)(((DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large | DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText) 
             | DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithoutText)));
             this.bItemProcess.SmallWithTextWidth = 5;
-            this.bItemProcess.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bItemProcess_ItemClick);
+            this.bItemProcess.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BItemProcess_ItemClick);
             // 
             // btnItemDark
             // 
@@ -618,7 +618,7 @@
             this.bBtnClientServer.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bBtnClientServer.ImageOptions.Image")));
             this.bBtnClientServer.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bBtnClientServer.ImageOptions.LargeImage")));
             this.bBtnClientServer.Name = "bBtnClientServer";
-            this.bBtnClientServer.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnClientServer_ItemClick);
+            this.bBtnClientServer.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnClientServer_ItemClick);
             // 
             // bBtnCompareLogs
             // 
@@ -629,7 +629,7 @@
             this.bBtnCompareLogs.Name = "bBtnCompareLogs";
             this.bBtnCompareLogs.RibbonStyle = ((DevExpress.XtraBars.Ribbon.RibbonItemStyles)(((DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large | DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText) 
             | DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithoutText)));
-            this.bBtnCompareLogs.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bBtnCompareLogs_ItemClick);
+            this.bBtnCompareLogs.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BBtnCompareLogs_ItemClick);
             // 
             // bbiExtensions
             // 
@@ -679,7 +679,7 @@
             superToolTip4.Items.Add(toolTipItem4);
             superToolTip4.Items.Add(toolTipTitleItem4);
             this.bbiFileCaching.SuperTip = superToolTip4;
-            this.bbiFileCaching.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiFileCaching_ItemClick);
+            this.bbiFileCaching.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbiFileCaching_ItemClick);
             // 
             // btnErrors
             // 
@@ -690,7 +690,7 @@
             this.btnErrors.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("btnErrors.ImageOptions.LargeImage")));
             this.btnErrors.Name = "btnErrors";
             this.btnErrors.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-            this.btnErrors.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnErrors_ItemClick);
+            this.btnErrors.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BtnErrors_ItemClick);
             // 
             // bbtnStar
             // 
@@ -698,7 +698,7 @@
             this.bbtnStar.Id = 75;
             this.bbtnStar.ImageOptions.Image = global::Analogy.Properties.Resources.GitHub_Mark_32px;
             this.bbtnStar.Name = "bbtnStar";
-            this.bbtnStar.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnStar_ItemClick);
+            this.bbtnStar.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnStar_ItemClick);
             // 
             // bbtnCheckUpdates
             // 

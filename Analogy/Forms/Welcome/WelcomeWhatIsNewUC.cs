@@ -18,7 +18,7 @@ namespace Analogy.Forms.Welcome
             }
         }
 
-        private void sbtnGithubHistory_Click(object sender, EventArgs e)
+        private void SbtnGithubHistory_Click(object sender, EventArgs e)
         {
             GitHubHistoryForm g = new GitHubHistoryForm();
             g.ShowDialog(this);

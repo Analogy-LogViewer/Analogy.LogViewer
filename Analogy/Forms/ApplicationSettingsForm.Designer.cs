@@ -91,7 +91,7 @@ namespace Analogy.Forms
             this.applicationGeneralSettings.Name = "applicationGeneralSettings";
             this.applicationGeneralSettings.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.applicationGeneralSettings.Text = "General Settings";
-            this.applicationGeneralSettings.Click += new System.EventHandler(this.applicationSettings_Click);
+            this.applicationGeneralSettings.Click += new System.EventHandler(this.ApplicationSettings_Click);
             // 
             // ApplicationUISettings
             // 
@@ -99,7 +99,7 @@ namespace Analogy.Forms
             this.ApplicationUISettings.Name = "ApplicationUISettings";
             this.ApplicationUISettings.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.ApplicationUISettings.Text = "UI Settings and Themes";
-            this.ApplicationUISettings.Click += new System.EventHandler(this.applicationUISettings_Click);
+            this.ApplicationUISettings.Click += new System.EventHandler(this.ApplicationUISettings_Click);
             // 
             // messagesFiltering
             // 
@@ -107,7 +107,7 @@ namespace Analogy.Forms
             this.messagesFiltering.Name = "messagesFiltering";
             this.messagesFiltering.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.messagesFiltering.Text = "Filtering and Interactions";
-            this.messagesFiltering.Click += new System.EventHandler(this.messagesFiltering_Click);
+            this.messagesFiltering.Click += new System.EventHandler(this.MessagesFiltering_Click);
             // 
             // MessagesLayout
             // 
@@ -123,7 +123,7 @@ namespace Analogy.Forms
             this.colorSettings.Name = "colorSettings";
             this.colorSettings.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.colorSettings.Text = "Colors Settings";
-            this.colorSettings.Click += new System.EventHandler(this.colorSettings_Click);
+            this.colorSettings.Click += new System.EventHandler(this.ColorSettings_Click);
             // 
             // MessagesColorHighlighting
             // 
@@ -139,7 +139,7 @@ namespace Analogy.Forms
             this.predefinedQueries.Name = "predefinedQueries";
             this.predefinedQueries.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.predefinedQueries.Text = "Predefined queries";
-            this.predefinedQueries.Click += new System.EventHandler(this.predefinedQueries_Click);
+            this.predefinedQueries.Click += new System.EventHandler(this.PredefinedQueries_Click);
             // 
             // DataProviderList
             // 
@@ -155,7 +155,7 @@ namespace Analogy.Forms
             this.realDataProviderElement.Name = "realDataProviderElement";
             this.realDataProviderElement.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.realDataProviderElement.Text = "Real Time Data Providers";
-            this.realDataProviderElement.Click += new System.EventHandler(this.accordionControlElement4_Click);
+            this.realDataProviderElement.Click += new System.EventHandler(this.AccordionControlElement4_Click);
             // 
             // FileAssociationsElement
             // 
@@ -163,7 +163,7 @@ namespace Analogy.Forms
             this.FileAssociationsElement.Name = "FileAssociationsElement";
             this.FileAssociationsElement.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.FileAssociationsElement.Text = "File Associations";
-            this.FileAssociationsElement.Click += new System.EventHandler(this.accordionControlElement5_Click);
+            this.FileAssociationsElement.Click += new System.EventHandler(this.AccordionControlElement5_Click);
             // 
             // DataProviderExternal
             // 
@@ -179,7 +179,7 @@ namespace Analogy.Forms
             this.shortcuts.Name = "shortcuts";
             this.shortcuts.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.shortcuts.Text = "Shortcuts";
-            this.shortcuts.Click += new System.EventHandler(this.shortcuts_Click);
+            this.shortcuts.Click += new System.EventHandler(this.Shortcuts_Click);
             // 
             // FileExtensionsElement
             // 
@@ -195,7 +195,7 @@ namespace Analogy.Forms
             this.updates.Name = "updates";
             this.updates.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.updates.Text = "Updates";
-            this.updates.Click += new System.EventHandler(this.updates_Click);
+            this.updates.Click += new System.EventHandler(this.Updates_Click);
             // 
             // debugging
             // 
@@ -203,7 +203,7 @@ namespace Analogy.Forms
             this.debugging.Name = "debugging";
             this.debugging.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.debugging.Text = "Debugging";
-            this.debugging.Click += new System.EventHandler(this.debugging_Click);
+            this.debugging.Click += new System.EventHandler(this.Debugging_Click);
             // 
             // Donations
             // 
@@ -220,7 +220,7 @@ namespace Analogy.Forms
             this.aceAdvancedMode.Name = "aceAdvancedMode";
             this.aceAdvancedMode.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.aceAdvancedMode.Text = "Advanced Features";
-            this.aceAdvancedMode.Click += new System.EventHandler(this.aceAdvancedMode_Click);
+            this.aceAdvancedMode.Click += new System.EventHandler(this.AceAdvancedMode_Click);
             // 
             // fluentDesignFormControl1
             // 
@@ -244,7 +244,7 @@ namespace Analogy.Forms
             this.bbtnReset.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnReset.ImageOptions.LargeImage")));
             this.bbtnReset.Name = "bbtnReset";
             this.bbtnReset.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bbtnReset.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnReset_ItemClick);
+            this.bbtnReset.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnReset_ItemClick);
             // 
             // fluentDesignFormContainer1
             // 

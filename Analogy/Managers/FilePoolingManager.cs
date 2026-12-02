@@ -118,10 +118,12 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
 
         List<Task> tasks = new();
         if (_watchFile.Path != null)
+        {
             foreach (string? file in Directory.GetFiles(_watchFile.Path, _watchFile.Filter, SearchOption.TopDirectoryOnly))
             {
                 tasks.Add(FileProcessor.Process(OfflineDataProvider, file, _cancellationTokenSource.Token));
             }
+        }
 
         return Task.WhenAll(tasks);
     }

@@ -68,7 +68,7 @@
             this.sbtnDataProvidersSettings.Size = new System.Drawing.Size(149, 33);
             this.sbtnDataProvidersSettings.TabIndex = 3;
             this.sbtnDataProvidersSettings.Text = "Select Data Providers";
-            this.sbtnDataProvidersSettings.Click += new System.EventHandler(this.sbtnDataProvidersSettings_Click);
+            this.sbtnDataProvidersSettings.Click += new System.EventHandler(this.SbtnDataProvidersSettings_Click);
             // 
             // hllcDataProviders
             // 
@@ -80,7 +80,7 @@
             this.hllcDataProviders.TabIndex = 4;
             this.hllcDataProviders.Text = "<href=https://github.com/Analogy-LogViewer/Analogy>List Of Data Providers (Github" +
     ")</href>";
-            this.hllcDataProviders.HyperlinkClick += new DevExpress.Utils.HyperlinkClickEventHandler(this.hllcDataProviders_HyperlinkClick);
+            this.hllcDataProviders.HyperlinkClick += new DevExpress.Utils.HyperlinkClickEventHandler(this.HllcDataProviders_HyperlinkClick);
             // 
             // WelcomeDataProvidersUC
             // 

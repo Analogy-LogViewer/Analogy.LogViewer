@@ -121,22 +121,22 @@ namespace Analogy.Extensions
                 }
             }
         }
-        private void txtbGroupByChars_EditValueChanged(object sender, EventArgs e)
+        private void TxtbGroupByChars_EditValueChanged(object sender, EventArgs e)
         {
             rbGroupByText.Checked = true;
         }
 
-        private void sBtnLength_Click(object sender, EventArgs e)
+        private void SBtnLength_Click(object sender, EventArgs e)
         {
             ApplyGrouping();
         }
 
-        private void nudGroupBychars_ValueChanged(object sender, EventArgs e)
+        private void NudGroupBychars_ValueChanged(object sender, EventArgs e)
         {
             rbGroupByTextLength.Checked = true;
         }
 
-        private void sBtnGroup_Click(object sender, EventArgs e)
+        private void SBtnGroup_Click(object sender, EventArgs e)
         {
             ApplyGrouping();
         }
@@ -163,7 +163,7 @@ namespace Analogy.Extensions
             }
         }
 
-        private void gridViewGrouping_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
+        private void GridViewGrouping_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
         {
             if (e.FocusedRowHandle < 0)
             {

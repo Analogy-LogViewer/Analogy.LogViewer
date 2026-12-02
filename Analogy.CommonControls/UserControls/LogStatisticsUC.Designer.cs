@@ -156,7 +156,7 @@
             this.gridViewGlobal.OptionsView.AutoCalcPreviewLineCount = true;
             this.gridViewGlobal.OptionsView.RowAutoHeight = true;
             this.gridViewGlobal.OptionsView.ShowGroupPanel = false;
-            this.gridViewGlobal.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.gridViewGlobal_FocusedRowChanged);
+            this.gridViewGlobal.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.GridViewGlobal_FocusedRowChanged);
             // 
             // gridColumnGlobalName
             // 
@@ -282,7 +282,7 @@
             this.logGridSource.OptionsView.AutoCalcPreviewLineCount = true;
             this.logGridSource.OptionsView.RowAutoHeight = true;
             this.logGridSource.OptionsView.ShowGroupPanel = false;
-            this.logGridSource.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.logGridSource_FocusedRowChanged);
+            this.logGridSource.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.LogGridSource_FocusedRowChanged);
             // 
             // gridColumnName
             // 
@@ -530,7 +530,7 @@
             this.gridModules.OptionsView.AutoCalcPreviewLineCount = true;
             this.gridModules.OptionsView.RowAutoHeight = true;
             this.gridModules.OptionsView.ShowGroupPanel = false;
-            this.gridModules.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.gridModules_FocusedRowChanged);
+            this.gridModules.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.GridModules_FocusedRowChanged);
             // 
             // gridColumn1
             // 
@@ -766,7 +766,7 @@
             this.sBtnAdd.Size = new System.Drawing.Size(58, 28);
             this.sBtnAdd.TabIndex = 7;
             this.sBtnAdd.Text = "Add";
-            this.sBtnAdd.Click += new System.EventHandler(this.sBtnAdd_Click);
+            this.sBtnAdd.Click += new System.EventHandler(this.SBtnAdd_Click);
             // 
             // chklistItems
             // 
@@ -778,7 +778,7 @@
             this.chklistItems.Name = "chklistItems";
             this.chklistItems.Size = new System.Drawing.Size(952, 93);
             this.chklistItems.TabIndex = 6;
-            this.chklistItems.ItemCheck += new DevExpress.XtraEditors.Controls.ItemCheckEventHandler(this.chklistItems_ItemCheck);
+            this.chklistItems.ItemCheck += new DevExpress.XtraEditors.Controls.ItemCheckEventHandler(this.ChklistItems_ItemCheck);
             // 
             // textEdit1
             // 
@@ -838,7 +838,7 @@
             this.gridViewFreeText.OptionsView.AutoCalcPreviewLineCount = true;
             this.gridViewFreeText.OptionsView.RowAutoHeight = true;
             this.gridViewFreeText.OptionsView.ShowGroupPanel = false;
-            this.gridViewFreeText.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.gridViewFreeText_FocusedRowChanged);
+            this.gridViewFreeText.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.GridViewFreeText_FocusedRowChanged);
             // 
             // gridColumn10
             // 

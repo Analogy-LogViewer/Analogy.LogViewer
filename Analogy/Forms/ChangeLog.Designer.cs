@@ -76,7 +76,7 @@
             this.sBtnOk.Size = new System.Drawing.Size(66, 64);
             this.sBtnOk.TabIndex = 1;
             this.sBtnOk.Text = "OK";
-            this.sBtnOk.Click += new System.EventHandler(this.sBtnOk_Click);
+            this.sBtnOk.Click += new System.EventHandler(this.SBtnOk_Click);
             // 
             // ChangeLog
             // 

@@ -59,7 +59,7 @@
             this.sbtnOK.Size = new System.Drawing.Size(49, 21);
             this.sbtnOK.TabIndex = 5;
             this.sbtnOK.Text = "OK";
-            this.sbtnOK.Click += new System.EventHandler(this.sbtnOK_Click);
+            this.sbtnOK.Click += new System.EventHandler(this.SbtnOK_Click);
             // 
             // labelControl1
             // 
@@ -77,7 +77,7 @@
             this.sbtnCancel.Size = new System.Drawing.Size(49, 21);
             this.sbtnCancel.TabIndex = 7;
             this.sbtnCancel.Text = "Cancel";
-            this.sbtnCancel.Click += new System.EventHandler(this.sbtnCancel_Click);
+            this.sbtnCancel.Click += new System.EventHandler(this.SbtnCancel_Click);
             // 
             // JsonColumnChooserUC
             // 

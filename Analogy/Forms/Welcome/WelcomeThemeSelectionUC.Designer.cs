@@ -146,7 +146,7 @@
             this.sbtnSettingsTheme.Size = new System.Drawing.Size(118, 33);
             this.sbtnSettingsTheme.TabIndex = 24;
             this.sbtnSettingsTheme.Text = "Select Theme";
-            this.sbtnSettingsTheme.Click += new System.EventHandler(this.sbtnSettingsTheme_Click);
+            this.sbtnSettingsTheme.Click += new System.EventHandler(this.SbtnSettingsTheme_Click);
             // 
             // WelcomeThemeSelectionUC
             // 

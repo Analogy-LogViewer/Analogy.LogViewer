@@ -166,7 +166,7 @@ namespace Analogy.UserControls
             this.bbtnClear.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnClear.ImageOptions.LargeImage")));
             this.bbtnClear.Name = "bbtnClear";
             this.bbtnClear.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bbtnClear.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnClear_ItemClick);
+            this.bbtnClear.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnClear_ItemClick);
             // 
             // bbtnHide
             // 
@@ -177,7 +177,7 @@ namespace Analogy.UserControls
             this.bbtnHide.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bbtnHide.ImageOptions.LargeImage")));
             this.bbtnHide.Name = "bbtnHide";
             this.bbtnHide.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            this.bbtnHide.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtnHide_ItemClick);
+            this.bbtnHide.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.BbtnHide_ItemClick);
             // 
             // barDockControlTop
             // 

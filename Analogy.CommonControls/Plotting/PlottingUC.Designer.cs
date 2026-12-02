@@ -101,7 +101,7 @@ namespace Analogy.CommonControls.Plotting
             this.cePoints.Properties.Caption = "Show/Hide Points";
             this.cePoints.Size = new System.Drawing.Size(120, 24);
             this.cePoints.TabIndex = 33;
-            this.cePoints.CheckedChanged += new System.EventHandler(this.cePoints_CheckedChanged);
+            this.cePoints.CheckedChanged += new System.EventHandler(this.CePoints_CheckedChanged);
             // 
             // ceShowHideAll
             // 
@@ -111,7 +111,7 @@ namespace Analogy.CommonControls.Plotting
             this.ceShowHideAll.Properties.Caption = "Show/Hide All";
             this.ceShowHideAll.Size = new System.Drawing.Size(120, 24);
             this.ceShowHideAll.TabIndex = 31;
-            this.ceShowHideAll.CheckedChanged += new System.EventHandler(this.ceShowHideAll_CheckedChanged);
+            this.ceShowHideAll.CheckedChanged += new System.EventHandler(this.CeShowHideAll_CheckedChanged);
             // 
             // ceShowLegend
             // 
@@ -121,7 +121,7 @@ namespace Analogy.CommonControls.Plotting
             this.ceShowLegend.Properties.Caption = "Show Legend";
             this.ceShowLegend.Size = new System.Drawing.Size(120, 24);
             this.ceShowLegend.TabIndex = 30;
-            this.ceShowLegend.CheckedChanged += new System.EventHandler(this.ceShowLegend_CheckedChanged);
+            this.ceShowLegend.CheckedChanged += new System.EventHandler(this.CeShowLegend_CheckedChanged);
             // 
             // sbtnCopyChart
             // 
@@ -130,7 +130,7 @@ namespace Analogy.CommonControls.Plotting
             this.sbtnCopyChart.Size = new System.Drawing.Size(93, 34);
             this.sbtnCopyChart.TabIndex = 29;
             this.sbtnCopyChart.Text = "Copy Chart";
-            this.sbtnCopyChart.Click += new System.EventHandler(this.sbtnCopyChart_Click);
+            this.sbtnCopyChart.Click += new System.EventHandler(this.SbtnCopyChart_Click);
             // 
             // sbtnSaveChart
             // 
@@ -139,7 +139,7 @@ namespace Analogy.CommonControls.Plotting
             this.sbtnSaveChart.Size = new System.Drawing.Size(93, 34);
             this.sbtnSaveChart.TabIndex = 28;
             this.sbtnSaveChart.Text = "Save Chart";
-            this.sbtnSaveChart.Click += new System.EventHandler(this.sbtnSaveChart_Click);
+            this.sbtnSaveChart.Click += new System.EventHandler(this.SbtnSaveChart_Click);
             // 
             // nudRefreshInterval
             // 
@@ -157,7 +157,7 @@ namespace Analogy.CommonControls.Plotting
             this.nudRefreshInterval.Properties.MaskSettings.Set("mask", "n1");
             this.nudRefreshInterval.Size = new System.Drawing.Size(103, 24);
             this.nudRefreshInterval.TabIndex = 27;
-            this.nudRefreshInterval.EditValueChanged += new System.EventHandler(this.nudRefreshInterval_EditValueChanged);
+            this.nudRefreshInterval.EditValueChanged += new System.EventHandler(this.NudRefreshInterval_EditValueChanged);
             // 
             // nudWindow
             // 
@@ -175,7 +175,7 @@ namespace Analogy.CommonControls.Plotting
             this.nudWindow.Properties.MaskSettings.Set("mask", "n0");
             this.nudWindow.Size = new System.Drawing.Size(103, 24);
             this.nudWindow.TabIndex = 26;
-            this.nudWindow.EditValueChanged += new System.EventHandler(this.nudWindow_EditValueChanged);
+            this.nudWindow.EditValueChanged += new System.EventHandler(this.NudWindow_EditValueChanged);
             // 
             // rbChartType
             // 
@@ -190,7 +190,7 @@ namespace Analogy.CommonControls.Plotting
             new DevExpress.XtraEditors.Controls.RadioGroupItem(null, "Pane Per Series - Auto Layout")});
             this.rbChartType.Size = new System.Drawing.Size(562, 52);
             this.rbChartType.TabIndex = 24;
-            this.rbChartType.SelectedIndexChanged += new System.EventHandler(this.rbChartType_SelectedIndexChanged);
+            this.rbChartType.SelectedIndexChanged += new System.EventHandler(this.RbChartType_SelectedIndexChanged);
             // 
             // labelControl2
             // 

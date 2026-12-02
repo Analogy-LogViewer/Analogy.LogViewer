@@ -41,7 +41,7 @@
             this.btnCombineSelected.Size = new System.Drawing.Size(152, 39);
             this.btnCombineSelected.TabIndex = 0;
             this.btnCombineSelected.Text = "Combine Selected";
-            this.btnCombineSelected.Click += new System.EventHandler(this.btnCombineSelected_Click);
+            this.btnCombineSelected.Click += new System.EventHandler(this.BtnCombineSelected_Click);
             // 
             // chklistLogs
             // 

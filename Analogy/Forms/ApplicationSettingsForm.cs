@@ -115,17 +115,17 @@ namespace Analogy.Forms
             fluentDesignFormContainer1.Controls[name].BringToFront();
         }
 
-        private void applicationSettings_Click(object sender, EventArgs e)
+        private void ApplicationSettings_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.ApplicationGeneralSettings);
         }
 
-        private void applicationUISettings_Click(object sender, EventArgs e)
+        private void ApplicationUISettings_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.ApplicationUISettings);
         }
 
-        private void messagesFiltering_Click(object sender, EventArgs e)
+        private void MessagesFiltering_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.MessagesFilteringSettings);
         }
@@ -135,7 +135,7 @@ namespace Analogy.Forms
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.MessagesLayoutSettings);
         }
 
-        private void colorSettings_Click(object sender, EventArgs e)
+        private void ColorSettings_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.ColorSettings);
         }
@@ -145,12 +145,12 @@ namespace Analogy.Forms
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.ColorHighlighting);
         }
 
-        private void predefinedQueries_Click(object sender, EventArgs e)
+        private void PredefinedQueries_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.PredefinedQueriesSettings);
         }
 
-        private void shortcuts_Click(object sender, EventArgs e)
+        private void Shortcuts_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.ShortcutsSettings);
         }
@@ -160,12 +160,12 @@ namespace Analogy.Forms
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.ExtensionsSettings);
         }
 
-        private void updates_Click(object sender, EventArgs e)
+        private void Updates_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.UpdatesSettings);
         }
 
-        private void debugging_Click(object sender, EventArgs e)
+        private void Debugging_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.DebuggingSettings);
         }
@@ -175,12 +175,12 @@ namespace Analogy.Forms
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.DataProvidersSettings);
         }
 
-        private void accordionControlElement4_Click(object sender, EventArgs e)
+        private void AccordionControlElement4_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.RealTimeDataProvidersSettings);
         }
 
-        private void accordionControlElement5_Click(object sender, EventArgs e)
+        private void AccordionControlElement5_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.FilesAssociationSettings);
         }
@@ -190,7 +190,7 @@ namespace Analogy.Forms
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.ExternalLocationsSettings);
         }
 
-        private void bbtnReset_ItemClick(object sender, ItemClickEventArgs e)
+        private void BbtnReset_ItemClick(object sender, ItemClickEventArgs e)
         {
             var result = XtraMessageBox.Show("Are you sure you want to reset all settings to their defaults (also columns' layout)?", @"Reset settings", MessageBoxButtons.YesNo,
                 MessageBoxIcon.Information);
@@ -216,7 +216,7 @@ namespace Analogy.Forms
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.DonationsSettings);
         }
 
-        private void aceAdvancedMode_Click(object sender, EventArgs e)
+        private void AceAdvancedMode_Click(object sender, EventArgs e)
         {
             AddOrBringToFrontUserControl(ApplicationSettingsSelectionType.AdvancedModeSettings);
         }

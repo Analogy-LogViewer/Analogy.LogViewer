@@ -67,7 +67,7 @@
             this.sbtnOpenSettings.Size = new System.Drawing.Size(118, 33);
             this.sbtnOpenSettings.TabIndex = 2;
             this.sbtnOpenSettings.Text = "Open Settings";
-            this.sbtnOpenSettings.Click += new System.EventHandler(this.sbtnOpenSettings_Click);
+            this.sbtnOpenSettings.Click += new System.EventHandler(this.SbtnOpenSettings_Click);
             // 
             // WelcomeGeneralUC
             // 

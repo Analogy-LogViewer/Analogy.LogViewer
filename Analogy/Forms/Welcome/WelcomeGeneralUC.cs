@@ -22,7 +22,7 @@ namespace Analogy.Forms.Welcome
             InitializeComponent();
         }
 
-        private void sbtnOpenSettings_Click(object sender, EventArgs e)
+        private void SbtnOpenSettings_Click(object sender, EventArgs e)
         {
             ApplicationSettingsForm user = new ApplicationSettingsForm(ApplicationSettingsSelectionType.ApplicationGeneralSettings, Settings, FactoriesManager, FoldersAccess, UpdateManager);
             user.ShowDialog(this);

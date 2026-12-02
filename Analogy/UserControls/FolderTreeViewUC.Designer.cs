@@ -61,7 +61,7 @@
             this.txtbFolder.Name = "txtbFolder";
             this.txtbFolder.Size = new System.Drawing.Size(392, 27);
             this.txtbFolder.TabIndex = 12;
-            this.txtbFolder.KeyUp += new System.Windows.Forms.KeyEventHandler(this.txtbFolder_KeyUp);
+            this.txtbFolder.KeyUp += new System.Windows.Forms.KeyEventHandler(this.TxtbFolder_KeyUp);
             // 
             // btnOpenFolder
             // 
@@ -72,7 +72,7 @@
             this.btnOpenFolder.Size = new System.Drawing.Size(26, 23);
             this.btnOpenFolder.TabIndex = 13;
             this.btnOpenFolder.Text = "...";
-            this.btnOpenFolder.Click += new System.EventHandler(this.btnOpenFolder_Click);
+            this.btnOpenFolder.Click += new System.EventHandler(this.BtnOpenFolder_Click);
             // 
             // sbtnRecent
             // 
@@ -85,7 +85,7 @@
             this.sbtnRecent.Size = new System.Drawing.Size(26, 23);
             this.sbtnRecent.TabIndex = 14;
             this.sbtnRecent.ToolTip = "Recent Folders";
-            this.sbtnRecent.MouseUp += new System.Windows.Forms.MouseEventHandler(this.sbtnRecent_MouseUp);
+            this.sbtnRecent.MouseUp += new System.Windows.Forms.MouseEventHandler(this.SbtnRecent_MouseUp);
             // 
             // cmsFolders
             // 

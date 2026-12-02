@@ -71,7 +71,7 @@ namespace Analogy.UserControls
             0,
             0,
             0});
-            this.nudWindow.ValueChanged += new System.EventHandler(this.nudWindow_ValueChanged);
+            this.nudWindow.ValueChanged += new System.EventHandler(this.NudWindow_ValueChanged);
             // 
             // labelControl1
             // 
@@ -118,7 +118,7 @@ namespace Analogy.UserControls
             new DevExpress.XtraEditors.Controls.RadioGroupItem(null, "Pane Per Series - Auto Layout")});
             this.rbChartType.Size = new System.Drawing.Size(565, 75);
             this.rbChartType.TabIndex = 24;
-            this.rbChartType.SelectedIndexChanged += new System.EventHandler(this.rbChartType_SelectedIndexChanged);
+            this.rbChartType.SelectedIndexChanged += new System.EventHandler(this.RbChartType_SelectedIndexChanged);
             // 
             // lblChartType
             // 
@@ -160,7 +160,7 @@ namespace Analogy.UserControls
             0,
             0,
             65536});
-            this.nudRefreshInterval.ValueChanged += new System.EventHandler(this.nudRefreshInterval_ValueChanged);
+            this.nudRefreshInterval.ValueChanged += new System.EventHandler(this.NudRefreshInterval_ValueChanged);
             // 
             // chartControl1
             // 

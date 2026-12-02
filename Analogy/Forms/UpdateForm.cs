@@ -45,7 +45,7 @@ namespace Analogy.Forms
             }
         }
 
-        private async void sbtnCheckUpdate_Click(object sender, EventArgs e)
+        private async void SbtnCheckUpdate_Click(object sender, EventArgs e)
         {
             var (_, release) = await Updater.CheckVersion(true);
             Settings.LastVersionChecked = release;
@@ -60,7 +60,7 @@ namespace Analogy.Forms
             }
         }
 
-        private async void sbtnUpdateNow_Click(object sender, EventArgs e)
+        private async void SbtnUpdateNow_Click(object sender, EventArgs e)
         {
             var downloadInfo = Updater.DownloadInformation;
             if (string.IsNullOrEmpty(downloadInfo.DownloadURL))

@@ -106,7 +106,7 @@ namespace Analogy.UserControls
                 rtboxRight.SelectionColor = Color.Red;
             }
         }
-        private async void sBtnLeft_Click(object sender, EventArgs e)
+        private async void SBtnLeft_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = OfflineAnalogy.FileOpenDialogFilters;
@@ -121,7 +121,7 @@ namespace Analogy.UserControls
             }
         }
 
-        private async void simpleButtonRight_Click(object sender, EventArgs e)
+        private async void SimpleButtonRight_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = OfflineAnalogy.FileOpenDialogFilters;

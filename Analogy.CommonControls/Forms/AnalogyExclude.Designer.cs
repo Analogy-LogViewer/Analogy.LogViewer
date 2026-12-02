@@ -73,7 +73,7 @@
             this.simpleButton2.Size = new System.Drawing.Size(114, 26);
             this.simpleButton2.TabIndex = 9;
             this.simpleButton2.Text = "Deselect All";
-            this.simpleButton2.Click += new System.EventHandler(this.simpleButton2_Click);
+            this.simpleButton2.Click += new System.EventHandler(this.SimpleButton2_Click);
             // 
             // checkedListBoxControl1
             // 
@@ -105,7 +105,7 @@
             this.sBtnCancel.Size = new System.Drawing.Size(37, 11);
             this.sBtnCancel.TabIndex = 8;
             this.sBtnCancel.Text = "Cancel";
-            this.sBtnCancel.Click += new System.EventHandler(this.sBtnCancel_Click);
+            this.sBtnCancel.Click += new System.EventHandler(this.SBtnCancel_Click);
             // 
             // sBtnOk
             // 
@@ -116,7 +116,7 @@
             this.sBtnOk.Size = new System.Drawing.Size(38, 11);
             this.sBtnOk.TabIndex = 7;
             this.sBtnOk.Text = "OK";
-            this.sBtnOk.Click += new System.EventHandler(this.sBtnOk_Click);
+            this.sBtnOk.Click += new System.EventHandler(this.SBtnOk_Click);
             // 
             // AnalogyExclude
             // 

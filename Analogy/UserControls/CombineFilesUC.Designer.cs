@@ -102,7 +102,7 @@
             this.sBtnSave.Size = new System.Drawing.Size(170, 40);
             this.sBtnSave.TabIndex = 12;
             this.sBtnSave.Text = "Save result";
-            this.sBtnSave.Click += new System.EventHandler(this.sBtnSave_Click);
+            this.sBtnSave.Click += new System.EventHandler(this.SBtnSave_Click);
             // 
             // sBtnCombined
             // 
@@ -113,7 +113,7 @@
             this.sBtnCombined.Size = new System.Drawing.Size(250, 40);
             this.sBtnCombined.TabIndex = 11;
             this.sBtnCombined.Text = "Combine selected Files";
-            this.sBtnCombined.Click += new System.EventHandler(this.sBtnCombined_Click);
+            this.sBtnCombined.Click += new System.EventHandler(this.SBtnCombined_Click);
             // 
             // panel1
             // 
