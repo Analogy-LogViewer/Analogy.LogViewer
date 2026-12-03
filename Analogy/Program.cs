@@ -1,3 +1,4 @@
+#pragma warning disable SA1121 // Use built-in type alias
 using Analogy.Common.DataTypes;
 using Analogy.Common.Interfaces;
 using Analogy.Common.Managers;
@@ -26,7 +27,7 @@ namespace Analogy
         public const int WMCOPYDATA = 0x004A;
 
         [DllImport("user32", EntryPoint = "SendMessageA")]
-        private static extern int SendMessage(IntPtr hwnd, int wMsg, IntPtr wParam, IntPtr lParam);
+        private static extern int SendMessage(nint hwnd, int wMsg, nint wParam, nint lParam);
 
         private static IAnalogyUserSettings Settings => ServicesProvider.Instance.GetService<IAnalogyUserSettings>();
         private static IFactoriesManager FactoriesManager => ServicesProvider.Instance.GetService<IFactoriesManager>();
@@ -213,7 +214,7 @@ namespace Analogy
         public static void SendDataMessage(Process targetProcess, string msg)
         {
             //Copy the string message to a global memory area in unicode format
-            IntPtr _stringMessageBuffer = Marshal.StringToHGlobalUni(msg);
+            var _stringMessageBuffer = Marshal.StringToHGlobalUni(msg);
 
             //Prepare copy data structure
             NativeMethods.COPYDATASTRUCT _copyData = new NativeMethods.COPYDATASTRUCT();
@@ -221,7 +222,7 @@ namespace Analogy
             _copyData.lpData = _stringMessageBuffer;
             _copyData.cbData =
                 msg.Length * 2; //Number of bytes required for marshalling this string as a series of unicode characters
-            IntPtr _copyDataBuff = IntPtrAlloc(_copyData);
+            nint _copyDataBuff = IntPtrAlloc(_copyData);
 
             //Send message to the other process
             SendMessage(targetProcess.MainWindowHandle, WMCOPYDATA, IntPtr.Zero, _copyDataBuff);
@@ -231,9 +232,9 @@ namespace Analogy
         }
 
         // Allocate a pointer to an arbitrary structure on the global heap.
-        private static IntPtr IntPtrAlloc<T>(T param)
+        private static nint IntPtrAlloc<T>(T param)
         {
-            IntPtr retval = Marshal.AllocHGlobal(Marshal.SizeOf(param));
+            nint retval = Marshal.AllocHGlobal(Marshal.SizeOf(param));
             Marshal.StructureToPtr(param, retval, false);
             return retval;
         }

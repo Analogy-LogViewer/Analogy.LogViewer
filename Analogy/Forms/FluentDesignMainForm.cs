@@ -44,13 +44,13 @@ namespace Analogy
         private const int WMCOPYDATA = 0x004A;
 
         [DllImport("user32", EntryPoint = "SendMessageA")]
-        private static extern int SendMessage(IntPtr hwnd, int wMsg, IntPtr wParam, IntPtr lParam);
+        private static extern int SendMessage(nint hwnd, int wMsg, nint wParam, nint lParam);
 
         [DllImport("user32.dll")]
-        internal static extern IntPtr SetForegroundWindow(IntPtr hWnd);
+        internal static extern nint SetForegroundWindow(nint hWnd);
 
         [DllImport("user32.dll")]
-        internal static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+        internal static extern bool ShowWindow(nint hWnd, int nCmdShow);
 
         #endregion
 

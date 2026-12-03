@@ -1,4 +1,4 @@
-﻿
+﻿#pragma warning disable SA1121 // Use built-in type alias
 using Analogy.Common.DataTypes;
 using Analogy.Common.Interfaces;
 using Analogy.Common.Managers;
@@ -43,12 +43,12 @@ namespace Analogy.Forms
         private IExtensionsManager ExtensionsManager { get; }
         private const int WMCOPYDATA = 0x004A;
         [DllImport("user32", EntryPoint = "SendMessageA")]
-        private static extern int SendMessage(IntPtr hwnd, int wMsg, IntPtr wParam, IntPtr lParam);
+        private static extern int SendMessage(nint hwnd, int wMsg, nint wParam, nint lParam);
         [DllImport("user32.dll")]
-        internal static extern IntPtr SetForegroundWindow(IntPtr hWnd);
+        internal static extern nint SetForegroundWindow(nint hWnd);
 
         [DllImport("user32.dll")]
-        internal static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+        internal static extern bool ShowWindow(nint hWnd, int nCmdShow);
         private string filePoolingTitle = "File Pooling";
         private string offlineTitle = "Offline log";
         private string onlineTitle = "Online log";
@@ -98,7 +98,7 @@ namespace Analogy.Forms
                 string[] fileNames = { filename };
                 _ = OpenOfflineFileWithSpecificDataProvider(fileNames);
                 Process currentProcess = Process.GetCurrentProcess();
-                IntPtr hWnd = currentProcess.MainWindowHandle;
+                nint hWnd = currentProcess.MainWindowHandle;
                 if (hWnd != IntPtr.Zero)
                 {
                     SetForegroundWindow(hWnd);

@@ -18,7 +18,7 @@
     <PackageVersion Include="Analogy.LogViewer.JsonParser" Version="10.0.0" />
     <PackageVersion Include="Analogy.LogViewer.LiteDB" Version="10.0.0" />
     <PackageVersion Include="Analogy.LogViewer.Log4Net" Version="10.0.0" />
-    <PackageVersion Include="Analogy.LogViewer.LoggersTree" Version="9.0.6" />
+    <PackageVersion Include="Analogy.LogViewer.LoggersTree" Version="10.0.0" />
     <PackageVersion Include="Analogy.LogViewer.NLogProvider" Version="10.0.0" />
     <PackageVersion Include="Analogy.LogViewer.OpenTelemetry" Version="10.0.0" />
     <PackageVersion Include="Analogy.LogViewer.PlainTextParser" Version="10.0.0" />
