@@ -46,7 +46,6 @@
 		<PackageReference Include="Analogy.LogViewer.PlainTextParser" />
 		<PackageReference Include="Analogy.LogViewer.RegexParser" />
 		<PackageReference Include="Analogy.LogViewer.Serilog.WinForms" />
-		<PackageReference Include="Analogy.LogViewer.Sqlite" />
 		<PackageReference Include="Analogy.LogViewer.Template" />
 		<PackageReference Include="Analogy.LogViewer.Template.WinForms" />
 		<PackageReference Include="Analogy.LogViewer.WindowsEventLogs" />
@@ -80,7 +79,9 @@
 			<PackagePath></PackagePath>
 		</None>
 	</ItemGroup>
-
+	<ItemGroup Condition=" '$(TargetFramework)' == 'net11.0-windows' or '$(TargetFramework)' == 'net10.0-windows'">
+		<PackageReference Include="Analogy.LogViewer.Sqlite" />
+	</ItemGroup>
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net11.0-windows' or '$(TargetFramework)' == 'net10.0-windows'">
 		<Reference Include="DevExpress.BonusSkins.v26.1">
 			<HintPath>..\DevExpress\.net core\DevExpress.BonusSkins.v26.1.dll</HintPath>
