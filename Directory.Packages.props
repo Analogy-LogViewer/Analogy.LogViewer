@@ -32,7 +32,7 @@
     <PackageVersion Include="Analogy.LogViewer.XMLParser" Version="10.0.2" />
     <PackageVersion Include="LiteDB" Version="5.0.21" />
     <PackageVersion Include="Markdig" Version="1.6.0" />
-    <PackageVersion Include="MessagePack" Version="3.1.12" />
+    <PackageVersion Include="MessagePack" Version="4.1.1" />
     <PackageVersion Include="Meziantou.Analyzer" Version="3.0.357" />
     <PackageVersion Include="Meziantou.Polyfill" Version="1.0.174" />
     <PackageVersion Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
