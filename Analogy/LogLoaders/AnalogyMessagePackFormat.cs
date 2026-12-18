@@ -5,12 +5,18 @@ using MessagePack;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Analogy.LogLoaders
 {
     public class AnalogyMessagePackFormat
     {
+        private static readonly MessagePackFormatterResolver MessagePackResolver =
+            new MessagePackFormatterResolver(MessagePackFormatterFactory.Default.WithContractless());
+        private static readonly MessagePackSerializerOptions MessagePackOptions =
+            new MessagePackSerializerOptions(MessagePackResolver);
+
         public async Task<IEnumerable<IAnalogyLogMessage>> ReadFromFile(string fileName, CancellationToken token, ILogMessageCreatedHandler messageHandler)
         {
             if (string.IsNullOrEmpty(fileName))
@@ -30,7 +36,7 @@ namespace Analogy.LogLoaders
                 try
                 {
                     byte[] data = File.ReadAllBytes(fileName);
-                    var messages = MessagePackSerializer.Deserialize<List<AnalogyLogMessage>>(data, MessagePack.Resolvers.ContractlessStandardResolver.Options).Cast<IAnalogyLogMessage>().ToList();
+                    var messages = MessagePackSerializer.Deserialize<List<AnalogyLogMessage>>(data, MessagePackOptions).Cast<IAnalogyLogMessage>().ToList();
                     messageHandler.AppendMessages(messages, Utils.GetFileNameAsDataSource(fileName));
                     return messages;
                 }
@@ -53,7 +59,8 @@ namespace Analogy.LogLoaders
         public Task Save(List<IAnalogyLogMessage> messages, string fileName)
             => Task.Factory.StartNew(() =>
             {
-                var data = MessagePackSerializer.Serialize(messages, MessagePack.Resolvers.ContractlessStandardResolver.Options);
+                List<AnalogyLogMessage> serializableMessages = messages.Cast<AnalogyLogMessage>().ToList();
+                var data = MessagePackSerializer.Serialize(serializableMessages, MessagePackOptions);
 
                 //write string to file
                 File.WriteAllBytes(fileName, data);

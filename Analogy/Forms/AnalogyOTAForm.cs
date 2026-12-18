@@ -6,12 +6,18 @@ using DevExpress.XtraEditors;
 using MessagePack;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace Analogy.Forms
 {
     public partial class AnalogyOTAForm : XtraForm
     {
+        private static readonly MessagePackFormatterResolver MessagePackResolver =
+            new MessagePackFormatterResolver(MessagePackFormatterFactory.Default.WithContractless());
+        private static readonly MessagePackSerializerOptions MessagePackOptions =
+            new MessagePackSerializerOptions(MessagePackResolver);
+
         private class ComboboxItem
         {
             public string Name { get; set; }
@@ -81,7 +87,8 @@ namespace Analogy.Forms
             }
             else
             {
-                byte[] data = MessagePackSerializer.Serialize(messages);
+                List<AnalogyLogMessage> serializableMessages = messages.Cast<AnalogyLogMessage>().ToList();
+                byte[] data = MessagePackSerializer.Serialize(serializableMessages, MessagePackOptions);
                 Shareable.SendMessages(data, "");
             }
         }
