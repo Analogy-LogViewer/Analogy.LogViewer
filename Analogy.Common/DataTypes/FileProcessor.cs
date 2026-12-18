@@ -95,7 +95,7 @@ namespace Analogy.Common.DataTypes
                         if (string.IsNullOrEmpty(extractedPath))
                         {
                             string msg = $"File is not supported by {fileDataProvider}. File: {filename}";
-                            Logger.LogCritical("Analogy", msg);
+                            Logger.LogCritical("{Source}: {Message}", "Analogy", msg);
                             AnalogyLogMessage error = new AnalogyErrorMessage(msg, "Analogy");
                             error.Source = nameof(FileProcessor);
                             error.Module = "Analogy";
@@ -132,7 +132,7 @@ namespace Analogy.Common.DataTypes
                     else
                     {
                         string msg = $"File is not supported by {fileDataProvider}. File: {filename}";
-                        Logger.LogCritical("Analogy", msg);
+                        Logger.LogCritical("{Source}: {Message}", "Analogy", msg);
                         AnalogyLogMessage error = new AnalogyErrorMessage(msg, "Analogy");
                         error.Source = nameof(FileProcessor);
                         error.Module = "Analogy";
@@ -143,7 +143,7 @@ namespace Analogy.Common.DataTypes
             }
             catch (Exception e)
             {
-                Logger.LogCritical("Analogy", $"Error parsing file: {e}{Environment.NewLine}{e.StackTrace}");
+                Logger.LogCritical("{Source}: Error parsing file: {Error}{NewLine}{StackTrace}", "Analogy", e, Environment.NewLine, e.StackTrace);
                 var error = new AnalogyErrorMessage($"Error reading file {filename}: Error: {e.Message}{Environment.NewLine}{e.StackTrace}", "Analogy");
                 error.Source = nameof(FileProcessor);
                 error.Module = "Analogy";
@@ -171,7 +171,7 @@ namespace Analogy.Common.DataTypes
             }
             else
             {
-                Logger.LogError(nameof(UnzipFilesIntoTempFolder), $"Unsupported file: {zipPath}.");
+                Logger.LogError("{Method}: Unsupported file: {ZipPath}.", nameof(UnzipFilesIntoTempFolder), zipPath);
                 return string.Empty;
             }
 
@@ -218,8 +218,7 @@ namespace Analogy.Common.DataTypes
 
                     if (!Directory.GetFiles(extractPath, "*", SearchOption.AllDirectories).Any())
                     {
-                        Logger.LogError(nameof(UnzipFilesIntoTempFolder),
-                            "Zip file does not contain any supported files");
+                        Logger.LogError("{Method}: Zip file does not contain any supported files", nameof(UnzipFilesIntoTempFolder));
                     }
                 }
             }

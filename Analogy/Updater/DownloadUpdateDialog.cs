@@ -17,7 +17,7 @@ namespace Analogy.Updater
 {
     internal partial class DownloadUpdateDialog : XtraForm
     {
-        public static IWebProxy? Proxy;
+        public static IWebProxy? Proxy { get; set; }
         private readonly string downloadURL;
         private readonly string targetFolder;
         private readonly TargetFrameworkAttribute currentFrameworkAttribute;

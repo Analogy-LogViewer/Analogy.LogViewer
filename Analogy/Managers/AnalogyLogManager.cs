@@ -24,7 +24,6 @@ namespace Analogy.Managers
 
         public bool HasErrorMessages => messages.Any(m => m.Level == AnalogyLogLevel.Critical || m.Level == AnalogyLogLevel.Error);
         public bool HasWarningMessages => messages.Any(m => m.Level == AnalogyLogLevel.Warning);
-        private bool contentChanged;
         private List<IAnalogyLogMessage> messages;
         public event EventHandler OnNewError;
         public List<string> IgnoredMessages;
@@ -104,8 +103,7 @@ namespace Analogy.Managers
             if (messages.Any())
             {
                 messages.Clear();
-                contentChanged = true;
-            }
+                }
         }
 
         public void LogError(string error, string source)
@@ -115,7 +113,6 @@ namespace Analogy.Managers
                 return;
             }
 
-            contentChanged = true;
             messages.Add(new AnalogyLogMessage(error, AnalogyLogLevel.Error, AnalogyLogClass.General, source));
             OnNewError?.Invoke(this, EventArgs.Empty);
             AnalogyErrorMessage err = new AnalogyErrorMessage(error, source);
@@ -128,7 +125,6 @@ namespace Analogy.Managers
                 return;
             }
 
-            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Information, AnalogyLogClass.General, source));
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
             OnNewMessage?.Invoke(this, (err, source));
@@ -140,7 +136,6 @@ namespace Analogy.Managers
                 return;
             }
 
-            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Warning, AnalogyLogClass.General, source));
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
             err.Level = AnalogyLogLevel.Warning;
@@ -153,7 +148,6 @@ namespace Analogy.Managers
                 return;
             }
 
-            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Debug, AnalogyLogClass.General, source));
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
             err.Level = AnalogyLogLevel.Debug;
@@ -166,7 +160,6 @@ namespace Analogy.Managers
                 return;
             }
 
-            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Critical, AnalogyLogClass.General, source));
             OnNewError?.Invoke(this, EventArgs.Empty);
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
@@ -187,7 +180,6 @@ namespace Analogy.Managers
                 return;
             }
 
-            contentChanged = true;
             messages.Add(error);
             OnNewError?.Invoke(this, EventArgs.Empty);
             OnNewMessage?.Invoke(this, (error, error.Source));
@@ -229,7 +221,6 @@ namespace Analogy.Managers
         {
             try
             {
-                AnalogyLogLevel level;
                 string text = formatter(state, exception);
 
                 switch (logLevel)
@@ -251,7 +242,6 @@ namespace Analogy.Managers
                         LogError(text);
                         break;
                     case LogLevel.None:
-                        level = AnalogyLogLevel.None;
                         break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(logLevel), logLevel, null);

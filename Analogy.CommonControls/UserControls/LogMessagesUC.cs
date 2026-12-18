@@ -165,7 +165,6 @@ namespace Analogy.CommonControls.UserControls
             set => logGrid = value;
         }
 
-        private bool _realTimeMode;
         public bool RealTimeMode
         {
             set
@@ -2372,7 +2371,7 @@ namespace Analogy.CommonControls.UserControls
 
                 return true;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return false;
             }
@@ -2426,7 +2425,7 @@ namespace Analogy.CommonControls.UserControls
         }
         public int LocateDateRowByValue(int startRowHandle, DateTime val)
         {
-            if (!LogGrid.DataController.IsReady || val == null)
+            if (!LogGrid.DataController.IsReady)
             {
                 return int.MinValue;
             }

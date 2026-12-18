@@ -25,7 +25,11 @@ namespace Analogy.Plotting
             set => FileName = value;
         }
         public event EventHandler<AnalogyPlottingPointData>? OnNewPointData;
-        public event EventHandler<List<AnalogyPlottingPointData>>? OnNewPointsData;
+        public event EventHandler<List<AnalogyPlottingPointData>>? OnNewPointsData
+        {
+            add { }
+            remove { }
+        }
         private readonly AnalogyCustomXAxisPlot xAxisType;
         private CancellationToken token;
         private long processed;

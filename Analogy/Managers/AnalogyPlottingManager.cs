@@ -8,10 +8,10 @@ namespace Analogy.Managers
 {
     public class AnalogyPlottingManager
     {
-        private static readonly Lazy<AnalogyPlottingManager> instance =
+        private static readonly Lazy<AnalogyPlottingManager> InstanceLazy =
             new Lazy<AnalogyPlottingManager>(() => new AnalogyPlottingManager());
 
-        public static AnalogyPlottingManager Instance => instance.Value;
+        public static AnalogyPlottingManager Instance => InstanceLazy.Value;
 
         private Dictionary<IAnalogyPlotting, AnalogyPlottingInteractor> Interactors { get; }
 

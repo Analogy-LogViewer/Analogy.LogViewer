@@ -48,7 +48,6 @@ namespace Analogy.Common.Managers
         {
             try
             {
-                AnalogyLogLevel level;
                 string text = formatter(state, exception);
 
                 switch (logLevel)
@@ -70,7 +69,6 @@ namespace Analogy.Common.Managers
                         LogError(text);
                         break;
                     case LogLevel.None:
-                        level = AnalogyLogLevel.None;
                         break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(logLevel), logLevel, null);

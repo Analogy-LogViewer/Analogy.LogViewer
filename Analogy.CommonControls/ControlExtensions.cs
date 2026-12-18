@@ -19,7 +19,7 @@ namespace Analogy.CommonControls
                     source.Invoke(new Action(() => action(source)));
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //ignore
             }

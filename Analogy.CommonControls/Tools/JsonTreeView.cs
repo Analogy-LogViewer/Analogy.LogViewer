@@ -62,16 +62,14 @@ namespace Analogy.CommonControls.Tools
                     output = JToken.Parse(strInput);
                     return true;
                 }
-                catch (JsonReaderException jex)
+                catch (JsonReaderException)
                 {
                     //Exception in parsing json
-                    //optional: LogError(jex);
                     output = null;
                     return false;
                 }
-                catch (Exception ex) //some other exception
+                catch (Exception) //some other exception
                 {
-                    //optional: LogError(ex);
                     output = null;
                     return false;
                 }
@@ -372,7 +370,7 @@ namespace Analogy.CommonControls.Tools
                 }
                 EndUpdate();
             }
-            catch (Exception e)
+            catch (Exception)
             {
             }
         }

@@ -8,9 +8,9 @@ namespace Analogy.Managers
 {
     public class AnalogyNonPersistSettings
     {
-        private static readonly Lazy<AnalogyNonPersistSettings> instance =
+        private static readonly Lazy<AnalogyNonPersistSettings> InstanceLazy =
             new Lazy<AnalogyNonPersistSettings>(() => new AnalogyNonPersistSettings());
-        public static AnalogyNonPersistSettings Instance => instance.Value;
+        public static AnalogyNonPersistSettings Instance => InstanceLazy.Value;
         private static string AnalogyRegistryKey => @"SOFTWARE\Analogy.LogViewer";
         public List<string> AdditionalAssembliesDependenciesLocations { get; }
         public bool DisableUpdatesByDataProvidersOverrides { get; set; }

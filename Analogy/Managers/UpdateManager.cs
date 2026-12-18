@@ -23,9 +23,7 @@ namespace Analogy.Managers
     public class UpdateManager
     {
         private IAnalogyUserSettings Settings { get; }
-        private string repository = @"https://api.github.com/repos/Analogy-LogViewer/Analogy.LogViewer";
         public bool EnableUpdate => UpdateMode != UpdateMode.Never;
-        private string updaterRepository = @"https://api.github.com/repos/Analogy-LogViewer/Analogy.Updater";
 
         public List<DataProviderInformation> SupportedDataProviders { get; set; }
         public UpdateMode UpdateMode
