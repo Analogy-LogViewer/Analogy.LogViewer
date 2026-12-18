@@ -14,9 +14,9 @@ namespace Analogy.UserControls
 {
     public partial class OnlineUCLogs : XtraUserControl, IUserControlWithUCLogs
     {
+        private static int clearHistoryCounter;
         private FileProcessingManager FileProcessingManager { get; }
-        private bool _showHistory = ServicesProvider.Instance.GetService<IAnalogyUserSettings>().ShowHistoryOfClearedMessages;
-        private static int _clearHistoryCounter;
+        private bool showHistory = ServicesProvider.Instance.GetService<IAnalogyUserSettings>().ShowHistoryOfClearedMessages;
         public bool Enable { get; set; } = true;
         public OnlineUCLogs(IAnalogyRealTimeDataProvider realTime, FileProcessingManager fileProcessingManager)
         {
@@ -42,10 +42,10 @@ namespace Analogy.UserControls
 
         private void UcLogs1_OnHistoryCleared(object sender, AnalogyClearedHistoryEventArgs e)
         {
-            Interlocked.Increment(ref _clearHistoryCounter);
+            Interlocked.Increment(ref clearHistoryCounter);
             listBoxClearHistory.SelectedIndexChanged -= ListBoxClearHistoryIndexChanged;
-            spltMain.Panel1Collapsed = !_showHistory;
-            string entry = $"History #{_clearHistoryCounter} ({e.ClearedMessages.Count} messages)";
+            spltMain.Panel1Collapsed = !showHistory;
+            string entry = $"History #{clearHistoryCounter} ({e.ClearedMessages.Count} messages)";
             FileProcessingManager.DoneProcessingFile(e.ClearedMessages, entry);
             listBoxClearHistory.Items.Add(entry);
             listBoxClearHistory.SelectedItem = null;
@@ -83,7 +83,7 @@ namespace Analogy.UserControls
                 return;
             }
 
-            _showHistory = false;
+            showHistory = false;
             spltMain.Panel1Collapsed = true;
         }
 

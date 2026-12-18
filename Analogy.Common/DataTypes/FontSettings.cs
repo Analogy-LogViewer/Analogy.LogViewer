@@ -16,7 +16,8 @@ namespace Analogy.Common.DataTypes
         public float GridFontSize { get; set; }
         public string FontName { get; set; }
         public float FontSize { get; set; }
-        [JsonIgnore] public Font UIFont => new Font(FontName, FontSize, FontStyle.Regular, GraphicsUnit.Point);
+        [JsonIgnore]
+        public Font UIFont => new Font(FontName, FontSize, FontStyle.Regular, GraphicsUnit.Point);
         public string MenuFontName { get; set; }
         public float MenuFontSize { get; set; }
 

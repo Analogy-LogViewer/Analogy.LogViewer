@@ -14,20 +14,20 @@ namespace Analogy.CommonControls.UserControls
 {
     public partial class ValuesPlotterUC : UserControl, IAnalogyPlotting
     {
-        private readonly AnalogyPlottingInteractor _interactor;
-        private readonly List<(string SeriesName, AnalogyPlottingSeriesType SeriesViewType)> _series;
-        private Func<List<IAnalogyLogMessage>> _messages;
-        private PlottingUC _plottingUC;
+        private readonly AnalogyPlottingInteractor interactor;
+        private readonly List<(string SeriesName, AnalogyPlottingSeriesType SeriesViewType)> series;
+        private Func<List<IAnalogyLogMessage>> messages;
+        private PlottingUC plottingUC;
 
         public ValuesPlotterUC()
         {
-            _interactor = new AnalogyPlottingInteractor();
+            interactor = new AnalogyPlottingInteractor();
             InitializeComponent();
             ActiveColumns = new BindingList<string>();
             ColumnNames = new BindingList<string>();
             CmbColumns.DataSource = ColumnNames;
             LstPlotted.DataSource = ActiveColumns;
-            _series = new List<(string SeriesName, AnalogyPlottingSeriesType SeriesViewType)>();
+            series = new List<(string SeriesName, AnalogyPlottingSeriesType SeriesViewType)>();
         }
 
         public BindingList<string> ColumnNames { get; set; }
@@ -35,7 +35,7 @@ namespace Analogy.CommonControls.UserControls
 
         public IEnumerable<(string SeriesName, AnalogyPlottingSeriesType SeriesViewType)> GetChartSeries()
         {
-            return _series;
+            return series;
         }
 
         public Task InitializePlotting(IAnalogyPlottingInteractor uiInteractor, ILogger logger)
@@ -45,18 +45,18 @@ namespace Analogy.CommonControls.UserControls
 
         public Task StartPlotting()
         {
-            _plottingUC = new PlottingUC(this, _interactor);
-            PnlPlot.Controls.Add(_plottingUC);
-            _plottingUC.Dock = DockStyle.Fill;
-            _plottingUC.Start();
-            foreach ((string SeriesName, AnalogyPlottingSeriesType SeriesViewType) series in _series)
+            plottingUC = new PlottingUC(this, interactor);
+            PnlPlot.Controls.Add(plottingUC);
+            plottingUC.Dock = DockStyle.Fill;
+            plottingUC.Start();
+            foreach ((string SeriesName, AnalogyPlottingSeriesType SeriesViewType) series in series)
             {
-                List<IAnalogyLogMessage> messages = _messages.Invoke().Where(i => i.AdditionalProperties != null && i.AdditionalProperties.ContainsKey(series.SeriesName)).OrderBy(i => i.Date)
+                List<IAnalogyLogMessage> messages = this.messages.Invoke().Where(i => i.AdditionalProperties != null && i.AdditionalProperties.ContainsKey(series.SeriesName)).OrderBy(i => i.Date)
                     .ToList();
                 List<AnalogyPlottingPointData> points = new(messages.Count);
                 foreach (IAnalogyLogMessage message in messages)
                 {
-                    if (double.TryParse(message.AdditionalProperties![series.SeriesName], out double val))
+                    if (double.TryParse(message.AdditionalProperties![series.SeriesName], System.Globalization.CultureInfo.InvariantCulture, out double val))
                     {
                         AnalogyPlottingPointData data = new(series.SeriesName, val, message.Date);
                         points.Add(data);
@@ -69,11 +69,11 @@ namespace Analogy.CommonControls.UserControls
 
         public Task StopPlotting()
         {
-            if (_plottingUC != null)
+            if (plottingUC != null)
             {
-                _plottingUC.Stop();
-                PnlPlot.Controls.Remove(_plottingUC);
-                _plottingUC.Dispose();
+                plottingUC.Stop();
+                PnlPlot.Controls.Remove(plottingUC);
+                plottingUC.Dispose();
             }
             return Task.CompletedTask;
         }
@@ -86,16 +86,16 @@ namespace Analogy.CommonControls.UserControls
 
         public void Init(Func<List<IAnalogyLogMessage>> messagesFunc, ILogger analogyLogger)
         {
-            _ = InitializePlotting(_interactor, analogyLogger);
-            _messages = messagesFunc;
+            _ = InitializePlotting(interactor, analogyLogger);
+            messages = messagesFunc;
             RefreshColumnList();
         }
 
         private void RefreshColumnList()
         {
-            List<IAnalogyLogMessage> m = _messages.Invoke();
+            List<IAnalogyLogMessage> m = messages.Invoke();
             ColumnNames.Clear();
-            IOrderedEnumerable<string> columns = m.Where(i => i.AdditionalProperties != null).SelectMany(i => i.AdditionalProperties!.Keys).Distinct().OrderBy(i => i);
+            IOrderedEnumerable<string> columns = m.Where(i => i.AdditionalProperties != null).SelectMany(i => i.AdditionalProperties!.Keys).Distinct(StringComparer.Ordinal).OrderBy(i => i, StringComparer.Ordinal);
             foreach (string column in columns)
             {
                 ColumnNames.Add(column);
@@ -119,7 +119,7 @@ namespace Analogy.CommonControls.UserControls
         {
             ActiveColumns.Add(column);
             await StopPlotting();
-            _series.Add((column, AnalogyPlottingSeriesType.Line));
+            series.Add((column, AnalogyPlottingSeriesType.Line));
             await StartPlotting();
         }
 
@@ -127,7 +127,7 @@ namespace Analogy.CommonControls.UserControls
         {
             ActiveColumns.Remove(column);
             await StopPlotting();
-            _series.Remove((column, AnalogyPlottingSeriesType.Line));
+            series.Remove((column, AnalogyPlottingSeriesType.Line));
             await StartPlotting();
         }
 
@@ -147,11 +147,11 @@ namespace Analogy.CommonControls.UserControls
 
         public void AppendMessage(IAnalogyLogMessage message, string dataSource)
         {
-            foreach ((string SeriesName, AnalogyPlottingSeriesType SeriesViewType) series in _series)
+            foreach ((string SeriesName, AnalogyPlottingSeriesType SeriesViewType) series in series)
             {
                 if (message.AdditionalProperties != null && message.AdditionalProperties.ContainsKey(series.SeriesName))
                 {
-                    if (double.TryParse(message.AdditionalProperties![series.SeriesName], out double val))
+                    if (double.TryParse(message.AdditionalProperties![series.SeriesName], System.Globalization.CultureInfo.InvariantCulture, out double val))
                     {
                         AnalogyPlottingPointData data = new(series.SeriesName, val, message.Date);
                         OnNewPointData?.Invoke(this, data);
@@ -162,14 +162,14 @@ namespace Analogy.CommonControls.UserControls
 
         public void AppendMessages(List<IAnalogyLogMessage> messages, string dataSource)
         {
-            foreach ((string SeriesName, AnalogyPlottingSeriesType SeriesViewType) series in _series)
+            foreach ((string SeriesName, AnalogyPlottingSeriesType SeriesViewType) series in series)
             {
                 List<IAnalogyLogMessage> messagesFiltered = messages.Where(i => i.AdditionalProperties != null && i.AdditionalProperties.ContainsKey(series.SeriesName)).OrderBy(i => i.Date)
                     .ToList();
                 List<AnalogyPlottingPointData> points = new(messagesFiltered.Count);
                 foreach (IAnalogyLogMessage message in messagesFiltered)
                 {
-                    if (double.TryParse(message.AdditionalProperties![series.SeriesName], out double val))
+                    if (double.TryParse(message.AdditionalProperties![series.SeriesName], System.Globalization.CultureInfo.InvariantCulture, out double val))
                     {
                         AnalogyPlottingPointData data = new(series.SeriesName, val, message.Date);
                         points.Add(data);

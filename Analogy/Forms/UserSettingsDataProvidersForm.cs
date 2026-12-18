@@ -27,7 +27,7 @@ namespace Analogy.Forms
             public override string ToString() => $"{Name} ({ID})";
         }
 
-        private readonly int _initialSelection = -1;
+        private readonly int initialSelection = -1;
 
         public UserSettingsDataProvidersForm(IFactoriesManager factoriesManager)
         {
@@ -37,15 +37,15 @@ namespace Analogy.Forms
 
         public UserSettingsDataProvidersForm(int tabIndex, IFactoriesManager factoriesManager) : this(factoriesManager)
         {
-            _initialSelection = tabIndex;
+            initialSelection = tabIndex;
         }
 
         public UserSettingsDataProvidersForm(string tabName, IFactoriesManager factoriesManager) : this(factoriesManager)
         {
-            var tab = tabControlMain.TabPages.SingleOrDefault(t => t.Name == tabName);
+            var tab = tabControlMain.TabPages.SingleOrDefault(t => string.Equals(t.Name, tabName, StringComparison.Ordinal));
             if (tab != null)
             {
-                _initialSelection = tab.TabIndex;
+                initialSelection = tab.TabIndex;
             }
         }
 
@@ -75,9 +75,9 @@ namespace Analogy.Forms
             Icon = ServicesProvider.Instance.GetService<IAnalogyUserSettings>().GetIcon();
             LoadSettings();
 
-            if (_initialSelection >= 0)
+            if (initialSelection >= 0)
             {
-                tabControlMain.SelectedTabPageIndex = _initialSelection;
+                tabControlMain.SelectedTabPageIndex = initialSelection;
             }
         }
 

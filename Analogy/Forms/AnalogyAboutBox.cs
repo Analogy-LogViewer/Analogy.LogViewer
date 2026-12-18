@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace Analogy.Forms
 {
-    partial class AnalogyAboutBox : XtraForm
+    internal partial class AnalogyAboutBox : XtraForm
     {
         private int SelectedTab { get; set; }
         public AnalogyAboutBox()
@@ -28,7 +28,6 @@ namespace Analogy.Forms
         {
             SelectedTab = selectedTab;
         }
-        #region Assembly Attribute Accessors
 
         public string AssemblyTitle
         {
@@ -45,12 +44,12 @@ namespace Analogy.Forms
                     }
                 }
 
-                return System.IO.Path.GetFileNameWithoutExtension(Assembly.GetExecutingAssembly().CodeBase);
+                return System.IO.Path.GetFileNameWithoutExtension(Assembly.GetExecutingAssembly().Location);
             }
         }
 
         public string AssemblyVersion =>
-            FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
+            FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion ?? "";
 
         public string AssemblyDescription
         {
@@ -111,8 +110,6 @@ namespace Analogy.Forms
                 return ((AssemblyCompanyAttribute)attributes[0]).Company;
             }
         }
-
-        #endregion
 
         private void BtnOK_Click(object sender, EventArgs e)
         {

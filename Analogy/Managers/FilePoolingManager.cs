@@ -14,32 +14,32 @@ namespace Analogy.Managers;
 
 internal class FilePoolingManager : ILogMessageCreatedHandler
 {
-    private readonly CancellationTokenSource _cancellationTokenSource;
-    private readonly AnalogyLogMessageCustomEqualityComparer _customEqualityComparer;
-    private readonly UCLogs _logUI;
-    private readonly List<IAnalogyLogMessage> _messages;
+    private readonly CancellationTokenSource cancellationTokenSource;
+    private readonly AnalogyLogMessageCustomEqualityComparer customEqualityComparer;
+    private readonly UCLogs logUI;
+    private readonly List<IAnalogyLogMessage> messages;
 
     //Instantiate a Singleton of the Semaphore with a value of 1. This means that only 1 thread can be granted access at a time.
-    private readonly SemaphoreSlim _watcherSemaphore = new(1, 1);
+    private readonly SemaphoreSlim watcherSemaphore = new(1, 1);
 
-    private readonly object _sync;
-    private DateTime _lastRead;
-    private DateTime _lastWriteTime = DateTime.MinValue;
-    private bool _readingInprogress;
-    private FileSystemWatcher _watchFile;
+    private readonly object sync;
+    private DateTime lastRead;
+    private DateTime lastWriteTime = DateTime.MinValue;
+    private bool readingInprogress;
+    private FileSystemWatcher watchFile;
     public EventHandler<(List<IAnalogyLogMessage> Messages, string DataSource)> OnNewMessages;
     private IAnalogyUserSettings Settings { get; }
 
     public FilePoolingManager(IAnalogyUserSettings settings, string filter, string initialFilename, UCLogs logUI,
         IAnalogyOfflineDataProviderWinForms offlineDataProvider)
     {
-        _sync = new object();
+        sync = new object();
         Settings = settings;
-        _logUI = logUI;
-        _customEqualityComparer = new AnalogyLogMessageCustomEqualityComparer { CompareId = false };
-        _cancellationTokenSource = new CancellationTokenSource();
+        this.logUI = logUI;
+        customEqualityComparer = new AnalogyLogMessageCustomEqualityComparer { CompareId = false };
+        cancellationTokenSource = new CancellationTokenSource();
         OfflineDataProvider = offlineDataProvider;
-        _messages = new List<IAnalogyLogMessage>();
+        messages = new List<IAnalogyLogMessage>();
         FileName = initialFilename;
         FileFilter = filter;
         FileProcessor = new FileProcessor(Settings, this, ServicesProvider.Instance.GetService<FileProcessingManager>(), ServicesProvider.Instance.GetService<ILogger>());
@@ -57,24 +57,24 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
 
     public void AppendMessage(IAnalogyLogMessage message, string dataSource)
     {
-        lock (_sync)
+        lock (sync)
         {
-            if (!_messages.Contains(message))
+            if (!messages.Contains(message))
             {
-                _messages.Add(message);
+                messages.Add(message);
                 OnNewMessages?.Invoke(this, (new List<IAnalogyLogMessage> { message }, dataSource));
             }
         }
     }
 
-    public void AppendMessages(List<IAnalogyLogMessage> messagesFromFile, string dataSource)
+    public void AppendMessages(List<IAnalogyLogMessage> messages, string dataSource)
     {
-        lock (_sync)
+        lock (sync)
         {
-            List<IAnalogyLogMessage> newMessages = messagesFromFile.Except(_messages, _customEqualityComparer).ToList();
+            List<IAnalogyLogMessage> newMessages = messages.Except(messages, customEqualityComparer).ToList();
             if (newMessages.Any())
             {
-                _messages.AddRange(newMessages);
+                this.messages.AddRange(newMessages);
                 OnNewMessages?.Invoke(this, (newMessages, dataSource));
             }
         }
@@ -88,19 +88,19 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
     public Task Init()
     {
         HasFileFilter = !FileFilter.Equals(FileName);
-        _watchFile = new FileSystemWatcher
+        watchFile = new FileSystemWatcher
         {
             Path = Path.GetDirectoryName(FileName),
             Filter = Path.GetFileName(FileFilter),
         };
-        _watchFile.Changed += WatchFile_Changed;
+        watchFile.Changed += WatchFile_Changed;
         if (!HasFileFilter)
         {
-            _watchFile.Deleted += WatchFile_Deleted;
-            _watchFile.Renamed += WatchFile_Renamed;
+            watchFile.Deleted += WatchFile_Deleted;
+            watchFile.Renamed += WatchFile_Renamed;
         }
-        _watchFile.Error += WatchFile_Error;
-        _watchFile.EnableRaisingEvents = true;
+        watchFile.Error += WatchFile_Error;
+        watchFile.EnableRaisingEvents = true;
         AnalogyLogMessage m = new()
         {
             Text = $"Start monitoring file {FileFilter}.",
@@ -113,15 +113,15 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
         OnNewMessages?.Invoke(this, (new List<IAnalogyLogMessage> { m }, FileName));
         if (!HasFileFilter)
         {
-            return FileProcessor.Process(OfflineDataProvider, FileName, _cancellationTokenSource.Token);
+            return FileProcessor.Process(OfflineDataProvider, FileName, cancellationTokenSource.Token);
         }
 
         List<Task> tasks = new();
-        if (_watchFile.Path != null)
+        if (watchFile.Path != null)
         {
-            foreach (string? file in Directory.GetFiles(_watchFile.Path, _watchFile.Filter, SearchOption.TopDirectoryOnly))
+            foreach (string? file in Directory.GetFiles(watchFile.Path, watchFile.Filter, SearchOption.TopDirectoryOnly))
             {
-                tasks.Add(FileProcessor.Process(OfflineDataProvider, file, _cancellationTokenSource.Token));
+                tasks.Add(FileProcessor.Process(OfflineDataProvider, file, cancellationTokenSource.Token));
             }
         }
 
@@ -130,24 +130,24 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
 
     public void StopMonitoring()
     {
-        _watchFile.EnableRaisingEvents = false;
-        _watchFile.Changed -= WatchFile_Changed;
+        watchFile.EnableRaisingEvents = false;
+        watchFile.Changed -= WatchFile_Changed;
         if (!HasFileFilter)
         {
-            _watchFile.Deleted -= WatchFile_Deleted;
-            _watchFile.Renamed -= WatchFile_Renamed;
+            watchFile.Deleted -= WatchFile_Deleted;
+            watchFile.Renamed -= WatchFile_Renamed;
         }
-        _watchFile.Error -= WatchFile_Error;
-        _watchFile.Dispose();
+        watchFile.Error -= WatchFile_Error;
+        watchFile.Dispose();
     }
 
     private void WatchFile_Error(object sender, ErrorEventArgs e)
     {
-        _watcherSemaphore.Wait();
+        watcherSemaphore.Wait();
         try
         {
-            _watchFile.EnableRaisingEvents = false;
-            _watchFile.Dispose();
+            watchFile.EnableRaisingEvents = false;
+            watchFile.Dispose();
             AnalogyLogMessage m = new()
             {
                 Text = $"Error monitoring file {FileName}. Reason {e.GetException()}",
@@ -161,16 +161,16 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
         }
         finally
         {
-            _watcherSemaphore.Release();
+            watcherSemaphore.Release();
         }
     }
 
     private async void WatchFile_Renamed(object sender, RenamedEventArgs e)
     {
-        await _watcherSemaphore.WaitAsync();
+        await watcherSemaphore.WaitAsync();
         try
         {
-            _watchFile.EnableRaisingEvents = false;
+            watchFile.EnableRaisingEvents = false;
             AnalogyLogMessage m = new()
             {
                 Text = $"{FileName} has changed to {e.FullPath} from {e.OldName}. restarting monitoring",
@@ -180,22 +180,22 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
                 Class = AnalogyLogClass.General,
                 Date = DateTime.Now,
             };
-            _watchFile.Dispose();
+            watchFile.Dispose();
             OnNewMessages?.Invoke(this, (new List<IAnalogyLogMessage> { m }, FileName));
             await Init();
         }
         finally
         {
-            _watcherSemaphore.Release();
+            watcherSemaphore.Release();
         }
     }
 
     private void WatchFile_Deleted(object sender, FileSystemEventArgs e)
     {
-        _watcherSemaphore.Wait();
+        watcherSemaphore.Wait();
         try
         {
-            _watchFile.EnableRaisingEvents = false;
+            watchFile.EnableRaisingEvents = false;
             AnalogyLogMessage m = new()
             {
                 Text = $"{FileName} has been deleted. Stopping monitoring",
@@ -204,49 +204,49 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
                 Class = AnalogyLogClass.General,
                 Date = DateTime.Now,
             };
-            _watchFile.Dispose();
+            watchFile.Dispose();
             OnNewMessages?.Invoke(this, (new List<IAnalogyLogMessage> { m }, FileName));
         }
         finally
         {
-            _watcherSemaphore.Release();
+            watcherSemaphore.Release();
         }
     }
 
     private async void WatchFile_Changed(object sender, FileSystemEventArgs e)
     {
-        await _watcherSemaphore.WaitAsync();
+        await watcherSemaphore.WaitAsync();
         try
         {
-            if (_readingInprogress)
+            if (readingInprogress)
             {
                 return;
             }
 
             FileInfo f = new(e.FullPath);
-            if (_lastWriteTime == f.LastWriteTime)
+            if (lastWriteTime == f.LastWriteTime)
             {
                 return;
             }
 
-            lock (_sync)
+            lock (sync)
             {
-                if (_readingInprogress || (Settings.EnableFilePoolingDelay && DateTime.Now.Subtract(_lastRead).TotalSeconds <= Settings.FilePoolingDelayInterval))
+                if (readingInprogress || (Settings.EnableFilePoolingDelay && DateTime.Now.Subtract(lastRead).TotalSeconds <= Settings.FilePoolingDelayInterval))
                 {
                     return;
                 }
 
-                _lastWriteTime = f.LastWriteTime;
-                _lastRead = DateTime.Now;
-                _watchFile.EnableRaisingEvents = false;
-                _readingInprogress = true;
+                lastWriteTime = f.LastWriteTime;
+                lastRead = DateTime.Now;
+                watchFile.EnableRaisingEvents = false;
+                readingInprogress = true;
             }
             try
             {
                 if (e.ChangeType == WatcherChangeTypes.Changed)
                 {
-                    _logUI.SetReloadColorDate(FileProcessor.lastNewestMessage);
-                    await FileProcessor.Process(OfflineDataProvider, e.FullPath, _cancellationTokenSource.Token);
+                    logUI.SetReloadColorDate(FileProcessor.LastNewestMessage);
+                    await FileProcessor.Process(OfflineDataProvider, e.FullPath, cancellationTokenSource.Token);
                 }
             }
             catch (Exception exception)
@@ -264,13 +264,13 @@ internal class FilePoolingManager : ILogMessageCreatedHandler
             }
             finally
             {
-                _readingInprogress = false;
-                _watchFile.EnableRaisingEvents = true;
+                readingInprogress = false;
+                watchFile.EnableRaisingEvents = true;
             }
         }
         finally
         {
-            _watcherSemaphore.Release();
+            watcherSemaphore.Release();
         }
     }
 }

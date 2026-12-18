@@ -5,11 +5,11 @@ namespace Analogy
     public static class GeneralExtensionMethods
     {
         /// <summary>
-        /// Case insensitive contains(string)
+        /// Case insensitive contains(string).
         /// </summary>
-        /// <param name="source">the original string</param>
-        /// <param name="toCheck">the string</param>
-        /// <param name="comp">string comparison</param>
+        /// <param name="source">the original string.</param>
+        /// <param name="toCheck">the string.</param>
+        /// <param name="comp">string comparison.</param>
         /// <returns></returns>
         public static bool Contains(this string source, string toCheck, StringComparison comp)
         {
@@ -17,11 +17,11 @@ namespace Analogy
         }
 
         /// <summary>
-        /// Case insensitive contains(string)
+        /// Case insensitive contains(string).
         /// </summary>
-        /// <param name="source">the original list of strings</param>
-        /// <param name="toCheck">the string</param>
-        /// <param name="comp">string comparison</param>
+        /// <param name="source">the original list of strings.</param>
+        /// <param name="toCheck">the string.</param>
+        /// <param name="comp">string comparison.</param>
         /// <returns></returns>
         public static bool Contains(this IEnumerable<string> source, string toCheck, StringComparison comp)
         {

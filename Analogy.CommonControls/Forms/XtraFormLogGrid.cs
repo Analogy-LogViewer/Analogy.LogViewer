@@ -17,16 +17,16 @@ namespace Analogy.CommonControls.Forms
     {
         public IAnalogyDataProvider? DataProvider { get; set; }
         public IAnalogyOfflineDataProvider? FileDataProvider { get; set; }
-        private readonly List<IAnalogyLogMessage> _messages;
-        private readonly string _dataSource;
+        private readonly List<IAnalogyLogMessage> messages;
+        private readonly string dataSource;
         public LogMessagesUC LogWindow => ucLogs1;
         public XtraFormLogGrid(IUserSettingsManager userSettingsManager)
         {
             ucLogs1 = new LogMessagesUC();
             InitializeComponent();
             Icon = userSettingsManager.GetIcon();
-            _dataSource = "Analogy";
-            _messages = new List<IAnalogyLogMessage>();
+            dataSource = "Analogy";
+            messages = new List<IAnalogyLogMessage>();
         }
         public XtraFormLogGrid(IUserSettingsManager userSettingsManager, IAnalogyDataProvider? dataProvider, IAnalogyOfflineDataProvider? fileDataProvider) : this(userSettingsManager)
         {
@@ -37,14 +37,14 @@ namespace Analogy.CommonControls.Forms
 
         public XtraFormLogGrid(IUserSettingsManager userSettingsManager, List<IAnalogyLogMessage> messages, string dataSource) : this(userSettingsManager)
         {
-            _messages = messages;
-            _dataSource = dataSource;
+            this.messages = messages;
+            this.dataSource = dataSource;
         }
 
         public XtraFormLogGrid(IUserSettingsManager userSettingsManager, List<IAnalogyLogMessage> messages, string dataSource, IAnalogyDataProvider dataProvider, IAnalogyOfflineDataProvider? fileProvider = null, string? processOrModule = null) : this(userSettingsManager)
         {
-            _messages = messages;
-            _dataSource = dataSource;
+            this.messages = messages;
+            this.dataSource = dataSource;
             if (!string.IsNullOrEmpty(processOrModule))
             {
                 ucLogs1.FilterResults(processOrModule!);
@@ -64,13 +64,13 @@ namespace Analogy.CommonControls.Forms
                 return;
             }
 
-            if (!_messages.Any())
+            if (!messages.Any())
             {
                 return;
             }
 
             {
-                ucLogs1.AppendMessages(_messages, _dataSource);
+                ucLogs1.AppendMessages(messages, dataSource);
             }
         }
 

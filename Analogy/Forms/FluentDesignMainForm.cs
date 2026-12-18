@@ -39,8 +39,6 @@ namespace Analogy
         private IExtensionsManager ExtensionsManager { get; }
         private IAnalogyUserSettings Settings => ServicesProvider.Instance.GetService<IAnalogyUserSettings>();
 
-        #region pinvoke
-
         private const int WMCOPYDATA = 0x004A;
 
         [DllImport("user32", EntryPoint = "SendMessageA")]
@@ -51,8 +49,6 @@ namespace Analogy
 
         [DllImport("user32.dll")]
         internal static extern bool ShowWindow(nint hWnd, int nCmdShow);
-
-        #endregion
 
         private string filePoolingTitle = "File Pooling";
         private string offlineTitle = "Offline log";
@@ -117,10 +113,10 @@ namespace Analogy
             //Create all other DataSources
             foreach (FactoryContainer fc in FactoriesManager.Factories
                          .Where(factory => !FactoriesManager.IsBuiltInFactory(factory.Factory) &&
-                                           factory.FactorySetting.Status != DataProviderFactoryStatus.Disabled
+                                           factory.FactorySetting.Status != DataProviderFactoryStatus.Disabled)
 
                                             //&& factory.DataProvidersFactories.Any(d => d.DataProviders.Any())
-                                            ))
+)
             {
                 CreateDataSourceMenuItem(fc);
             }
@@ -194,7 +190,7 @@ namespace Analogy
                     ac.Buttons.Add(btn1);
                     ac.ButtonClick += (sender, arg) =>
                     {
-                        if (arg.ButtonName == btn1.Name)
+                        if (string.Equals(arg.ButtonName, btn1.Name, StringComparison.Ordinal))
                         {
                             try
                             {
@@ -383,7 +379,7 @@ namespace Analogy
                         e.Panel.FloatSize = sz;
 
                         //adjust the new panel size taking the header height into account:
-                        e.Panel.FloatSize = new Size(e.Panel.FloatSize.Width, 2 * e.Panel.FloatSize.Height - e.Panel.ControlContainer.Height);
+                        e.Panel.FloatSize = new Size(e.Panel.FloatSize.Width, (2 * e.Panel.FloatSize.Height) - e.Panel.ControlContainer.Height);
                     }));
                 }
                 else
@@ -391,9 +387,6 @@ namespace Analogy
                     e.Panel.FloatSize = e.Panel.Size;
                 }
             };
-
-            #region  main menu
-
             btnSettingsUpdate.ItemClick += (s, e) =>
             {
                 ApplicationSettingsForm user = new ApplicationSettingsForm(ApplicationSettingsSelectionType.UpdatesSettings, Settings, FactoriesManager, FoldersAccess, UpdateManager);
@@ -483,8 +476,6 @@ namespace Analogy
                 ApplicationSettingsForm user = new ApplicationSettingsForm(ApplicationSettingsSelectionType.ExternalLocationsSettings, Settings, FactoriesManager, FoldersAccess, UpdateManager);
                 user.ShowDialog(this);
             };
-            #endregion
-
             bbiKofi.ItemClick += (s, e) =>
             {
                 Utils.OpenLink("https://ko-fi.com/liorbanai");
@@ -540,7 +531,7 @@ namespace Analogy
             tmrStatusUpdates.Tick += (s, e) =>
             {
                 tmrStatusUpdates.Stop();
-                bbtnMemoryUsage.Caption = Process.GetCurrentProcess().PrivateMemorySize64 / 1024 / 1024 + " [MB]";
+                bbtnMemoryUsage.Caption = (Process.GetCurrentProcess().PrivateMemorySize64 / 1024 / 1024) + " [MB]";
                 bbtnIdleMessage.Caption = Settings.IdleMode
                     ? $"Idle mode is on. User idle: {Utils.IdleTime():hh\\:mm\\:ss}. Missed messages: {PagingManager.TotalMissedMessages}"
                     : "Idle mode is off";
@@ -564,7 +555,7 @@ namespace Analogy
                     ac.Buttons.Add(btn1);
                     ac.ButtonClick += (sender, arg) =>
                     {
-                        if (arg.ButtonName == btn1.Name)
+                        if (string.Equals(arg.ButtonName, btn1.Name, StringComparison.Ordinal))
                         {
                             try
                             {
@@ -823,8 +814,6 @@ namespace Analogy
                 Guid factoryId = factory.FactoryId;
                 string title = factory.Title;
 
-                #region actions
-
                 async Task OpenOffline(string titleOfDataSource, string initialFolder, string[] files = null)
                 {
                     openedWindows++;
@@ -842,11 +831,11 @@ namespace Analogy
                 void OpenExternalDataSource(string titleOfDataSource, IAnalogyOfflineDataProviderWinForms analogy)
                 {
                     openedWindows++;
-                    var ClientServerUCLog = new ClientServerUCLog(analogy);
+                    var clientServerUCLog = new ClientServerUCLog(analogy);
                     var page = dockManager1.AddPanel(DockingStyle.Float);
                     page.DockedAsTabbedDocument = true;
-                    page.Controls.Add(ClientServerUCLog);
-                    ClientServerUCLog.Dock = DockStyle.Fill;
+                    page.Controls.Add(clientServerUCLog);
+                    clientServerUCLog.Dock = DockStyle.Fill;
                     page.Text = $"Client/Server logs #{openedWindows}. {titleOfDataSource}";
                     dockManager1.ActivePanel = page;
                 }
@@ -885,8 +874,6 @@ namespace Analogy
                     dockManager1.ActivePanel = page;
                     dockManager1.ClosedPanel += OnXtcLogsOnControlRemoved;
                 }
-
-                #endregion
 
                 var containers = FactoriesManager.GetFactoryContainer(offlineAnalogy.Id);
                 IAnalogyImages? images = containers.Count == 1 ? containers.First()?.Images?.FirstOrDefault() : null;
@@ -968,7 +955,6 @@ namespace Analogy
                 recentfiles.ImageOptions.Image = images?.GetLargeRecentFilesImage(factoryId) ?? Resources.RecentlyUse_32x32;
 
                 //add Files open buttons
-
                 if (!string.IsNullOrEmpty(offlineAnalogy.FileOpenDialogFilters))
                 {//add Open files entry
                     AccordionControlElement openFiles = new AccordionControlElement { Text = "Open Files" };

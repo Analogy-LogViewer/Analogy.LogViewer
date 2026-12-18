@@ -50,7 +50,7 @@ namespace Analogy.Managers
             Data[e.Id].AddRange(e.PointsData);
             foreach (var item in e.PointsData)
             {
-                if (!SeriesNames[e.Id].Contains(item.Name))
+                if (!SeriesNames[e.Id].Contains(item.Name, StringComparison.Ordinal))
                 {
                     SeriesNames[e.Id].Add(item.Name);
                     OnNewSeries?.Invoke(this, (e.Id, item.Name));
@@ -97,7 +97,7 @@ namespace Analogy.Managers
                 plot.ClearSeriesData(seriesNameToClear);
                 if (Data.TryGetValue(id, out var pts))
                 {
-                    var filtered = pts.Where(p => p.Name != seriesNameToClear).ToList();
+                    var filtered = pts.Where(p => !string.Equals(p.Name, seriesNameToClear, StringComparison.Ordinal)).ToList();
                     Data[id] = filtered;
                 }
             }
@@ -123,7 +123,7 @@ namespace Analogy.Managers
                 List<string> names = new List<string>();
                 if (Data.TryGetValue(id, out var data))
                 {
-                    names.AddRange(data.Select(d => d.Name).Distinct());
+                    names.AddRange(data.Select(d => d.Name).Distinct(StringComparer.Ordinal));
                 }
 
                 return names;

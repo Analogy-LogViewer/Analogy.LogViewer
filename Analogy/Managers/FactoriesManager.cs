@@ -311,7 +311,6 @@ namespace Analogy
             }
 
             ExternalAdded = true;
-            #region load assemblies
             var analogyAssemblies = Directory.EnumerateFiles(AppDomain.CurrentDomain.BaseDirectory,
                 @"*Analogy.LogViewer.*.dll", SearchOption.AllDirectories).ToList();
             if (Settings.AdditionalProbingLocations != null)
@@ -333,8 +332,7 @@ namespace Analogy
                     }
                 }
             }
-            #endregion
-            #region load types
+
             var typesToLoad = new List<(Assembly Assembly, string FileName, List<Type> Types)>();
             foreach (string aFile in analogyAssemblies)
             {
@@ -348,7 +346,7 @@ namespace Analogy
                     string fileName = Path.GetFullPath(aFile);
                     string path = Path.GetDirectoryName(aFile);
                     Assembly assembly = Assembly.LoadFrom(fileName);
-                    if (!ProbingPaths.Contains(path))
+                    if (!ProbingPaths.Contains(path, StringComparison.Ordinal))
                     {
                         ProbingPaths.Add(path);
                     }
@@ -361,8 +359,7 @@ namespace Analogy
                     AnalogyLogManager.Instance.LogError($"{aFile}: Error during data providers: {e} ({e.InnerException}. {aFile})", nameof(FactoriesManager));
                 }
             }
-            #endregion
-            #region Load on demand plot factory
+
             foreach ((Assembly _, string fileName, List<Type> types) in typesToLoad)
             {
                 foreach (var f in types.Where(aType => aType.GetInterface(nameof(IAnalogyOnDemandPlottingFactory)) != null))
@@ -393,8 +390,7 @@ namespace Analogy
                     }
                 }
             }
-            #endregion
-            #region Load Factories
+
             foreach ((Assembly assembly, string fileName, List<Type> types) in typesToLoad)
             {
                 foreach (var f in types.Where(aType => aType.GetInterface(nameof(IAnalogyFactoryWinForms)) != null))
@@ -431,7 +427,7 @@ namespace Analogy
                     }
                 }
             }
-            #endregion
+
             foreach ((Assembly assembly, string fileName, List<Type> types) in typesToLoad)
             {
                 foreach (Type img in types.Where(aType => aType.GetInterface(nameof(IAnalogyImages)) != null))

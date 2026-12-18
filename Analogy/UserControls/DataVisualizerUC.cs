@@ -42,11 +42,11 @@ namespace Analogy.UserControls
         {
             logStatisticsUC1.RefreshStatistics(new LogStatistics(Messages.Invoke()));
             Dictionary<string, Dictionary<TimeSpan, int>> frequency =
-                new Dictionary<string, Dictionary<TimeSpan, int>>();
+                new Dictionary<string, Dictionary<TimeSpan, int>>(StringComparer.Ordinal);
             Dictionary<string, Dictionary<TimeSpan, int>> frequencyCount =
-                new Dictionary<string, Dictionary<TimeSpan, int>>();
+                new Dictionary<string, Dictionary<TimeSpan, int>>(StringComparer.Ordinal);
             Dictionary<string, List<IAnalogyLogMessage>> timeDistribution =
-                new Dictionary<string, List<IAnalogyLogMessage>>();
+                new Dictionary<string, List<IAnalogyLogMessage>>(StringComparer.Ordinal);
 
             foreach (var item in Items)
             {
@@ -153,7 +153,7 @@ namespace Analogy.UserControls
                 foreach (AnalogyLogMessage val in td.Value)
                 {
                     tbl.Rows.Add(item, Utils.GetOffsetTime(val.Date), Utils.GetOffsetTime(val.Date).Ticks,
-                        val.Date.Hour + (float)Utils.GetOffsetTime(val.Date).Minute / 60 + (float)Utils.GetOffsetTime(val.Date).Second / 60 / 60);
+                        val.Date.Hour + ((float)Utils.GetOffsetTime(val.Date).Minute / 60) + ((float)Utils.GetOffsetTime(val.Date).Second / 60 / 60));
                 }
             }
 

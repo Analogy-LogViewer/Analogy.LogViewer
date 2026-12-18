@@ -42,9 +42,7 @@ namespace Analogy
         {
             try
             {
-                AnalogyLogLevel level;
                 string text = formatter(state, exception);
-
                 switch (logLevel)
                 {
                     case LogLevel.Trace:
@@ -64,7 +62,6 @@ namespace Analogy
                         LogError(text);
                         break;
                     case LogLevel.None:
-                        level = AnalogyLogLevel.None;
                         break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(logLevel), logLevel, null);
@@ -81,7 +78,8 @@ namespace Analogy
             return true;
         }
 
-        public IDisposable? BeginScope<TState>(TState state) where TState : notnull
+        public IDisposable? BeginScope<TState>(TState state)
+            where TState : notnull
         {
             return null;
         }

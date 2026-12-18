@@ -2,7 +2,7 @@
 
 namespace Analogy.CommonControls.Tools
 {
-    public class JsonTreeNodeCreator
+    public static class JsonTreeNodeCreator
     {
         internal static JsonTreeNode CreateNode(string property, JToken item)
         {
@@ -19,15 +19,11 @@ namespace Analogy.CommonControls.Tools
             {
                 type = JsonNodeType.Value;
                 string value = item.ToString();
-                text = property == null ?
-                    value :
-                    $"{property}: {value}";
+                text = property == null ? value : $"{property}: {value}";
                 textWhenSelected = $"{text} (type: {item.Type})";
             }
 
-            type = item.Type == JTokenType.Object ? JsonNodeType.Object :
-                item.Type == JTokenType.Array ? JsonNodeType.Array :
-                JsonNodeType.Value;
+            type = item.Type == JTokenType.Object ? JsonNodeType.Object : item.Type == JTokenType.Array ? JsonNodeType.Array : JsonNodeType.Value;
 
             var node = new JsonTreeNode(type, text, textWhenSelected) { ImageKey = item.Type.ToString() };
             node.SelectedImageKey = node.ImageKey;

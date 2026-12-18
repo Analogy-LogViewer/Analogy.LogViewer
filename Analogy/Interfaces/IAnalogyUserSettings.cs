@@ -58,7 +58,7 @@ namespace Analogy.Interfaces
         string DefaultUserLogFolder { get; set; }
 
         /// <summary>
-        /// delay in seconds
+        /// Gets or sets delay in seconds.
         /// </summary>
         int FilePoolingDelayInterval { get; set; }
         bool EnableFilePoolingDelay { get; set; }

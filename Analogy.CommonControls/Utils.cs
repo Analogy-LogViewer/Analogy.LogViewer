@@ -26,41 +26,41 @@ namespace Analogy.CommonControls
             public static readonly int SizeOf = Marshal.SizeOf(typeof(LASTINPUTINFO));
 
             [MarshalAs(UnmanagedType.U4)]
-            public uint cbSize;
+            public uint CbSize;
             [MarshalAs(UnmanagedType.U4)]
-            public uint dwTime;
+            public uint DwTime;
         }
         [DllImport("user32.dll")]
         private static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
         internal const string DateFilterNone = "All";
 
         /// <summary>
-        /// From Today
+        /// From Today.
         /// </summary>
         internal const string DateFilterToday = "Today";
 
         /// <summary>
-        /// From last 2 days
+        /// From last 2 days.
         /// </summary>
         internal const string DateFilterLast2Days = "Last 2 days";
 
         /// <summary>
-        /// From last 3 days
+        /// From last 3 days.
         /// </summary>
         internal const string DateFilterLast3Days = "Last 3 days";
 
         /// <summary>
-        /// From last week
+        /// From last week.
         /// </summary>
         internal const string DateFilterLastWeek = "Last one week";
 
         /// <summary>
-        /// From last 2 weeks
+        /// From last 2 weeks.
         /// </summary>
         internal const string DateFilterLast2Weeks = "Last 2 weeks";
 
         /// <summary>
-        /// From last month
+        /// From last month.
         /// </summary>
         internal const string DateFilterLastMonth = "Last one month";
 
@@ -170,7 +170,7 @@ namespace Analogy.CommonControls
         {
             for (var i = mixedString.IndexOf('{'); i > -1; i = mixedString.IndexOf('{', i + 1))
             {
-                for (var j = mixedString.LastIndexOf('}'); j > -1; j = mixedString.LastIndexOf("}", j - 1))
+                for (var j = mixedString.LastIndexOf('}'); j > -1; j = mixedString.LastIndexOf("}", j - 1, StringComparison.Ordinal))
                 {
                     var jsonProbe = mixedString.Substring(i, j - i + 1);
                     try
@@ -224,20 +224,20 @@ namespace Analogy.CommonControls
         private static long GetLastInputTime()
         {
             uint idleTime = 0;
-            LASTINPUTINFO lastInputInfo = new LASTINPUTINFO();
-            lastInputInfo.cbSize = (uint)Marshal.SizeOf(lastInputInfo);
-            lastInputInfo.dwTime = 0;
+            LASTINPUTINFO lastInputInfo = default(LASTINPUTINFO);
+            lastInputInfo.CbSize = (uint)Marshal.SizeOf(lastInputInfo);
+            lastInputInfo.DwTime = 0;
 
             uint envTicks = (uint)Environment.TickCount;
 
             if (GetLastInputInfo(ref lastInputInfo))
             {
-                uint lastInputTick = lastInputInfo.dwTime;
+                uint lastInputTick = lastInputInfo.DwTime;
 
                 idleTime = envTicks - lastInputTick;
             }
 
-            return ((idleTime > 0) ? (idleTime / 1000) : 0);
+            return (idleTime > 0) ? (idleTime / 1000) : 0;
         }
         public static TimeSpan IdleTime() => TimeSpan.FromSeconds(GetLastInputTime());
 
@@ -266,11 +266,11 @@ namespace Analogy.CommonControls
         }
 
         /// <summary>
-        /// Case insensitive contains(string)
+        /// Case insensitive contains(string).
         /// </summary>
-        /// <param name="source">the original string</param>
-        /// <param name="toCheck">the string</param>
-        /// <param name="comp">string comparison</param>
+        /// <param name="source">the original string.</param>
+        /// <param name="toCheck">the string.</param>
+        /// <param name="comp">string comparison.</param>
         /// <returns></returns>
         private static bool Contains(this string source, string toCheck, StringComparison comp)
         {
@@ -310,7 +310,7 @@ namespace Analogy.CommonControls
                 }
                 foreach (var innerLines in line.Split(new[] { "\n" }, StringSplitOptions.RemoveEmptyEntries))
                 {
-                    sb.AppendFormat("{0}{1}", innerLines.Replace("\n", ""), Environment.NewLine);
+                    sb.AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "{0}{1}", innerLines.Replace("\n", ""), Environment.NewLine);
                 }
             }
             return sb.ToString();

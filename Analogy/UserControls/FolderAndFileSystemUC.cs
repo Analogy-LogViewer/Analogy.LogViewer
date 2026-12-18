@@ -10,18 +10,22 @@ namespace Analogy.UserControls
 {
     public partial class FolderAndFileSystemUC : XtraUserControl
     {
-        private IAnalogyOfflineDataProvider _dataProvider;
+        private IAnalogyOfflineDataProvider dataProvider;
         public event EventHandler<SelectionEventArgs> SelectionChanged;
 
         public IAnalogyOfflineDataProvider DataProvider
         {
-            get => _dataProvider;
+            get
+            {
+                return dataProvider;
+            }
+
             set
             {
-                _dataProvider = value;
+                dataProvider = value;
                 if (value != null)
                 {
-                    tvFolderUC.SetFolder(value.InitialFolderFullPath, _dataProvider);
+                    tvFolderUC.SetFolder(value.InitialFolderFullPath, dataProvider);
                 }
             }
         }

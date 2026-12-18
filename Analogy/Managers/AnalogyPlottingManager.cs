@@ -8,10 +8,10 @@ namespace Analogy.Managers
 {
     public class AnalogyPlottingManager
     {
-        private static readonly Lazy<AnalogyPlottingManager> _instance =
+        private static readonly Lazy<AnalogyPlottingManager> instance =
             new Lazy<AnalogyPlottingManager>(() => new AnalogyPlottingManager());
 
-        public static AnalogyPlottingManager Instance => _instance.Value;
+        public static AnalogyPlottingManager Instance => instance.Value;
 
         private Dictionary<IAnalogyPlotting, AnalogyPlottingInteractor> Interactors { get; }
 
@@ -22,11 +22,12 @@ namespace Analogy.Managers
 
         public AnalogyPlottingInteractor GetOrCreateInteractor(IAnalogyPlotting plotter)
         {
-            if (!Interactors.ContainsKey(plotter))
+            if (!Interactors.TryGetValue(plotter, out AnalogyPlottingInteractor? value))
             {
-                Interactors.Add(plotter, new AnalogyPlottingInteractor());
+                value = new AnalogyPlottingInteractor();
+                Interactors.Add(plotter, value);
             }
-            return Interactors[plotter];
+            return value;
         }
     }
 }

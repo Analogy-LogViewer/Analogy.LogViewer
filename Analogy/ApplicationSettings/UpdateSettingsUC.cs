@@ -32,7 +32,7 @@ namespace Analogy.ApplicationSettings
             {
                 var options = typeof(UpdateMode).GetDisplayValues();
                 UpdateManager.UpdateMode = (UpdateMode)Enum.Parse(typeof(UpdateMode),
-                    options.Single(k => k.Value == cbUpdates.SelectedItem.ToString()).Key, true);
+                    options.Single(k => string.Equals(k.Value, cbUpdates.SelectedItem.ToString(), StringComparison.Ordinal)).Key, true);
             };
         }
 

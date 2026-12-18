@@ -16,7 +16,7 @@ namespace Analogy.CommonControls.UserControls
 {
     public partial class DataVisualizerUC : DevExpress.XtraEditors.XtraUserControl
     {
-        private readonly IUserSettingsManager _settings;
+        private readonly IUserSettingsManager settings;
 
         private Func<List<IAnalogyLogMessage>> Messages { get; set; }
 
@@ -31,7 +31,7 @@ namespace Analogy.CommonControls.UserControls
 
         public DataVisualizerUC(IUserSettingsManager settings, Func<List<IAnalogyLogMessage>> messagesFunc, ILogger analogyLogger) : this()
         {
-            _settings = settings;
+            this.settings = settings;
             Messages = messagesFunc;
             logStatisticsUC1.Statistics = new LogStatistics(messagesFunc.Invoke());
             valuesPlotterUC.Init(messagesFunc, analogyLogger);
@@ -45,11 +45,11 @@ namespace Analogy.CommonControls.UserControls
         {
             logStatisticsUC1.RefreshStatistics(new LogStatistics(Messages.Invoke()));
             Dictionary<string, Dictionary<TimeSpan, int>> frequency =
-                new Dictionary<string, Dictionary<TimeSpan, int>>();
+                new Dictionary<string, Dictionary<TimeSpan, int>>(StringComparer.Ordinal);
             Dictionary<string, Dictionary<TimeSpan, int>> frequencyCount =
-                new Dictionary<string, Dictionary<TimeSpan, int>>();
+                new Dictionary<string, Dictionary<TimeSpan, int>>(StringComparer.Ordinal);
             Dictionary<string, List<IAnalogyLogMessage>> timeDistribution =
-                new Dictionary<string, List<IAnalogyLogMessage>>();
+                new Dictionary<string, List<IAnalogyLogMessage>>(StringComparer.Ordinal);
 
             foreach (var item in Items)
             {
@@ -66,30 +66,30 @@ namespace Analogy.CommonControls.UserControls
                     if (m.Text.IndexOf(item, StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         timeDistribution[item].Add(m);
-                        if (!frequency[item].ContainsKey(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay))
+                        if (!frequency[item].ContainsKey(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay))
                         {
-                            frequency[item].Add(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay, 1);
+                            frequency[item].Add(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay, 1);
                         }
 
-                        if (!frequencyCount[item].ContainsKey(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay))
+                        if (!frequencyCount[item].ContainsKey(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay))
                         {
-                            frequencyCount[item].Add(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay, 1);
+                            frequencyCount[item].Add(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay, 1);
                         }
                         else
                         {
-                            frequencyCount[item][Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay] += 1;
+                            frequencyCount[item][Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay] += 1;
                         }
                     }
                     else
                     {
-                        if (!frequency[item].ContainsKey(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay))
+                        if (!frequency[item].ContainsKey(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay))
                         {
-                            frequency[item].Add(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay, 0);
+                            frequency[item].Add(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay, 0);
                         }
 
-                        if (!frequencyCount[item].ContainsKey(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay))
+                        if (!frequencyCount[item].ContainsKey(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay))
                         {
-                            frequencyCount[item].Add(Utils.GetOffsetTime(m.Date, _settings.TimeOffsetType, _settings.TimeOffset).TimeOfDay, 0);
+                            frequencyCount[item].Add(Utils.GetOffsetTime(m.Date, settings.TimeOffsetType, settings.TimeOffset).TimeOfDay, 0);
                         }
                     }
                 }
@@ -155,8 +155,8 @@ namespace Analogy.CommonControls.UserControls
                 string item = td.Key;
                 foreach (IAnalogyLogMessage val in td.Value)
                 {
-                    tbl.Rows.Add(item, Utils.GetDateTime(val.Date), Utils.GetOffsetTime(val.Date, _settings.TimeOffsetType, _settings.TimeOffset).Ticks,
-                        val.Date.Hour + (float)Utils.GetOffsetTime(val.Date, _settings.TimeOffsetType, _settings.TimeOffset).Minute / 60 + (float)Utils.GetOffsetTime(val.Date, _settings.TimeOffsetType, _settings.TimeOffset).Second / 60 / 60);
+                    tbl.Rows.Add(item, Utils.GetDateTime(val.Date), Utils.GetOffsetTime(val.Date, settings.TimeOffsetType, settings.TimeOffset).Ticks,
+                        val.Date.Hour + ((float)Utils.GetOffsetTime(val.Date, settings.TimeOffsetType, settings.TimeOffset).Minute / 60) + ((float)Utils.GetOffsetTime(val.Date, settings.TimeOffsetType, settings.TimeOffset).Second / 60 / 60));
                 }
             }
 

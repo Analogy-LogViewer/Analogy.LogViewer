@@ -12,7 +12,7 @@ namespace Analogy.Common.Managers
     {
         private List<string> ProcessedFileNames { get; set; } = new List<string>();
         private List<string> Processing { get; set; } = new List<string>();
-        private readonly object _lockObject = new object();
+        private readonly object lockObject = new object();
 
         private Dictionary<string, List<IAnalogyLogMessage>> Messages { get; } = new Dictionary<string, List<IAnalogyLogMessage>>(StringComparer.OrdinalIgnoreCase);
         public bool AlreadyProcessed(string filename) => ProcessedFileNames.Contains(filename, StringComparer.OrdinalIgnoreCase);
@@ -21,7 +21,7 @@ namespace Analogy.Common.Managers
 
         public void AddProcessingFile(string filename)
         {
-            lock (_lockObject)
+            lock (lockObject)
             {
                 if (!Processing.Contains(filename, StringComparer.OrdinalIgnoreCase))
                 {
@@ -32,7 +32,7 @@ namespace Analogy.Common.Managers
 
         public void DoneProcessingFile(List<IAnalogyLogMessage> messages, string filename)
         {
-            lock (_lockObject)
+            lock (lockObject)
             {
                 if (Processing.Contains(filename))
                 {

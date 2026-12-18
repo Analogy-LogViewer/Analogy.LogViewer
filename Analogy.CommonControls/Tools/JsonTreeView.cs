@@ -45,6 +45,43 @@ namespace Analogy.CommonControls.Tools
 
             LoadImageList();
         }
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static bool TryParse(string strInput, out JToken output)
+        {
+            if (string.IsNullOrWhiteSpace(strInput))
+            {
+                output = null;
+                return false;
+            }
+            strInput = strInput.Trim();
+            if ((strInput.StartsWith("{", StringComparison.Ordinal) && strInput.EndsWith("}", StringComparison.Ordinal)) || //For object
+                (strInput.StartsWith("[", StringComparison.Ordinal) && strInput.EndsWith("]", StringComparison.Ordinal))) //For array
+            {
+                try
+                {
+                    output = JToken.Parse(strInput);
+                    return true;
+                }
+                catch (JsonReaderException jex)
+                {
+                    //Exception in parsing json
+                    //optional: LogError(jex);
+                    output = null;
+                    return false;
+                }
+                catch (Exception ex) //some other exception
+                {
+                    //optional: LogError(ex);
+                    output = null;
+                    return false;
+                }
+            }
+            else
+            {
+                output = null;
+                return false;
+            }
+        }
 
         private void LoadImageList()
         {
@@ -157,43 +194,6 @@ namespace Analogy.CommonControls.Tools
 
             return (!cancellationToken.IsCancellationRequested, nodes);
         }
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static bool TryParse(string strInput, out JToken output)
-        {
-            if (string.IsNullOrWhiteSpace(strInput))
-            {
-                output = null;
-                return false;
-            }
-            strInput = strInput.Trim();
-            if ((strInput.StartsWith("{") && strInput.EndsWith("}")) || //For object
-                (strInput.StartsWith("[") && strInput.EndsWith("]"))) //For array
-            {
-                try
-                {
-                    output = JToken.Parse(strInput);
-                    return true;
-                }
-                catch (JsonReaderException jex)
-                {
-                    //Exception in parsing json
-                    //optional: LogError(jex);
-                    output = null;
-                    return false;
-                }
-                catch (Exception ex) //some other exception
-                {
-                    //optional: LogError(ex);
-                    output = null;
-                    return false;
-                }
-            }
-            else
-            {
-                output = null;
-                return false;
-            }
-        }
         private void AddNode(JsonTreeNode parentNode, string property, JToken item, CancellationToken cancellationToken)
         {
             if (cancellationToken.IsCancellationRequested)
@@ -207,7 +207,6 @@ namespace Analogy.CommonControls.Tools
             {
                 LoadArray(item, node, cancellationToken);
             }
-
             else if (item.Type == JTokenType.Object)
             {
                 LoadObject(item as JObject, node, cancellationToken);
@@ -219,7 +218,6 @@ namespace Analogy.CommonControls.Tools
                 {
                     LoadArray(token, node, cancellationToken);
                 }
-
                 else if (token.Type == JTokenType.Object)
                 {
                     LoadObject(token as JObject, node, cancellationToken);
@@ -266,9 +264,7 @@ namespace Analogy.CommonControls.Tools
             treeContextMenu.SuspendLayout();
             SuspendLayout();
 
-            //
             // treeContextMenu
-            //
             treeContextMenu.ImageScalingSize = new Size(20, 20);
             treeContextMenu.Items.AddRange(new ToolStripItem[]
             {
@@ -278,18 +274,14 @@ namespace Analogy.CommonControls.Tools
             treeContextMenu.Size = new Size(147, 30);
             treeContextMenu.Opening += new CancelEventHandler(TreeContextMenu_Opening);
 
-            //
             // expandAllMenuItem
-            //
             expandAllMenuItem.Name = "expandAllMenuItem";
-            expandAllMenuItem.ShortcutKeys = ((Keys)((Keys.Control | Keys.E)));
+            expandAllMenuItem.ShortcutKeys =  (Keys)(Keys.Control | Keys.E);
             expandAllMenuItem.ShowShortcutKeys = false;
             expandAllMenuItem.Size = new Size(146, 26);
             expandAllMenuItem.Text = "&Expand All";
 
-            //
             // statusStrip1
-            //
             statusStrip1.ImageScalingSize = new Size(20, 20);
             statusStrip1.Location = new Point(0, 0);
             statusStrip1.Name = "statusStrip1";
@@ -297,9 +289,7 @@ namespace Analogy.CommonControls.Tools
             statusStrip1.TabIndex = 0;
             statusStrip1.Text = "statusStrip1";
 
-            //
             // JsonTreeView
-            //
             ContextMenuStrip = treeContextMenu;
             FullRowSelect = true;
             treeContextMenu.ResumeLayout(false);

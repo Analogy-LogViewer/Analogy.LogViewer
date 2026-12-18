@@ -30,12 +30,12 @@ namespace Analogy.UserControls
             rtboxRight.Text = "";
             lblFileLeft.Text = string.Empty;
             lblFileRight.Text = string.Empty;
-            if (File.Exists(pathLeft) && (pathLeft.EndsWith("txt") || pathLeft.EndsWith("cfg") || pathLeft.EndsWith("xml")))
+            if (File.Exists(pathLeft) && (pathLeft.EndsWith("txt", StringComparison.Ordinal) || pathLeft.EndsWith("cfg", StringComparison.Ordinal) || pathLeft.EndsWith("xml", StringComparison.Ordinal)))
             {
                 lblFileLeft.Text = pathLeft;
                 rtboxLeft.LoadFile(pathLeft);
             }
-            if (File.Exists(pathRight) && (pathRight.EndsWith("txt") || pathRight.EndsWith("cfg") || pathRight.EndsWith("xml")))
+            if (File.Exists(pathRight) && (pathRight.EndsWith("txt", StringComparison.Ordinal) || pathRight.EndsWith("cfg", StringComparison.Ordinal) || pathRight.EndsWith("xml", StringComparison.Ordinal)))
             {
                 lblFileRight.Text = pathRight;
                 rtboxRight.LoadFile(pathRight);

@@ -19,6 +19,6 @@ namespace Analogy.CommonControls
         }
 
         public static string GetChangeLogFull => string.Join(Environment.NewLine,
-            GetChangeLog().OrderByDescending(c => c.Date).Select(cl => $"{cl.Date.ToString()}: {cl.ChangeInformation} ({cl.Name})"));
+            GetChangeLog().OrderByDescending(c => c.Date).Select(cl => $"{cl.Date.ToString(System.Globalization.CultureInfo.InvariantCulture)}: {cl.ChangeInformation} ({cl.Name})"));
     }
 }

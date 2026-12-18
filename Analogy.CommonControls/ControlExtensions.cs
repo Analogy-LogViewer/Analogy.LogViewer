@@ -5,7 +5,8 @@ namespace Analogy.CommonControls
 {
     public static class ControlExtensions
     {
-        public static T InvokeIfRequired<T>(this T source, Action<T> action) where T : Control
+        public static T InvokeIfRequired<T>(this T source, Action<T> action)
+            where T : Control
         {
             try
             {

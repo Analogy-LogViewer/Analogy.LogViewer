@@ -13,17 +13,21 @@ namespace Analogy.Forms
     public partial class FirstTimeRunForm : XtraForm
     {
         private IFactoriesManager FactoriesManager { get; }
-        private int _selectedStep;
+        private int selectedStep;
         private IAnalogyUserSettings Settings => ServicesProvider.Instance.GetService<IAnalogyUserSettings>();
 
         private int SelectedStep
         {
-            get => _selectedStep;
+            get
+            {
+                return selectedStep;
+            }
+
             set
             {
                 if (value >= 0 && value < xtraTabControl1.TabPages.Count)
                 {
-                    _selectedStep = value;
+                    selectedStep = value;
                     stepProgressBar1.SelectedItemIndex = value;
                     xtraTabControl1.SelectedTabPageIndex = value;
                 }

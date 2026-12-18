@@ -8,27 +8,27 @@ namespace Analogy.CommonControls.UserControls
     public partial class LogStatisticsUC : UserControl
     {
         public LogStatistics? Statistics { get; set; }
-        private PieChartUC? GlobalPie;
-        private PieChartUC? SourcePie;
-        private PieChartUC? ModulePie;
-        private PieChartUC? FreeTextPie;
+        private PieChartUC? globalPie;
+        private PieChartUC? sourcePie;
+        private PieChartUC? modulePie;
+        private PieChartUC? freeTextPie;
         public LogStatistics FreeTextStatistics { get; set; }
 
         public LogStatisticsUC()
         {
             InitializeComponent();
-            SourcePie = new PieChartUC();
-            spltcSources.Panel2.Controls.Add(SourcePie);
-            SourcePie.Dock = DockStyle.Fill;
-            GlobalPie = new PieChartUC();
-            spltCTop.Panel2.Controls.Add(GlobalPie);
-            GlobalPie.Dock = DockStyle.Fill;
-            ModulePie = new PieChartUC();
-            spltcModules.Panel2.Controls.Add(ModulePie);
-            ModulePie.Dock = DockStyle.Fill;
-            FreeTextPie = new PieChartUC();
-            spltCFreeText.Panel2.Controls.Add(FreeTextPie);
-            FreeTextPie.Dock = DockStyle.Fill;
+            sourcePie = new PieChartUC();
+            spltcSources.Panel2.Controls.Add(sourcePie);
+            sourcePie.Dock = DockStyle.Fill;
+            globalPie = new PieChartUC();
+            spltCTop.Panel2.Controls.Add(globalPie);
+            globalPie.Dock = DockStyle.Fill;
+            modulePie = new PieChartUC();
+            spltcModules.Panel2.Controls.Add(modulePie);
+            modulePie.Dock = DockStyle.Fill;
+            freeTextPie = new PieChartUC();
+            spltCFreeText.Panel2.Controls.Add(freeTextPie);
+            freeTextPie.Dock = DockStyle.Fill;
         }
 
         private void LogStatisticsUC_Load(object sender, System.EventArgs e)
@@ -43,7 +43,7 @@ namespace Analogy.CommonControls.UserControls
                 return;
             }
 
-            GlobalPie.SetDataSources(Statistics.CalculateGlobalStatistics());
+            globalPie.SetDataSources(Statistics.CalculateGlobalStatistics());
             PopulateGlobalDataGridView();
             PopulateSource();
             PopulateModule();
@@ -58,7 +58,7 @@ namespace Analogy.CommonControls.UserControls
             }
             var modules = Statistics.CalculateModulesStatistics().OrderByDescending(s => s.Messages).ToList();
 
-            ModulePie.SetDataSources(modules.First());
+            modulePie.SetDataSources(modules.First());
 
             //dgvModules.SelectionChanged -= dgvModules_SelectionChanged;
             gridControlModules.DataSource = modules;
@@ -76,7 +76,7 @@ namespace Analogy.CommonControls.UserControls
             {
                 return;
             }
-            SourcePie.SetDataSources(sources.First());
+            sourcePie.SetDataSources(sources.First());
 
             //            dgvSource.SelectionChanged -= dgvSource_SelectionChanged;
             GridControlSource.DataSource = sources;
@@ -124,7 +124,7 @@ namespace Analogy.CommonControls.UserControls
         {
             var items = Statistics.CalculateTextStatistics();
             gridControlFreeText.DataSource = items;
-            FreeTextPie.SetDataSources("Free Text", Statistics.CalculateTextStatistics());
+            freeTextPie.SetDataSources("Free Text", Statistics.CalculateTextStatistics());
         }
 
         private void ChklistItems_ItemCheck(object sender, DevExpress.XtraEditors.Controls.ItemCheckEventArgs e)
@@ -133,9 +133,9 @@ namespace Analogy.CommonControls.UserControls
             {
                 return;
             }
-            var Items = chklistItems.CheckedItems.Cast<CheckedListBoxItem>().Select(i => i.Value.ToString()).ToList();
+            var items = chklistItems.CheckedItems.Cast<CheckedListBoxItem>().Select(i => i.Value.ToString()).ToList();
             Statistics.ClearTexts();
-            foreach (string item in Items)
+            foreach (string item in items)
             {
                 Statistics.AddText(item);
             }
@@ -146,7 +146,7 @@ namespace Analogy.CommonControls.UserControls
         {
             if (e.FocusedRowHandle >= 0 && logGridSource.GetFocusedRow() is LogAnalyzerLogLevel logLevel)
             {
-                SourcePie?.SetDataSources(logLevel);
+                sourcePie?.SetDataSources(logLevel);
             }
         }
 
@@ -154,7 +154,7 @@ namespace Analogy.CommonControls.UserControls
         {
             if (e.FocusedRowHandle >= 0 && gridModules.GetFocusedRow() is LogAnalyzerLogLevel logLevel)
             {
-                ModulePie?.SetDataSources(logLevel);
+                modulePie?.SetDataSources(logLevel);
             }
         }
 

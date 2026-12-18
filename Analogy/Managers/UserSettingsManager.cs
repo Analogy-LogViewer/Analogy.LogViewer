@@ -22,10 +22,10 @@ namespace Analogy
         public event EventHandler OnFactoryOrderChanged;
         public event EventHandler OnApplicationSkinNameChanged;
         public event EventHandler<SettingsMode>? SettingsModeChanged;
-        private AnalogyCommandLayout _ribbonStyle;
-        private bool _enableFirstChanceException;
-        private bool _inlineJsonViewer;
-        private string _applicationSkinName;
+        private AnalogyCommandLayout ribbonStyle;
+        private bool enableFirstChanceException;
+        private bool inlineJsonViewer;
+        private string applicationSkinName;
         public event EventHandler<bool> OnEnableFirstChanceExceptionChanged;
         public event EventHandler<bool> OnInlineJsonViewerChanged;
         public event EventHandler<AnalogyCommandLayout> OnRibbonControlStyleChanged;
@@ -35,12 +35,16 @@ namespace Analogy
 
         public string ApplicationSkinName
         {
-            get => _applicationSkinName;
+            get
+            {
+                return applicationSkinName;
+            }
+
             set
             {
-                if (_applicationSkinName != value)
+                if (!string.Equals(applicationSkinName, value, StringComparison.Ordinal))
                 {
-                    _applicationSkinName = value;
+                    applicationSkinName = value;
                     OnApplicationSkinNameChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -117,12 +121,16 @@ namespace Analogy
 
         public bool EnableFirstChanceException
         {
-            get => _enableFirstChanceException;
+            get
+            {
+                return enableFirstChanceException;
+            }
+
             set
             {
-                if (_enableFirstChanceException != value)
+                if (enableFirstChanceException != value)
                 {
-                    _enableFirstChanceException = value;
+                    enableFirstChanceException = value;
                     OnEnableFirstChanceExceptionChanged?.Invoke(this, value);
                 }
             }
@@ -130,12 +138,16 @@ namespace Analogy
 
         public AnalogyCommandLayout RibbonStyle
         {
-            get => _ribbonStyle;
+            get
+            {
+                return ribbonStyle;
+            }
+
             set
             {
-                if (_ribbonStyle != value)
+                if (ribbonStyle != value)
                 {
-                    _ribbonStyle = value;
+                    ribbonStyle = value;
                     OnRibbonControlStyleChanged?.Invoke(this, value);
                 }
             }
@@ -152,7 +164,11 @@ namespace Analogy
 
         public SettingsMode SettingsMode
         {
-            get => settingsMode;
+            get
+            {
+                return settingsMode;
+            }
+
             set
             {
                 if (settingsMode != value)
@@ -170,7 +186,7 @@ namespace Analogy
         public TimeOffsetType TimeOffsetType { get; set; }
 
         /// <summary>
-        /// delay in seconds.
+        /// Gets or sets delay in seconds.
         /// </summary>
         public int FilePoolingDelayInterval { get; set; }
 
@@ -179,10 +195,14 @@ namespace Analogy
 
         public bool InlineJsonViewer
         {
-            get => _inlineJsonViewer;
+            get
+            {
+                return inlineJsonViewer;
+            }
+
             set
             {
-                _inlineJsonViewer = value;
+                inlineJsonViewer = value;
                 OnInlineJsonViewerChanged?.Invoke(this, value);
             }
         }
@@ -545,7 +565,8 @@ namespace Analogy
             return userSettings;
         }
 
-        private T ParseSettings<T>(string data) where T : new()
+        private T ParseSettings<T>(string data)
+            where T : new()
         {
             try
             {
@@ -606,7 +627,6 @@ namespace Analogy
         //        ServicesProvider.Instance.GetService<ILogger>().LogError($"Unable to create registry key: {e.Message}");
         //    }
         //}
-
         private void SavePortableSettings(string version)
         {
             var configFile = FolderAccessManager.GetConfigurationFilePath(LocalSettingFileName);
@@ -790,7 +810,7 @@ namespace Analogy
             }
 
             FactoriesOrder = order;
-            OnFactoryOrderChanged?.Invoke(this, new EventArgs());
+            OnFactoryOrderChanged?.Invoke(this, EventArgs.Empty);
         }
 
         //public IEnumerable<FactorySettings> GetFactoriesThatHasFileAssociation(string[] files) =>
@@ -823,12 +843,12 @@ namespace Analogy
 
         public Icon GetIcon()
         {
-            return AnalogyIcon == "Dark" ? Resources.AnalogyIconDark : Resources.AnalogyIconLight;
+            return string.Equals(AnalogyIcon, "Dark", StringComparison.Ordinal) ? Resources.AnalogyIconDark : Resources.AnalogyIconLight;
         }
 
         public Image GetImage()
         {
-            return AnalogyIcon == "Dark" ? Resources.AnalogyDark : Resources.AnalogyLight;
+            return string.Equals(AnalogyIcon, "Dark", StringComparison.Ordinal) ? Resources.AnalogyDark : Resources.AnalogyLight;
         }
 
         public IEnumerable<(Guid ID, string FileName)> GetRecentFiles(Guid offlineAnalogyId) =>
@@ -861,7 +881,7 @@ namespace Analogy
                     File.Delete(LogGridFileName);
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 //ignore
             }

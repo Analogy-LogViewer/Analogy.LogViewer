@@ -14,37 +14,37 @@ namespace Analogy.DataTypes
         {
             PlottingManager = plottingManager;
         }
-        public void ShowPlot(Guid id, string plotTitle, AnalogyOnDemandPlottingStartupType startupType)
+        public void ShowPlot(Guid plotId, string plotTitle, AnalogyOnDemandPlottingStartupType startupType)
         {
-            PlottingManager.ShowPlot(id, plotTitle, startupType);
+            PlottingManager.ShowPlot(plotId, plotTitle, startupType);
         }
 
-        public void ClosePlot(Guid id)
+        public void ClosePlot(Guid plotId)
         {
-            PlottingManager.ClosePlot(id);
+            PlottingManager.ClosePlot(plotId);
         }
 
-        public void AddSeriesToPlot(Guid id, string seriesName)
+        public void AddSeriesToPlot(Guid plotId, string seriesName)
         {
-            PlottingManager.AddSeriesToPlot(id, seriesName);
+            PlottingManager.AddSeriesToPlot(plotId, seriesName);
         }
 
-        public void RemoveSeriesFromPlot(Guid id, string seriesName)
+        public void RemoveSeriesFromPlot(Guid plotId, string seriesName)
         {
-            PlottingManager.RemoveSeriesFromPlot(id, seriesName);
+            PlottingManager.RemoveSeriesFromPlot(plotId, seriesName);
         }
 
-        public void ClearSeriesData(Guid id, string seriesNameToClear)
+        public void ClearSeriesData(Guid plotId, string seriesNameToClear)
         {
-            PlottingManager.ClearSeriesData(id, seriesNameToClear);
+            PlottingManager.ClearSeriesData(plotId, seriesNameToClear);
         }
 
-        public void ClearAllData(Guid id)
+        public void ClearAllData(Guid plotId)
         {
-            PlottingManager.ClearAllData(id);
+            PlottingManager.ClearAllData(plotId);
         }
 
-        public void SetDefaultWindow(Guid id, int numberOfPointsInWindow)
+        public void SetDefaultWindow(Guid plotId, int numberOfPointsInWindow)
         {
             throw new NotImplementedException();
         }

@@ -52,7 +52,7 @@ namespace Analogy.Forms
         private string filePoolingTitle = "File Pooling";
         private string offlineTitle = "Offline log";
         private string onlineTitle = "Online log";
-        private Dictionary<Guid, RibbonPage> Mapping = new Dictionary<Guid, RibbonPage>();
+        private Dictionary<Guid, RibbonPage> mapping = new Dictionary<Guid, RibbonPage>();
 
         private List<Task<bool>> OnlineSources { get; } = new List<Task<bool>>();
         private int OpenedWindows { get; set; }
@@ -85,12 +85,12 @@ namespace Analogy.Forms
             // Handling the QueryControl event that will populate all automatically generated Documents
         }
 
-        protected override void WndProc(ref Message m)
+        protected override void WndProc(ref Message msg)
         {
-            if (m.Msg == WMCOPYDATA)
+            if (msg.Msg == WMCOPYDATA)
             {
                 //Reconstruct copy data structure
-                NativeMethods.COPYDATASTRUCT _dataStruct = Marshal.PtrToStructure<NativeMethods.COPYDATASTRUCT>(m.LParam);
+                NativeMethods.COPYDATASTRUCT _dataStruct = Marshal.PtrToStructure<NativeMethods.COPYDATASTRUCT>(msg.LParam);
 
                 //Get the message (file name we sent from the other instance)
                 string filename = Marshal.PtrToStringUni(_dataStruct.lpData, _dataStruct.cbData / 2);
@@ -105,7 +105,7 @@ namespace Analogy.Forms
                 }
             }
 
-            base.WndProc(ref m);
+            base.WndProc(ref msg);
         }
         private void AnalogyMainForm_FormClosed(object sender, FormClosedEventArgs e)
         {
@@ -165,7 +165,7 @@ namespace Analogy.Forms
                      ac.Buttons.Add(btn1);
                      ac.ButtonClick += (sender, arg) =>
                      {
-                         if (arg.ButtonName == btn1.Name)
+                         if (string.Equals(arg.ButtonName, btn1.Name, StringComparison.Ordinal))
                          {
                              try
                              {
@@ -233,18 +233,18 @@ namespace Analogy.Forms
             //Create all other DataSources
             foreach (FactoryContainer fc in FactoriesManager.Factories
                 .Where(factory => !FactoriesManager.IsBuiltInFactory(factory.Factory) &&
-                                  factory.FactorySetting.Status != DataProviderFactoryStatus.Disabled
+                                  factory.FactorySetting.Status != DataProviderFactoryStatus.Disabled)
 
                                   //&& (factory.DataProvidersFactories.Any(d => d.DataProviders.Any()
                                   //|| factory.UserControlsFactories.Any()))
-                                  ))
+)
             {
                 CreateDataSource(fc, 3);
             }
 
             //set Default page:
             Guid defaultPage = Settings.InitialSelectedDataProvider;
-            if (Mapping.TryGetValue(defaultPage, out RibbonPage? value1))
+            if (mapping.TryGetValue(defaultPage, out RibbonPage? value1))
             {
                 ribbonControlMain.SelectedPage = value1;
             }
@@ -272,7 +272,7 @@ namespace Analogy.Forms
                 var change = new ChangeLog();
                 change.ShowDialog(this);
             }
-            if (Settings.RememberLastOpenedDataProvider && Mapping.TryGetValue(Settings.LastOpenedDataProvider, out RibbonPage? value))
+            if (Settings.RememberLastOpenedDataProvider && mapping.TryGetValue(Settings.LastOpenedDataProvider, out RibbonPage? value))
             {
                 ribbonControlMain.SelectPage(value);
             }
@@ -405,7 +405,7 @@ namespace Analogy.Forms
                         e.Panel.FloatSize = sz;
 
                         //adjust the new panel size taking the header height into account:
-                        e.Panel.FloatSize = new Size(e.Panel.FloatSize.Width, 2 * e.Panel.FloatSize.Height - e.Panel.ControlContainer.Height);
+                        e.Panel.FloatSize = new Size(e.Panel.FloatSize.Width, (2 * e.Panel.FloatSize.Height) - e.Panel.ControlContainer.Height);
                     }));
                 }
                 else
@@ -452,9 +452,6 @@ namespace Analogy.Forms
             };
             bbtnSponsorOpenCollection.ItemClick +=
                 (s, e) => Utils.OpenLink("https://opencollective.com/analogy-log-viewer");
-
-            #region  main menu
-
             btnSettingsUpdate.ItemClick += (s, e) =>
             {
                 ApplicationSettingsForm user = new ApplicationSettingsForm(ApplicationSettingsSelectionType.UpdatesSettings, Settings, FactoriesManager, FoldersAccess, UpdateManager);
@@ -544,8 +541,6 @@ namespace Analogy.Forms
                 ApplicationSettingsForm user = new ApplicationSettingsForm(ApplicationSettingsSelectionType.ExternalLocationsSettings, Settings, FactoriesManager, FoldersAccess, UpdateManager);
                 user.ShowDialog(this);
             };
-            #endregion
-
             Settings.OnRibbonControlStyleChanged += (s, e) =>
             {
                 switch (e)
@@ -626,7 +621,7 @@ namespace Analogy.Forms
             if (supported.Count == 1)
             {
                 var parser = supported.First();
-                RibbonPage page = Mapping.TryGetValue(parser.FactoryID, out RibbonPage? value) ? value : null;
+                RibbonPage page = mapping.TryGetValue(parser.FactoryID, out RibbonPage? value) ? value : null;
                 await OpenOfflineLogs(page, files, parser.DataProvider);
             }
             else
@@ -649,7 +644,7 @@ namespace Analogy.Forms
                 if (supported.Count == 1)
                 {
                     var parser = supported.First();
-                    RibbonPage page = Mapping.TryGetValue(parser.FactoryID, out RibbonPage? value) ? value : null;
+                    RibbonPage page = mapping.TryGetValue(parser.FactoryID, out RibbonPage? value) ? value : null;
                     await OpenOfflineLogs(page, files, parser.DataProvider);
                 }
                 else
@@ -667,7 +662,7 @@ namespace Analogy.Forms
                             if (fc.Any())
                             {
                                 Settings.LastOpenedDataProvider = fc.First().Factory.FactoryId;
-                                page = Mapping.TryGetValue(fc.First().Factory.FactoryId, out RibbonPage? value)
+                                page = mapping.TryGetValue(fc.First().Factory.FactoryId, out RibbonPage? value)
                                     ? value
                                     : null;
                                 if (page is not null)
@@ -785,7 +780,7 @@ namespace Analogy.Forms
 
             RibbonPage ribbonPage = new RibbonPage(fc.Factory.Title);
             ribbonControlMain.Pages.Insert(position, ribbonPage);
-            Mapping.Add(fc.Factory.FactoryId, ribbonPage);
+            mapping.Add(fc.Factory.FactoryId, ribbonPage);
             var ribbonPageImage = FactoriesManager.GetSmallImage(fc.Factory.FactoryId);
             if (ribbonPageImage != null)
             {
@@ -1456,7 +1451,6 @@ namespace Analogy.Forms
             var containers = FactoriesManager.GetFactoryContainer(factoryId);
             IAnalogyImages? images = containers.Count == 1 ? containers.First().Images?.FirstOrDefault() : null;
 
-            #region Actions
             async Task OpenOffline(string titleOfDataSource, IAnalogyOfflineDataProviderWinForms dataProvider, string initialFolder,
                 string[] files = null)
             {
@@ -1477,12 +1471,12 @@ namespace Analogy.Forms
             {
                 OpenedWindows++;
                 await FactoriesManager.InitializeIfNeeded(analogy);
-                var ClientServerUCLog = new ClientServerUCLog(analogy);
+                var clientServerUCLog = new ClientServerUCLog(analogy);
                 var page = dockManager1.AddPanel(DockingStyle.Float);
                 page.DockedAsTabbedDocument = true;
                 page.Tag = ribbonPage;
-                page.Controls.Add(ClientServerUCLog);
-                ClientServerUCLog.Dock = DockStyle.Fill;
+                page.Controls.Add(clientServerUCLog);
+                clientServerUCLog.Dock = DockStyle.Fill;
                 page.Text = $"Client/Server logs #{OpenedWindows}. {titleOfDataSource}";
                 dockManager1.ActivePanel = page;
             }
@@ -1524,8 +1518,6 @@ namespace Analogy.Forms
                 dockManager1.ClosedPanel += OnXtcLogsOnControlRemoved;
             }
 
-            #endregion
-
             //recent bar
             BarSubItem recentBar = new BarSubItem();
             recentBar.Caption = "Recent Files";
@@ -1543,10 +1535,7 @@ namespace Analogy.Forms
 
             foreach (var dataProvider in offlineProviders)
             {
-                string? directory = (!string.IsNullOrEmpty(dataProvider.InitialFolderFullPath) &&
-                                     Directory.Exists(dataProvider.InitialFolderFullPath))
-                    ? dataProvider.InitialFolderFullPath
-                    : Environment.CurrentDirectory;
+                string? directory = (!string.IsNullOrEmpty(dataProvider.InitialFolderFullPath) && Directory.Exists(dataProvider.InitialFolderFullPath)) ? dataProvider.InitialFolderFullPath : Environment.CurrentDirectory;
 
                 //add local folder button:
                 BarButtonItem btn = new BarButtonItem { Caption = directory };
@@ -1569,7 +1558,7 @@ namespace Analogy.Forms
                 BarSubItem btnFolder = new BarSubItem { Caption = dataProvider.OptionalTitle };
                 recentFolders.AddItem(btnFolder);
                 foreach (var path in Settings.GetRecentFolders(dataProvider.Id))
-                {  //add local folder button:
+                { //add local folder button:
                     if (!string.IsNullOrEmpty(path.Path) && Directory.Exists(path.Path))
                     {
                         BarButtonItem btn = new BarButtonItem { Caption = path.Path };
@@ -1735,7 +1724,6 @@ namespace Analogy.Forms
             }
 
             //add tools
-
             RibbonPageGroup groupOfflineFileTools = new RibbonPageGroup($"File Tools");
             groupOfflineFileTools.AllowTextClipping = false;
             ribbonPage.Groups.Add(groupOfflineFileTools);
@@ -1806,7 +1794,7 @@ namespace Analogy.Forms
         {
             Guid factoryId = factory.FactoryId;
             string title = factory.Title;
-            #region actions
+
             async Task OpenOffline(string titleOfDataSource, string initialFolder, string[] files = null)
             {
                 OpenedWindows++;
@@ -1826,12 +1814,12 @@ namespace Analogy.Forms
             {
                 OpenedWindows++;
                 await FactoriesManager.InitializeIfNeeded(analogy);
-                var ClientServerUCLog = new ClientServerUCLog(analogy);
+                var clientServerUCLog = new ClientServerUCLog(analogy);
                 var page = dockManager1.AddPanel(DockingStyle.Float);
                 page.DockedAsTabbedDocument = true;
                 page.Tag = ribbonPage;
-                page.Controls.Add(ClientServerUCLog);
-                ClientServerUCLog.Dock = DockStyle.Fill;
+                page.Controls.Add(clientServerUCLog);
+                clientServerUCLog.Dock = DockStyle.Fill;
                 page.Text = $"Client/Server logs #{OpenedWindows}. {titleOfDataSource}";
                 dockManager1.ActivePanel = page;
             }
@@ -1870,7 +1858,7 @@ namespace Analogy.Forms
                 dockManager1.ActivePanel = page;
                 dockManager1.ClosedPanel += OnXtcLogsOnControlRemoved;
             }
-            #endregion
+
             var containers = FactoriesManager.GetFactoryContainer(offlineAnalogy.Id);
             IAnalogyImages? images = containers.Count == 1 ? containers.First().Images?.FirstOrDefault() : null;
 
@@ -1924,7 +1912,7 @@ namespace Analogy.Forms
             recentFolders.RibbonStyle = RibbonItemStyles.All;
             group.ItemLinks.Add(recentFolders);
             foreach (var path in Settings.GetRecentFolders(offlineAnalogy.Id))
-            {  //add local folder button:
+            { //add local folder button:
                 if (!string.IsNullOrEmpty(path.Path) && Directory.Exists(path.Path))
                 {
                     BarButtonItem btn = new BarButtonItem { Caption = path.Path };
@@ -2254,7 +2242,7 @@ namespace Analogy.Forms
         private void TmrStatusUpdates_Tick(object sender, EventArgs e)
         {
             tmrStatusUpdates.Stop();
-            bsiMemoryUsage.Caption = Process.GetCurrentProcess().PrivateMemorySize64 / 1024 / 1024 + " [MB]";
+            bsiMemoryUsage.Caption = (Process.GetCurrentProcess().PrivateMemorySize64 / 1024 / 1024) + " [MB]";
             bsiIdleMessage.Caption = Settings.IdleMode ? $"Idle mode is on. User idle: {Utils.IdleTime():hh\\:mm\\:ss}. Missed messages: {PagingManager.TotalMissedMessages}" : "Idle mode is off";
 
             tmrStatusUpdates.Start();
@@ -2320,9 +2308,9 @@ namespace Analogy.Forms
 
         private void RibbonControlMain_SelectedPageChanging(object sender, RibbonPageChangingEventArgs e)
         {
-            if (Mapping.ContainsValue(e.Page))
+            if (mapping.ContainsValue(e.Page))
             {
-                Guid id = Mapping.Single(kv => kv.Value == e.Page).Key;
+                Guid id = mapping.Single(kv => kv.Value == e.Page).Key;
                 Settings.LastOpenedDataProvider = id;
             }
         }

@@ -38,9 +38,9 @@ namespace Analogy.Tools
             messages.Add(message);
         }
 
-        public void AppendMessages(List<IAnalogyLogMessage> message, string dataSource)
+        public void AppendMessages(List<IAnalogyLogMessage> messages, string dataSource)
         {
-            messages.AddRange(message);
+            this.messages.AddRange(messages);
             IsLoaded = true;
         }
 

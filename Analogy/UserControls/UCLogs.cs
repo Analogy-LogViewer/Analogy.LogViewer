@@ -17,7 +17,7 @@ namespace Analogy.UserControls
                     ServicesProvider.Instance.GetService<IAnalogyUserSettings>(),
                     ServicesProvider.Instance.GetService<IFactoriesManager>(),
                     ServicesProvider.Instance.GetService<IAnalogyFoldersAccess>(),
-            ServicesProvider.Instance.GetService<UpdateManager>());
+                    ServicesProvider.Instance.GetService<UpdateManager>());
                 user.ShowDialog(this);
             });
         }

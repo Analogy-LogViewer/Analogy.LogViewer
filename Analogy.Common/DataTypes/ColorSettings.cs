@@ -31,7 +31,6 @@ namespace Analogy.Common.DataTypes
             LogLevelColors = new Dictionary<AnalogyLogLevel, (Color BackgroundColor, Color TextColor)>(logLevelValues.Length);
 
             foreach (AnalogyLogLevel level in logLevelValues)
-
             {
                 switch (level)
                 {
@@ -70,6 +69,7 @@ namespace Analogy.Common.DataTypes
                 }
             }
         }
+        public static ColorSettings FromJson(string fileName) => JsonConvert.DeserializeObject<ColorSettings>(fileName);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public (Color BackgroundColor, Color TextColor) GetColorForLogLevel(AnalogyLogLevel level) => LogLevelColors[level];
@@ -81,6 +81,5 @@ namespace Analogy.Common.DataTypes
         public void SetHighlightColor(Color backgroundColor, Color textColor) => HighlightColor = (backgroundColor, textColor);
         public void SetNewMessagesColor(Color backgroundColor, Color textColor) => NewMessagesColor = (backgroundColor, textColor);
         public string AsJson() => JsonConvert.SerializeObject(this);
-        public static ColorSettings FromJson(string fileName) => JsonConvert.DeserializeObject<ColorSettings>(fileName);
     }
 }

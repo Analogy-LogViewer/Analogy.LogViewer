@@ -19,19 +19,19 @@ namespace Analogy.Managers
         private IAnalogyUserSettings Settings => ServicesProvider.Instance.GetService<IAnalogyUserSettings>();
 
         public event EventHandler<(AnalogyLogMessage Message, string Source)> OnNewMessage;
-        private static Lazy<AnalogyLogManager> _instance = new Lazy<AnalogyLogManager>();
-        public static AnalogyLogManager Instance => _instance.Value;
+        private static Lazy<AnalogyLogManager> instance = new Lazy<AnalogyLogManager>();
+        public static AnalogyLogManager Instance => instance.Value;
 
         public bool HasErrorMessages => messages.Any(m => m.Level == AnalogyLogLevel.Critical || m.Level == AnalogyLogLevel.Error);
         public bool HasWarningMessages => messages.Any(m => m.Level == AnalogyLogLevel.Warning);
-        private bool ContentChanged;
+        private bool contentChanged;
         private List<IAnalogyLogMessage> messages;
         public event EventHandler OnNewError;
-        public List<string> ignoredMessages;
+        public List<string> IgnoredMessages;
         public AnalogyLogManager()
         {
             messages = new List<IAnalogyLogMessage>();
-            ignoredMessages = new List<string>
+            IgnoredMessages = new List<string>
             {
                 "System.ArgumentException: Duplicate component name '_Container'.  Component names must be unique and case-insensitive",
                 "System.IO.FileNotFoundException: Could not load file or assembly 'mscorlib.XmlSerializers",
@@ -104,43 +104,43 @@ namespace Analogy.Managers
             if (messages.Any())
             {
                 messages.Clear();
-                ContentChanged = true;
+                contentChanged = true;
             }
         }
 
         public void LogError(string error, string source)
         {
-            if (ignoredMessages.Any(error.Contains))
+            if (IgnoredMessages.Any(error.Contains))
             {
                 return;
             }
 
-            ContentChanged = true;
+            contentChanged = true;
             messages.Add(new AnalogyLogMessage(error, AnalogyLogLevel.Error, AnalogyLogClass.General, source));
-            OnNewError?.Invoke(this, new EventArgs());
+            OnNewError?.Invoke(this, EventArgs.Empty);
             AnalogyErrorMessage err = new AnalogyErrorMessage(error, source);
             OnNewMessage?.Invoke(this, (err, source));
         }
         public void LogInformation(string data, string source)
         {
-            if (ignoredMessages.Any(data.Contains))
+            if (IgnoredMessages.Any(data.Contains))
             {
                 return;
             }
 
-            ContentChanged = true;
+            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Information, AnalogyLogClass.General, source));
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
             OnNewMessage?.Invoke(this, (err, source));
         }
         public void LogWarning(string data, string source)
         {
-            if (ignoredMessages.Any(data.Contains))
+            if (IgnoredMessages.Any(data.Contains))
             {
                 return;
             }
 
-            ContentChanged = true;
+            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Warning, AnalogyLogClass.General, source));
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
             err.Level = AnalogyLogLevel.Warning;
@@ -148,12 +148,12 @@ namespace Analogy.Managers
         }
         public void LogDebug(string data, string source)
         {
-            if (ignoredMessages.Any(data.Contains))
+            if (IgnoredMessages.Any(data.Contains))
             {
                 return;
             }
 
-            ContentChanged = true;
+            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Debug, AnalogyLogClass.General, source));
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
             err.Level = AnalogyLogLevel.Debug;
@@ -161,14 +161,14 @@ namespace Analogy.Managers
         }
         public void LogCritical(string data, string source)
         {
-            if (ignoredMessages.Any(data.Contains))
+            if (IgnoredMessages.Any(data.Contains))
             {
                 return;
             }
 
-            ContentChanged = true;
+            contentChanged = true;
             messages.Add(new AnalogyLogMessage(data, AnalogyLogLevel.Critical, AnalogyLogClass.General, source));
-            OnNewError?.Invoke(this, new EventArgs());
+            OnNewError?.Invoke(this, EventArgs.Empty);
             AnalogyInformationMessage err = new AnalogyInformationMessage(data, source);
             err.Level = AnalogyLogLevel.Critical;
             OnNewMessage?.Invoke(this, (err, source));
@@ -182,14 +182,14 @@ namespace Analogy.Managers
 
         public void LogErrorMessage(AnalogyLogMessage error)
         {
-            if (ignoredMessages.Any(error.Text.Contains))
+            if (IgnoredMessages.Any(error.Text.Contains))
             {
                 return;
             }
 
-            ContentChanged = true;
+            contentChanged = true;
             messages.Add(error);
-            OnNewError?.Invoke(this, new EventArgs());
+            OnNewError?.Invoke(this, EventArgs.Empty);
             OnNewMessage?.Invoke(this, (error, error.Source));
         }
 
@@ -268,7 +268,8 @@ namespace Analogy.Managers
             return true;
         }
 
-        public IDisposable? BeginScope<TState>(TState state) where TState : notnull
+        public IDisposable? BeginScope<TState>(TState state)
+            where TState : notnull
         {
             return null;
         }

@@ -11,37 +11,37 @@ namespace Analogy.CommonControls.DataTypes
     public enum DateRangeFilter
     {
         /// <summary>
-        /// No filter
+        /// No filter.
         /// </summary>
         None,
 
         /// <summary>
-        /// Current date
+        /// Current date.
         /// </summary>
         Today,
 
         /// <summary>
-        /// Current date and yesterday
+        /// Current date and yesterday.
         /// </summary>
         Last2Days,
 
         /// <summary>
-        /// Today, yesterday and the day before yesterday
+        /// Today, yesterday and the day before yesterday.
         /// </summary>
         Last3Days,
 
         /// <summary>
-        /// Last 7 days
+        /// Last 7 days.
         /// </summary>
         LastWeek,
 
         /// <summary>
-        /// Last 2 weeks
+        /// Last 2 weeks.
         /// </summary>
         Last2Weeks,
 
         /// <summary>
-        /// Last one month
+        /// Last one month.
         /// </summary>
         LastMonth,
     }
@@ -49,7 +49,6 @@ namespace Analogy.CommonControls.DataTypes
     public static class EnumUtils
     {
         public static string GetDisplay(this Enum value)
-
         {
             if (value == null)
             {
@@ -68,7 +67,7 @@ namespace Analogy.CommonControls.DataTypes
 
         public static Dictionary<string, string> GetDisplayValues(this Type enumType)
         {
-            var enumValues = new Dictionary<string, string>();
+            var enumValues = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (Enum value in Enum.GetValues(enumType))
             {
                 enumValues.Add(value.ToString(), value.GetDisplay());

@@ -151,7 +151,7 @@ namespace Analogy.ApplicationSettings
                     ceContextMenuFontsDefault.Checked = true;
                     break;
             }
-            if (Settings.AnalogyIcon == "Light")
+            if (string.Equals(Settings.AnalogyIcon, "Light", StringComparison.Ordinal))
             {
                 ceIconLight.Checked = true;
                 peAnalogy.Image = Resources.AnalogyLight;
@@ -191,12 +191,10 @@ namespace Analogy.ApplicationSettings
             {
                 Settings.FontSettings.SetFontSelectionType(FontSelectionType.Normal, controlFont);
             }
-
             else if (ceFontsLarge.Checked)
             {
                 Settings.FontSettings.SetFontSelectionType(FontSelectionType.Large, controlFont);
             }
-
             else if (ceFontsVeryLarge.Checked)
             {
                 Settings.FontSettings.SetFontSelectionType(FontSelectionType.VeryLarge, menuFont);
@@ -210,12 +208,10 @@ namespace Analogy.ApplicationSettings
             {
                 Settings.FontSettings.SetMenuFontSelectionType(FontSelectionType.Normal, menuFont);
             }
-
             else if (ceContextMenuFontsLarge.Checked)
             {
                 Settings.FontSettings.SetMenuFontSelectionType(FontSelectionType.Large, menuFont);
             }
-
             else if (ceContextMenuFontsVeryLarge.Checked)
             {
                 Settings.FontSettings.SetMenuFontSelectionType(FontSelectionType.VeryLarge, WindowsFormsSettings.DefaultMenuFont.Name);

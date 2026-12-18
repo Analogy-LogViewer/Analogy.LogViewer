@@ -9,7 +9,11 @@ namespace Analogy.Common.Managers
 {
     public class DefaultUserSettingsManager : IUserSettingsManager
     {
-        public event EventHandler<bool>? OnInlineJsonViewerChanged;
+        public event EventHandler<bool>? OnInlineJsonViewerChanged
+        {
+            add { }
+            remove { }
+        }
         public bool SaveSearchFilters { get; set; }
         public string IncludeText { get; set; }
         public string ExcludeText { get; set; }

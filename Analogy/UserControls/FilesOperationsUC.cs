@@ -19,7 +19,7 @@ namespace Analogy.UserControls
         public bool DoNotAddToRecentHistory { get; set; }
         private CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         private int refreshDelay = 100;
-        private DateTime LastReportUpdate = DateTime.Now;
+        private DateTime lastReportUpdate = DateTime.Now;
         public IAnalogyOfflineDataProviderWinForms DataProvider { get; set; }
 
         private FileProcessingManager Manager { get; } = new FileProcessingManager();
@@ -30,15 +30,19 @@ namespace Analogy.UserControls
 
         private List<Tuple<string, IAnalogyLogMessage>> Messages { get; } = new List<Tuple<string, IAnalogyLogMessage>>();
         private object lockObject = new object();
-        private bool _aborted;
+        private bool aborted;
 
         private bool Aborted
         {
-            get => _aborted;
+            get
+            {
+                return aborted;
+            }
+
             set
             {
-                _aborted = value;
-                if (_aborted)
+                aborted = value;
+                if (aborted)
                 {
                     cancellationTokenSource.Cancel();
                     TextProgressReporter.Report("Cancellation in progress. Please wait");
@@ -54,14 +58,14 @@ namespace Analogy.UserControls
             {
                 string status = $"{value.Prefix}:{value.FinishedProcessing}";
                 TextMessages.Add(status);
-                if (DateTime.Now.Subtract(LastReportUpdate).TotalMilliseconds > refreshDelay || (value.Processed == value.Total))
+                if (DateTime.Now.Subtract(lastReportUpdate).TotalMilliseconds > refreshDelay || (value.Processed == value.Total))
                 {
                     if (IsDisposed)
                     {
                         return;
                     }
 
-                    LastReportUpdate = DateTime.Now;
+                    lastReportUpdate = DateTime.Now;
                     richTextBox1.Text += status + Environment.NewLine;
                     richTextBox1.SelectionStart = richTextBox1.Text.Length;
                     richTextBox1.ScrollToCaret();
@@ -117,7 +121,7 @@ namespace Analogy.UserControls
                     ProgressReporter.Report(new AnalogyProgressReport("Aborted", FileNames.Count, FileNames.Count, filename));
                     break;
                 }
-                var found = Messages.Where(entry => entry.Item2.Text.Contains(txtToSearch)).Select(e => e.Item1).Distinct()
+                var found = Messages.Where(entry => entry.Item2.Text.Contains(txtToSearch)).Select(e => e.Item1).Distinct(StringComparer.Ordinal)
                     .ToList();
                 richTextBox1.Text = $"Found text: ({txtToSearch}) in the following files:";
 

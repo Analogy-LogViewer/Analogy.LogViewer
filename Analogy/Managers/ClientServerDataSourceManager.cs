@@ -9,8 +9,8 @@ namespace Analogy
     public class ClientServerDataSourceManager
     {
         private string FileName { get; } = "ExternalLocations.dat";
-        private static readonly Lazy<ClientServerDataSourceManager> _instance = new Lazy<ClientServerDataSourceManager>(() => new ClientServerDataSourceManager());
-        public static ClientServerDataSourceManager Instance => _instance.Value;
+        private static readonly Lazy<ClientServerDataSourceManager> instance = new Lazy<ClientServerDataSourceManager>(() => new ClientServerDataSourceManager());
+        public static ClientServerDataSourceManager Instance => instance.Value;
         public List<DataSource> DataSources { get; } = new List<DataSource>();
 
         public ClientServerDataSourceManager()

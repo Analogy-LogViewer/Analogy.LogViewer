@@ -37,47 +37,45 @@ namespace Analogy
         private static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
 
         /// <summary>
-        /// No filter. All allowed
+        /// No filter. All allowed.
         /// </summary>
         internal const string DateFilterNone = "All";
 
         /// <summary>
-        /// From Today
+        /// From Today.
         /// </summary>
         internal const string DateFilterToday = "Today";
 
         /// <summary>
-        /// From last 2 days
+        /// From last 2 days.
         /// </summary>
         internal const string DateFilterLast2Days = "Last 2 days";
 
         /// <summary>
-        /// From last 3 days
+        /// From last 3 days.
         /// </summary>
         internal const string DateFilterLast3Days = "Last 3 days";
 
         /// <summary>
-        /// From last week
+        /// From last week.
         /// </summary>
         internal const string DateFilterLastWeek = "Last one week";
 
         /// <summary>
-        /// From last 2 weeks
+        /// From last 2 weeks.
         /// </summary>
         internal const string DateFilterLast2Weeks = "Last 2 weeks";
 
         /// <summary>
-        /// From last month
+        /// From last month.
         /// </summary>
         internal const string DateFilterLastMonth = "Last one month";
 
-        private static Regex HasQuestionMarkRegEx = new Regex(@"\?", RegexOptions.Compiled);
-        private static Regex IllegalCharactersRegex = new Regex("[" + @"\/:<>|" + "\"]", RegexOptions.Compiled);
-        private static Regex CatchExtensionRegex = new Regex(@"^\s*.+\.([^\.]+)\s*$", RegexOptions.Compiled);
-        private static string NonDotCharacters = @"[^.]*";
+        private static Regex hasQuestionMarkRegEx = new Regex(@"\?", RegexOptions.Compiled);
+        private static Regex illegalCharactersRegex = new Regex("[" + @"\/:<>|" + "\"]", RegexOptions.Compiled);
+        private static Regex catchExtensionRegex = new Regex(@"^\s*.+\.([^\.]+)\s*$", RegexOptions.Compiled);
+        private static string nonDotCharacters = @"[^.]*";
         public static List<string> LogLevels { get; } = Enum.GetValues(typeof(AnalogyLogLevel)).Cast<AnalogyLogLevel>().Select(e => e.ToString()).ToList();
-
-        //
 
         /// <summary>
         ///
@@ -115,7 +113,8 @@ namespace Analogy
         /// <typeparam name="T"></typeparam>
         /// <param name="filename"></param>
         /// <returns></returns>
-        public static T DeSerializeBinaryFile<T>(string filename) where T : class, new()
+        public static T DeSerializeBinaryFile<T>(string filename)
+            where T : class, new()
         {
 #pragma warning disable SYSLIB0011
             var formatter = new BinaryFormatter();
@@ -168,15 +167,15 @@ namespace Analogy
         private static long GetLastInputTime()
         {
             uint idleTime = 0;
-            LASTINPUTINFO lastInputInfo = new LASTINPUTINFO();
-            lastInputInfo.cbSize = (uint)Marshal.SizeOf(lastInputInfo);
-            lastInputInfo.dwTime = 0;
+            LASTINPUTINFO lastInputInfo = default(LASTINPUTINFO);
+            lastInputInfo.CbSize = (uint)Marshal.SizeOf(lastInputInfo);
+            lastInputInfo.DwTime = 0;
 
             uint envTicks = (uint)Environment.TickCount;
 
             if (GetLastInputInfo(ref lastInputInfo))
             {
-                uint lastInputTick = lastInputInfo.dwTime;
+                uint lastInputTick = lastInputInfo.DwTime;
 
                 idleTime = envTicks - lastInputTick;
             }
@@ -202,26 +201,26 @@ namespace Analogy
             {
                 throw new ArgumentException("Pattern is empty.");
             }
-            if (IllegalCharactersRegex.IsMatch(pattern))
+            if (illegalCharactersRegex.IsMatch(pattern))
             {
                 throw new ArgumentException("Pattern contains illegal characters.");
             }
-            bool hasExtension = CatchExtensionRegex.IsMatch(pattern);
+            bool hasExtension = catchExtensionRegex.IsMatch(pattern);
             bool matchExact = false;
-            if (HasQuestionMarkRegEx.IsMatch(pattern))
+            if (hasQuestionMarkRegEx.IsMatch(pattern))
             {
                 matchExact = true;
             }
             else if (hasExtension)
             {
-                matchExact = CatchExtensionRegex.Match(pattern).Groups[1].Length != 3;
+                matchExact = catchExtensionRegex.Match(pattern).Groups[1].Length != 3;
             }
             string regexString = Regex.Escape(pattern);
             regexString = "^" + Regex.Replace(regexString, @"\\\*", ".*");
             regexString = Regex.Replace(regexString, @"\\\?", ".");
             if (!matchExact && hasExtension)
             {
-                regexString += NonDotCharacters;
+                regexString += nonDotCharacters;
             }
             regexString += "$";
             Regex regex = new Regex(regexString, RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -315,7 +314,8 @@ namespace Analogy
             return openFilter;
         }
 
-        public static T? GetLogWindows<T>(Control mainControl) where T : class
+        public static T? GetLogWindows<T>(Control mainControl)
+            where T : class
         {
             while (true)
             {
@@ -358,7 +358,7 @@ namespace Analogy
         {
             for (var i = mixedString.IndexOf('{'); i > -1; i = mixedString.IndexOf('{', i + 1))
             {
-                for (var j = mixedString.LastIndexOf('}'); j > -1; j = mixedString.LastIndexOf("}", j - 1))
+                for (var j = mixedString.LastIndexOf('}'); j > -1; j = mixedString.LastIndexOf("}", j - 1, StringComparison.Ordinal))
                 {
                     var jsonProbe = mixedString.Substring(i, j - i + 1);
                     try
@@ -418,8 +418,8 @@ namespace Analogy
         public static bool IsRunningFromProgramFileFolder()
         {
             var nominalValue =
-                AppDomain.CurrentDomain.BaseDirectory.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles))
-                || AppDomain.CurrentDomain.BaseDirectory.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86));
+                AppDomain.CurrentDomain.BaseDirectory.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), StringComparison.Ordinal)
+                || AppDomain.CurrentDomain.BaseDirectory.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), StringComparison.Ordinal);
             return nominalValue;
         }
         public static string ApplicationBaseDirectory => AppDomain.CurrentDomain.BaseDirectory;

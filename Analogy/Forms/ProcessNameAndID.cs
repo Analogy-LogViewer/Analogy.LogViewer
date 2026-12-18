@@ -26,9 +26,9 @@ namespace Analogy.Forms
             label1.Text = "NA";
             if (e.KeyCode == Keys.Enter)
             {
-                label1.Text = int.TryParse(textBox1.Text, out var val)
+                label1.Text = int.TryParse(textBox1.Text, System.Globalization.CultureInfo.InvariantCulture, out var val)
                     ? processes.FirstOrDefault(p => p.ID == val)?.Name
-                    : processes.FirstOrDefault(p => p.Name.Equals(textBox1.Text, StringComparison.InvariantCultureIgnoreCase))?.ID.ToString();
+                    : processes.FirstOrDefault(p => p.Name.Equals(textBox1.Text, StringComparison.InvariantCultureIgnoreCase))?.ID.ToString(System.Globalization.CultureInfo.InvariantCulture);
             }
         }
 

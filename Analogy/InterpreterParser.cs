@@ -45,11 +45,13 @@ namespace Analogy
         }
         public enum SearchType
         {
-            And, Or,
+            And,
+            Or,
         }
 
         public SearchType Type;
-        public IElement Left, Right;
+        public IElement Left;
+        public IElement Right;
 
         public string Value
         {
@@ -80,7 +82,11 @@ namespace Analogy
 
     public enum SearchType
     {
-        Expression, And, Or, Lparentheses, Rparentheses,
+        Expression,
+        And,
+        Or,
+        Lparentheses,
+        Rparentheses,
     }
     public class Token
     {
@@ -99,7 +105,7 @@ namespace Analogy
         }
     }
 
-    public class InterpreterParser
+    public static class InterpreterParser
     {
         public static List<Token> Lex(string text)
         {
@@ -175,7 +181,6 @@ namespace Analogy
                     case SearchType.Lparentheses:
                         int j = i;
                         for (; j < tokens.Count; ++j)
-
                         {
                             if (tokens[j].Type == SearchType.Rparentheses)
                             {

@@ -34,10 +34,10 @@ namespace Analogy.Forms
 
         public AnalogyExclude(List<string> items, List<string> excludeMostCommon) : this()
         {
-            var group = items.GroupBy(i => i).OrderByDescending(i => i.Count());
+            var group = items.GroupBy(i => i, StringComparer.Ordinal).OrderByDescending(i => i.Count());
             foreach (IGrouping<string, string> grouping in group)
             {
-                bool checkedItem = excludeMostCommon.Contains(grouping.Key);
+                bool checkedItem = excludeMostCommon.Contains(grouping.Key, StringComparison.Ordinal);
                 checkedListBoxControl1.Items.Add(new AnalogyCheckListItem(grouping.Key, grouping.Count()), checkedItem);
             }
         }

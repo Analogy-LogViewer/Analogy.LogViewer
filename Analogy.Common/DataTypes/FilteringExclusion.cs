@@ -21,7 +21,7 @@ namespace Analogy.Common.DataTypes
             ExcludeTexts = new List<string>();
             ExcludeModules = new List<string>();
             ExcludeSources = new List<string>();
-            ExcludeLogLevels = new Dictionary<string, bool>();
+            ExcludeLogLevels = new Dictionary<string, bool>(StringComparer.Ordinal);
             foreach (string value in CommonUtils.LogLevels)
             {
                 ExcludeLogLevels.Add(value, false);

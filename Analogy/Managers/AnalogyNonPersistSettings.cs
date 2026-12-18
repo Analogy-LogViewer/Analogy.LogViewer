@@ -8,9 +8,9 @@ namespace Analogy.Managers
 {
     public class AnalogyNonPersistSettings
     {
-        private static readonly Lazy<AnalogyNonPersistSettings> _instance =
+        private static readonly Lazy<AnalogyNonPersistSettings> instance =
             new Lazy<AnalogyNonPersistSettings>(() => new AnalogyNonPersistSettings());
-        public static AnalogyNonPersistSettings Instance => _instance.Value;
+        public static AnalogyNonPersistSettings Instance => instance.Value;
         private static string AnalogyRegistryKey => @"SOFTWARE\Analogy.LogViewer";
         public List<string> AdditionalAssembliesDependenciesLocations { get; }
         public bool DisableUpdatesByDataProvidersOverrides { get; set; }
@@ -45,7 +45,7 @@ namespace Analogy.Managers
         {
             if (Directory.Exists(path))
             {
-                if (!AdditionalAssembliesDependenciesLocations.Contains(path))
+                if (!AdditionalAssembliesDependenciesLocations.Contains(path, StringComparison.Ordinal))
                 {
                     AdditionalAssembliesDependenciesLocations.Add(path);
                 }

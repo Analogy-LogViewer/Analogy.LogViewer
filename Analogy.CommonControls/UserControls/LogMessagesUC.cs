@@ -306,7 +306,7 @@ namespace Analogy.CommonControls.UserControls
             FactoriesManager = ServicesProvider.Instance.GetService<IFactoriesManager>();
             Logger = ServicesProvider.Instance.CreateLogger(nameof(LogMessagesUC));
             PagingManager = new PagingManager(this, Settings);
-            lockSlim = PagingManager.lockSlim;
+            lockSlim = PagingManager.LockSlim;
             _messageData = PagingManager.CurrentPage();
         }
         private async void LogMessagesUC_Load(object sender, EventArgs e)
@@ -770,7 +770,7 @@ namespace Analogy.CommonControls.UserControls
             };
             bbtnReload.ItemClick += async (s, e) =>
             {
-                reloadDateTime = FileProcessor.lastNewestMessage;
+                reloadDateTime = FileProcessor.LastNewestMessage;
                 await LoadFilesAsync(LoadedFiles, true, true);
             };
 

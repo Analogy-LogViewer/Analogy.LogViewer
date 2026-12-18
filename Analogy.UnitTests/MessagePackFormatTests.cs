@@ -31,7 +31,7 @@ namespace Analogy.UnitTests
             var msg = (await msgPack.ReadFromFile(fileName, cancellationTokenSource.Token, handler)).ToList();
             Assert.IsTrue(msg.Count == 2);
             Assert.IsTrue(msg.First().Level == AnalogyLogLevel.Critical);
-            Assert.IsTrue(msg.Skip(1).First().Text == "test2");
+            Assert.IsTrue(string.Equals(msg.Skip(1).First().Text, "test2", System.StringComparison.Ordinal));
             File.Delete(fileName);
         }
     }

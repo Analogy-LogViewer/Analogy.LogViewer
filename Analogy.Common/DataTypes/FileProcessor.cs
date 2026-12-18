@@ -18,7 +18,7 @@ namespace Analogy.Common.DataTypes
     public class FileProcessor
     {
         public event EventHandler<string> OnFileReadingFinished;
-        public DateTimeOffset lastNewestMessage;
+        public DateTimeOffset LastNewestMessage;
         private IUserSettingsManager Settings { get; }
         private ILogMessageCreatedHandler DataWindow { get; }
         private FileProcessingManager FileProcessingManager { get; }
@@ -80,7 +80,7 @@ namespace Analogy.Common.DataTypes
                     FileProcessingManager.DoneProcessingFile(messages.ToList(), filename);
                     if (messages.Any())
                     {
-                        lastNewestMessage = messages.Select(m => m.Date).Max();
+                        LastNewestMessage = messages.Select(m => m.Date).Max();
                     }
 
                     OnFileReadingFinished?.Invoke(this, filename);
@@ -151,6 +151,11 @@ namespace Analogy.Common.DataTypes
                 return new List<AnalogyLogMessage> { error };
             }
         }
+        private static string GetFileNameAsDataSource(string fileName)
+        {
+            string file = Path.GetFileName(fileName);
+            return fileName is not null && fileName.Equals(file) ? fileName : $"{file} ({fileName})";
+        }
 
         private string UnzipFilesIntoTempFolder(string zipPath, IAnalogyOfflineDataProvider fileDataProvider)
         {
@@ -198,7 +203,7 @@ namespace Analogy.Common.DataTypes
                 using (ZipArchive archive = new ZipArchive(zipToOpen, ZipArchiveMode.Read))
                 {
                     //build a list of files to be extracted
-                    var entries = archive.Entries.Where(entry => !entry.FullName.EndsWith("/") && (fileDataProvider.CanOpenFile(entry.FullName) || IsCompressedArchive(entry.FullName)));
+                    var entries = archive.Entries.Where(entry => !entry.FullName.EndsWith("/", StringComparison.Ordinal) && (fileDataProvider.CanOpenFile(entry.FullName) || IsCompressedArchive(entry.FullName)));
                     foreach (ZipArchiveEntry entry in entries)
                     {
                         string fullTempName = Path.Combine(extractPath, entry.FullName);
@@ -218,11 +223,6 @@ namespace Analogy.Common.DataTypes
                     }
                 }
             }
-        }
-        private static string GetFileNameAsDataSource(string fileName)
-        {
-            string file = Path.GetFileName(fileName);
-            return fileName is not null && fileName.Equals(file) ? fileName : $"{file} ({fileName})";
         }
         private static bool IsCompressedArchive(string filename)
         {

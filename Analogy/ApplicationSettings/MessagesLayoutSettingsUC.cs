@@ -127,7 +127,7 @@ namespace Analogy.ApplicationSettings
                     //logGrid.Columns["Date"].DisplayFormat.FormatString = teDateTimeFormat.Text;
                     Settings.DateTimePattern = teDateTimeFormat.Text;
                 }
-                catch (Exception exception)
+                catch (Exception)
                 {
                     XtraMessageBox.Show("Invalid format", "Invalid format");
                 }

@@ -6,11 +6,11 @@ using System.Reflection;
 
 namespace Analogy.Forms
 {
-    partial class AboutDataSourceBox : XtraForm
+    internal partial class AboutDataSourceBox : XtraForm
     {
         private IFactoriesManager FactoriesManager { get; }
-        private readonly IAnalogyFactory _factory;
-        private readonly Assembly _factoryAssembly;
+        private readonly IAnalogyFactory factory;
+        private readonly Assembly factoryAssembly;
         public AboutDataSourceBox(IFactoriesManager factoriesManager)
         {
             FactoriesManager = factoriesManager;
@@ -19,15 +19,15 @@ namespace Analogy.Forms
 
         public AboutDataSourceBox(IAnalogyFactory factory, IFactoriesManager factoriesManager) : this(factoriesManager)
         {
-            _factory = factory;
-            _factoryAssembly = FactoriesManager.GetAssemblyOfFactory(factory);
+            this.factory = factory;
+            factoryAssembly = FactoriesManager.GetAssemblyOfFactory(factory);
         }
 
         private string AssemblyTitle
         {
             get
             {
-                object[] attributes = _factoryAssembly.GetCustomAttributes(typeof(AssemblyTitleAttribute), false);
+                object[] attributes = factoryAssembly.GetCustomAttributes(typeof(AssemblyTitleAttribute), false);
                 if (attributes.Length > 0)
                 {
                     AssemblyTitleAttribute titleAttribute = (AssemblyTitleAttribute)attributes[0];
@@ -36,17 +36,17 @@ namespace Analogy.Forms
                         return titleAttribute.Title;
                     }
                 }
-                return System.IO.Path.GetFileNameWithoutExtension(_factoryAssembly.CodeBase);
+                return System.IO.Path.GetFileNameWithoutExtension(factoryAssembly.Location);
             }
         }
 
-        private string AssemblyVersion => FileVersionInfo.GetVersionInfo(_factoryAssembly.Location).FileVersion;
+        private string AssemblyVersion => FileVersionInfo.GetVersionInfo(factoryAssembly.Location).FileVersion ?? "";
 
         private string AssemblyDescription
         {
             get
             {
-                object[] attributes = _factoryAssembly.GetCustomAttributes(typeof(AssemblyDescriptionAttribute), false);
+                object[] attributes = factoryAssembly.GetCustomAttributes(typeof(AssemblyDescriptionAttribute), false);
                 if (attributes.Length == 0)
                 {
                     return "";
@@ -59,7 +59,7 @@ namespace Analogy.Forms
         {
             get
             {
-                object[] attributes = _factoryAssembly.GetCustomAttributes(typeof(AssemblyProductAttribute), false);
+                object[] attributes = factoryAssembly.GetCustomAttributes(typeof(AssemblyProductAttribute), false);
                 if (attributes.Length == 0)
                 {
                     return "";
@@ -72,7 +72,7 @@ namespace Analogy.Forms
         {
             get
             {
-                object[] attributes = _factoryAssembly.GetCustomAttributes(typeof(AssemblyCopyrightAttribute), false);
+                object[] attributes = factoryAssembly.GetCustomAttributes(typeof(AssemblyCopyrightAttribute), false);
                 if (attributes.Length == 0)
                 {
                     return "";
@@ -85,7 +85,7 @@ namespace Analogy.Forms
         {
             get
             {
-                object[] attributes = _factoryAssembly.GetCustomAttributes(typeof(AssemblyCompanyAttribute), false);
+                object[] attributes = factoryAssembly.GetCustomAttributes(typeof(AssemblyCompanyAttribute), false);
                 if (attributes.Length == 0)
                 {
                     return "";
@@ -101,10 +101,10 @@ namespace Analogy.Forms
             labelVersion.Text = $"Version {AssemblyVersion}";
             labelCopyright.Text = AssemblyCopyright;
             labelCompanyName.Text = AssemblyCompany;
-            meDescription.Text = $"{AssemblyDescription}{Environment.NewLine}{_factory.About}";
+            meDescription.Text = $"{AssemblyDescription}{Environment.NewLine}{factory.About}";
             meChangeLog.Text = string.Join(Environment.NewLine,
-                _factory.ChangeLog.OrderByDescending(c => c.Date).Select(cl => $"{cl.Date.ToString()}: {cl.ChangeInformation} ({cl.Name})"));
-            meContributions.Text = string.Join(Environment.NewLine, _factory.Contributors);
+                factory.ChangeLog.OrderByDescending(c => c.Date).Select(cl => $"{cl.Date.ToString(System.Globalization.CultureInfo.InvariantCulture)}: {cl.ChangeInformation} ({cl.Name})"));
+            meContributions.Text = string.Join(Environment.NewLine, factory.Contributors);
         }
 
         private void BtnOK_Click(object sender, EventArgs e)

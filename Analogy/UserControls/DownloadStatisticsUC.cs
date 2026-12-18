@@ -12,8 +12,8 @@ namespace Analogy.UserControls
     public partial class DownloadStatisticsUC : XtraUserControl
     {
         private IReadOnlyList<Release> Releases { get; }
-        private int TotalDownloadFramework;
-        private int TotalDownloadNet;
+        private int totalDownloadFramework;
+        private int totalDownloadNet;
         public DownloadStatisticsUC()
         {
             InitializeComponent();
@@ -50,10 +50,10 @@ namespace Analogy.UserControls
             var net9Downloads = net9.Sum(r => r.Sum(a => a.DownloadCount));
             var net10Downloads = net10.Sum(r => r.Sum(a => a.DownloadCount));
             var net11Downloads = net11.Sum(r => r.Sum(a => a.DownloadCount));
-            TotalDownloadFramework = net471Downloads + net472Downloads + net48Downloads;
-            TotalDownloadNet = net31Downloads + net5Downloads + net6Downloads + net7Downloads + net8Downloads + net9Downloads + net10Downloads + net11Downloads;
-            var total = TotalDownloadFramework + TotalDownloadNet;
-            lblTotal.Text = $"Total Downloads: {total}. Net Frameworks: {TotalDownloadFramework}. NET: {TotalDownloadNet}";
+            totalDownloadFramework = net471Downloads + net472Downloads + net48Downloads;
+            totalDownloadNet = net31Downloads + net5Downloads + net6Downloads + net7Downloads + net8Downloads + net9Downloads + net10Downloads + net11Downloads;
+            var total = totalDownloadFramework + totalDownloadNet;
+            lblTotal.Text = $"Total Downloads: {total}. Net Frameworks: {totalDownloadFramework}. NET: {totalDownloadNet}";
             var net471percentage = (double)net471Downloads / total * 100.0;
             var net472percentage = (double)net472Downloads / total * 100.0;
             var net48percentage = (double)net48Downloads / total * 100.0;

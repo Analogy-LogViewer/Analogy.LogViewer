@@ -54,7 +54,7 @@ namespace Analogy.UserControls
         {
             var folderBrowserDialog1 = new XtraFolderBrowserDialog();
             folderBrowserDialog1.SelectedPath = SelectedPath;
-            if (DialogResult.OK == folderBrowserDialog1.ShowDialog(this))
+            if (folderBrowserDialog1.ShowDialog(this) == DialogResult.OK)
             {
                 SelectedPath = folderBrowserDialog1.SelectedPath;
                 await PopulateFolders(SelectedPath, DataProvider);

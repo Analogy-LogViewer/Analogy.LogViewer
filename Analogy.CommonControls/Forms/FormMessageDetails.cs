@@ -12,8 +12,8 @@ namespace Analogy.CommonControls.Forms
 {
     public partial class FormMessageDetails : XtraForm
     {
-        private IUserSettingsManager Settings { get; }
         private static Guid WindowID { get; } = new Guid("12DB3C13-5BB8-4724-ADBA-A83F98539278");
+        private IUserSettingsManager Settings { get; }
         private FormMessageDetails()
         {
             InitializeComponent();

@@ -18,8 +18,8 @@ namespace Analogy.UserControls
 {
     public partial class FilePoolingUCLogs : XtraUserControl, IUserControlWithUCLogs
     {
-        private bool showHistory = ServicesProvider.Instance.GetService<IAnalogyUserSettings>().ShowHistoryOfClearedMessages;
         private static int clearHistoryCounter;
+        private bool showHistory = ServicesProvider.Instance.GetService<IAnalogyUserSettings>().ShowHistoryOfClearedMessages;
         private FileProcessingManager FileProcessingManager { get; }
         private string FileName { get; set; }
         public bool Enable { get; set; } = true;

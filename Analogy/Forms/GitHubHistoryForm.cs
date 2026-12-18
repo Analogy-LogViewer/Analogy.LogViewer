@@ -92,7 +92,7 @@ namespace Analogy.Forms
         {
             foreach (UserControl others in fluentDesignFormContainer1.Controls)
             {
-                if (others.Name == control)
+                if (string.Equals(others.Name, control, StringComparison.Ordinal))
                 {
                     continue;
                 }

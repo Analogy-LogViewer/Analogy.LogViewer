@@ -19,7 +19,7 @@ namespace Analogy.CommonControls.UserControls
         private List<IAnalogyLogMessage> Messages { get; }
         private string DataSource { get; }
         private MarkdownPipeline? Pipeline { get; set; }
-        private JsonTreeUC _jsonTreeView;
+        private JsonTreeUC jsonTreeView;
         private IUserSettingsManager Settings { get; }
         private MessageDetailsUC()
         {
@@ -45,9 +45,9 @@ namespace Analogy.CommonControls.UserControls
                 .Build();
             xtraTabControlMessageInfo.SelectedTabPage = xtraTabPageRenderedText;
 
-            _jsonTreeView = new JsonTreeUC();
-            splitContainerControl1.Panel2.Controls.Add(_jsonTreeView);
-            _jsonTreeView.Dock = DockStyle.Fill;
+            jsonTreeView = new JsonTreeUC();
+            splitContainerControl1.Panel2.Controls.Add(jsonTreeView);
+            jsonTreeView.Dock = DockStyle.Fill;
             await LoadMessage();
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -91,16 +91,16 @@ namespace Analogy.CommonControls.UserControls
             txtbMachineName.Text = Message.MachineName;
             txtID.Text = Message.Id.ToString();
             txtbDataSource.Text = DataSource;
-            txtbDateValue.Text = Message.Date.ToString(Settings.DateTimePattern);
+            txtbDateValue.Text = Message.Date.ToString(Settings.DateTimePattern, System.Globalization.CultureInfo.InvariantCulture);
             txtbLevelValue.Text = Message.Level.ToString();
             txtbProcessModuleName.Text = Message.Module;
-            txtbProcessId.Text = Message.ProcessId.ToString();
-            txtbThreadId.Text = Message.ThreadId.ToString();
+            txtbProcessId.Text = Message.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            txtbThreadId.Text = Message.ThreadId.ToString(System.Globalization.CultureInfo.InvariantCulture);
             txtSourceValue.Text = Message.Source;
             txtbMethod.Text = Message.MethodName;
             txtbFileName.Text = Message.FileName;
             txtbUser.Text = Message.User;
-            txtbLineNumber.Text = Message.LineNumber.ToString();
+            txtbLineNumber.Text = Message.LineNumber.ToString(System.Globalization.CultureInfo.InvariantCulture);
             txtbIndex.Text = $@"{Messages.IndexOf(Message) + 1} of {Messages.Count}";
             recMessageDetails.HtmlText = Markdown.ToHtml(Message.Text, Pipeline);
             recMessageDetailsRawText.Text = Message.RawText;
@@ -108,10 +108,10 @@ namespace Analogy.CommonControls.UserControls
             if (jsonRawData)
             {
                 var json = Utils.ExtractJsonObject(jsonRawData ? Message.RawText : Message.Text);
-                _jsonTreeView.ClearList();
+                jsonTreeView.ClearList();
                 if (!string.IsNullOrEmpty(json))
                 {
-                    await _jsonTreeView.ShowJson(json);
+                    await jsonTreeView.ShowJson(json);
                 }
 
                 splitContainerControl1.PanelVisibility = SplitPanelVisibility.Both;

@@ -19,9 +19,8 @@ namespace Analogy.UnitTests
         // [TestMethod]
         public void TestWriteAndRead()
         {
-            string fileName = "example.ajson";
             cancellationTokenSource = new CancellationTokenSource();
-            FileProcessor fp = new FileProcessor(new DefaultUserSettingsManager(), handler, new FileProcessingManager(), new EmptyAnalogyLogger());
+            _ = new FileProcessor(new DefaultUserSettingsManager(), handler, new FileProcessingManager(), new EmptyAnalogyLogger());
         }
     }
 }

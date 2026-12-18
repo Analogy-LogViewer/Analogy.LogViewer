@@ -34,7 +34,7 @@ namespace Analogy
         private static IExtensionsManager ExtensionsManager => ServicesProvider.Instance.GetService<IExtensionsManager>();
 
         private static ILogger Logger => ServicesProvider.Instance.GetService<ILogger>();
-        private static string AssemblyLocation;
+        private static string assemblyLocation;
 
         /// <summary>
         /// The main entry point for the application.
@@ -52,10 +52,9 @@ namespace Analogy
                 WindowsFormsSettings.ForceDirectXPaint();
             }
             Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
-            AssemblyLocation = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
+            assemblyLocation = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
 
             //AppDomain.CurrentDomain.AssemblyResolve += CurrentDomain_AssemblyResolve;
-
             ConfigureServices();
             WindowsFormsSettings.DefaultFont = Settings.FontSettings.UIFont;
             WindowsFormsSettings.DefaultMenuFont = Settings.FontSettings.MenuFont;
@@ -217,7 +216,7 @@ namespace Analogy
             var _stringMessageBuffer = Marshal.StringToHGlobalUni(msg);
 
             //Prepare copy data structure
-            NativeMethods.COPYDATASTRUCT _copyData = new NativeMethods.COPYDATASTRUCT();
+            NativeMethods.COPYDATASTRUCT _copyData = default(NativeMethods.COPYDATASTRUCT);
             _copyData.dwData = IntPtr.Zero;
             _copyData.lpData = _stringMessageBuffer;
             _copyData.cbData =
@@ -273,7 +272,7 @@ namespace Analogy
 
             // check for assemblies already loaded
             Assembly? assembly = AppDomain.CurrentDomain.GetAssemblies()
-                .FirstOrDefault(a => a.GetName().Name == args.Name);
+                .FirstOrDefault(a => string.Equals(a.GetName().Name, args.Name, StringComparison.Ordinal));
             if (assembly != null)
             {
                 return assembly;
@@ -283,9 +282,9 @@ namespace Analogy
             // and append the base path of the original assembly (ie. look in the same dir)
             // NOTE: this doesn't account for special search paths but then that never
             //           worked before either.
-            string filename = args.Name.Split(',')[0] + ".dll".ToLower();
+            string filename = args.Name.Split(',')[0] + ".dll".ToLowerInvariant();
 
-            var paths = ServicesProvider.Instance.GetService<IFactoriesManager>().ProbingPaths.Select(Path.GetFullPath).Except(new List<string> { AssemblyLocation }).Distinct()
+            var paths = ServicesProvider.Instance.GetService<IFactoriesManager>().ProbingPaths.Select(Path.GetFullPath).Except(new List<string> { assemblyLocation }, StringComparer.Ordinal).Distinct(StringComparer.Ordinal)
                 .ToList();
             paths.AddRange(AnalogyNonPersistSettings.Instance.AdditionalAssembliesDependenciesLocations);
             foreach (var path in paths)
@@ -314,11 +313,11 @@ namespace Analogy
         }
 
         /// <summary>
-        /// Looks for the first match in a file structure
+        /// Looks for the first match in a file structure.
         /// </summary>
-        /// <param name="filename">The filename only to look for</param>
-        /// <param name="path">Path to start with</param>
-        /// <returns>Fully qualified path of the file found or NULL</returns>
+        /// <param name="filename">The filename only to look for.</param>
+        /// <param name="path">Path to start with.</param>
+        /// <returns>Fully qualified path of the file found or NULL.</returns>
         private static string FindFileInPath(string filename, string path)
         {
             foreach (var fullFile in Directory.GetFiles(path))

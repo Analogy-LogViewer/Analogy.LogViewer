@@ -174,57 +174,57 @@ namespace Analogy.Managers
         public ReleaseAsset? GetDownloadAsset()
         {
             ReleaseAsset? asset = null;
-            if (CurrentFrameworkAttribute.FrameworkName.EndsWith("4.7.1"))
+            if (CurrentFrameworkAttribute.FrameworkName.EndsWith("4.7.1", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("471") || a.Name.Contains("471"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("4.7.2"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("4.7.2", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("472") || a.Name.Contains("472"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("4.8"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("4.8", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("48") || a.Name.Contains("48"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("3.1"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("3.1", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("3.1") || a.Name.Contains("netcoreapp3.1"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("5.0"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("5.0", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("net5.0") || a.Name.Contains("net5.0-windows"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("6.0"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("6.0", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("net6.0") || a.Name.Contains("net6.0-windows"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("7.0"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("7.0", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("net7.0") || a.Name.Contains("net7.0-windows"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("8.0"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("8.0", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("net8.0") || a.Name.Contains("net8.0-windows"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("9.0"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("9.0", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("net9.0") || a.Name.Contains("net9.0-windows"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("10.0"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("10.0", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("net10.0") || a.Name.Contains("net10.0-windows"));
             }
-            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("11.0"))
+            else if (CurrentFrameworkAttribute.FrameworkName.EndsWith("11.0", StringComparison.Ordinal))
             {
                 asset = LastVersionChecked.Assets
                     .FirstOrDefault(a => a.Name.Contains("net11.0") || a.Name.Contains("net11.0-windows"));

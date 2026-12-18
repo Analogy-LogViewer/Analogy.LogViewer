@@ -23,7 +23,7 @@ namespace Analogy.Extensions
         public IAnalogyDataProvider DataProvider { get; set; }
         public IAnalogyOfflineDataProviderWinForms? FileDataProvider { get; set; }
         private Dictionary<string, List<AnalogyLogMessage>> groupingByChars;
-        public ManualResetEvent columnAdderSync = new ManualResetEvent(false);
+        public ManualResetEvent ColumnAdderSync = new ManualResetEvent(false);
 
         public List<AnalogyLogMessage> Messages
         {
@@ -58,7 +58,7 @@ namespace Analogy.Extensions
                         e.Panel.FloatSize = sz;
 
                         //adjust the new panel size taking the header height into account:
-                        e.Panel.FloatSize = new Size(e.Panel.FloatSize.Width, 2 * e.Panel.FloatSize.Height - e.Panel.ControlContainer.Height);
+                        e.Panel.FloatSize = new Size(e.Panel.FloatSize.Width, (2 * e.Panel.FloatSize.Height) - e.Panel.ControlContainer.Height);
                     }));
                 }
                 else
@@ -147,18 +147,18 @@ namespace Analogy.Extensions
             {
                 gCtrlGrouping.DataSource = null;
                 List<IGrouping<string, AnalogyLogMessage>> grouped = Messages
-                    .GroupBy(s => s.Text.Substring(0, Math.Min(s.Text.Length, (int)nudGroupBychars.Value)))
+                    .GroupBy(s => s.Text.Substring(0, Math.Min(s.Text.Length, (int)nudGroupBychars.Value)), StringComparer.Ordinal)
                     .OrderByDescending(i => i.Count()).ToList();
-                groupingByChars = grouped.ToDictionary(g => g.Key, g => g.ToList());
+                groupingByChars = grouped.ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
                 gCtrlGrouping.DataSource = groupingByChars.Keys;
             }
             else // group by text
             {
                 gCtrlGrouping.DataSource = null;
                 List<IGrouping<string, AnalogyLogMessage>> grouped = Messages.Where(m => m.Text.Contains(txtbGroupByChars.Text, StringComparison.CurrentCultureIgnoreCase))
-                    .GroupBy(s => s.Text)
+                    .GroupBy(s => s.Text, StringComparer.Ordinal)
                     .OrderByDescending(i => i.Count()).ToList();
-                groupingByChars = grouped.ToDictionary(g => g.Key, g => g.ToList());
+                groupingByChars = grouped.ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
                 gCtrlGrouping.DataSource = groupingByChars.Keys;
             }
         }
@@ -195,7 +195,7 @@ namespace Analogy.Extensions
                     {
                         if (!InvokeRequired)
                         {
-                            if (!view.Columns.Select(g => g.FieldName).Contains(info.Key))
+                            if (!view.Columns.Select(g => g.FieldName).Contains(info.Key, StringComparer.Ordinal))
                             {
                                 var grid = new GridColumn() { Caption = info.Key, FieldName = info.Key, Name = info.Key, Visible = true };
                                 grid.OptionsColumn.ReadOnly = true;
@@ -209,17 +209,17 @@ namespace Analogy.Extensions
                         {
                             BeginInvoke(new MethodInvoker(() =>
                             {
-                                if (!view.Columns.Select(g => g.FieldName).Contains(info.Key))
+                                if (!view.Columns.Select(g => g.FieldName).Contains(info.Key, StringComparer.Ordinal))
                                 {
                                     var grid = new GridColumn() { Caption = info.Key, FieldName = info.Key, Name = info.Key, Visible = true };
                                     grid.OptionsColumn.ReadOnly = true;
                                     view.Columns.Add(grid);
                                     table.Columns.Add(info.Key);
                                 }
-                                columnAdderSync.Set();
+                                ColumnAdderSync.Set();
                             }));
-                            columnAdderSync.WaitOne();
-                            columnAdderSync.Reset();
+                            ColumnAdderSync.WaitOne();
+                            ColumnAdderSync.Reset();
                         }
                     }
                 }

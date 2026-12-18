@@ -1,5 +1,4 @@
-﻿
-using Analogy.Common.Interfaces;
+﻿using Analogy.Common.Interfaces;
 using Analogy.DataTypes;
 using Analogy.Interfaces;
 using Analogy.Managers;

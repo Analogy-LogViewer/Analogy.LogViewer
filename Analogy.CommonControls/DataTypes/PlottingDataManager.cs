@@ -31,7 +31,7 @@ namespace Analogy.CommonControls.DataTypes
         }
         public void AddPoints(List<AnalogyPlottingPointData> pt)
         {
-            var grouped = pt.GroupBy(p => p.Name);
+            var grouped = pt.GroupBy(p => p.Name, StringComparer.Ordinal);
             foreach (var byNames in grouped)
             {
                 foreach ((string seriesName, PlottingGraphData data) in GraphsData)
@@ -55,7 +55,7 @@ namespace Analogy.CommonControls.DataTypes
         {
             foreach ((string name, PlottingGraphData data) in GraphsData)
             {
-                if (name == seriesName)
+                if (string.Equals(name, seriesName, StringComparison.Ordinal))
                 {
                     data.Start();
                 }

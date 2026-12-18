@@ -26,7 +26,7 @@ namespace Analogy.Plotting
         }
         public event EventHandler<AnalogyPlottingPointData>? OnNewPointData;
         public event EventHandler<List<AnalogyPlottingPointData>>? OnNewPointsData;
-        private readonly AnalogyCustomXAxisPlot _xAxisType;
+        private readonly AnalogyCustomXAxisPlot xAxisType;
         private CancellationToken token;
         private long processed;
         private List<string> headers;
@@ -38,7 +38,7 @@ namespace Analogy.Plotting
             FileName = fileName;
             FirstRowIsTitle = firstRowIsTitle;
             CustomXAxis = customXAxis;
-            _xAxisType = xAxisType;
+            this.xAxisType = xAxisType;
             this.token = token;
             if (File.Exists(fileName))
             {
@@ -101,36 +101,36 @@ namespace Analogy.Plotting
                 var items = line.Split(seperators);
                 if (CustomXAxis)
                 {
-                    switch (_xAxisType)
+                    switch (xAxisType)
                     {
                         case AnalogyCustomXAxisPlot.Numerical:
-                            var x = double.Parse(items[0]);
+                            var x = double.Parse(items[0], System.Globalization.CultureInfo.InvariantCulture);
                             for (int i = 1; i < items.Length; i++)
                             {
                                 var str = items[i];
-                                double val = double.Parse(str);
+                                double val = double.Parse(str, System.Globalization.CultureInfo.InvariantCulture);
                                 string series = headers[i];
                                 var data = new AnalogyPlottingPointData(series, val, x);
                                 OnNewPointData?.Invoke(this, data);
                             }
                             break;
                         case AnalogyCustomXAxisPlot.DateTimeUnixMillisecond:
-                            DateTimeOffset timeMili = DateTimeOffset.FromUnixTimeMilliseconds(long.Parse(items[0]));
+                            DateTimeOffset timeMili = DateTimeOffset.FromUnixTimeMilliseconds(long.Parse(items[0], System.Globalization.CultureInfo.InvariantCulture));
                             for (int i = 1; i < items.Length; i++)
                             {
                                 var str = items[i];
-                                double val = double.Parse(str);
+                                double val = double.Parse(str, System.Globalization.CultureInfo.InvariantCulture);
                                 string series = headers[i];
                                 var data = new AnalogyPlottingPointData(series, val, timeMili);
                                 OnNewPointData?.Invoke(this, data);
                             }
                             break;
                         case AnalogyCustomXAxisPlot.DateTimeUnixSecond:
-                            DateTimeOffset timeSecond = DateTimeOffset.FromUnixTimeSeconds(long.Parse(items[0]));
+                            DateTimeOffset timeSecond = DateTimeOffset.FromUnixTimeSeconds(long.Parse(items[0], System.Globalization.CultureInfo.InvariantCulture));
                             for (int i = 1; i < items.Length; i++)
                             {
                                 var str = items[i];
-                                double val = double.Parse(str);
+                                double val = double.Parse(str, System.Globalization.CultureInfo.InvariantCulture);
                                 string series = headers[i];
                                 var data = new AnalogyPlottingPointData(series, val, timeSecond);
                                 OnNewPointData?.Invoke(this, data);
@@ -145,7 +145,7 @@ namespace Analogy.Plotting
                     for (int i = 0; i < items.Length; i++)
                     {
                         var str = items[i];
-                        double val = double.Parse(str);
+                        double val = double.Parse(str, System.Globalization.CultureInfo.InvariantCulture);
                         string series = headers[i];
                         var data = new AnalogyPlottingPointData(series, val, processed);
                         OnNewPointData?.Invoke(this, data);

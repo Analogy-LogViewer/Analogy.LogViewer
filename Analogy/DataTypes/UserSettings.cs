@@ -91,7 +91,7 @@ namespace Analogy.DataTypes
         public TimeOffsetType TimeOffsetType { get; set; }
 
         /// <summary>
-        /// delay in seconds
+        /// Gets or sets delay in seconds.
         /// </summary>
         public int FilePoolingDelayInterval { get; set; }
         public bool EnableFilePoolingDelay { get; set; }

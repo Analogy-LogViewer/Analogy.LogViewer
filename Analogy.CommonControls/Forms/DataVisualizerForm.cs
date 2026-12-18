@@ -11,7 +11,7 @@ namespace Analogy.CommonControls.Forms
 {
     public partial class DataVisualizerForm : DevExpress.XtraEditors.XtraForm
     {
-        private readonly IUserSettingsManager _settingsManager;
+        private readonly IUserSettingsManager settingsManager;
         private readonly DataVisualizerUC dataVisualizerUC;
 
         public DataVisualizerForm()
@@ -20,15 +20,15 @@ namespace Analogy.CommonControls.Forms
         }
         public DataVisualizerForm(IUserSettingsManager settingsManager, Func<List<IAnalogyLogMessage>> messages, ILogger analogyLogger) : this()
         {
-            _settingsManager = settingsManager;
-            dataVisualizerUC = new DataVisualizerUC(_settingsManager, messages, analogyLogger);
+            this.settingsManager = settingsManager;
+            dataVisualizerUC = new DataVisualizerUC(this.settingsManager, messages, analogyLogger);
             Controls.Add(dataVisualizerUC);
             dataVisualizerUC.Dock = DockStyle.Fill;
         }
 
         private void DataVisualizerUCForm_Load(object sender, EventArgs e)
         {
-            Icon = _settingsManager.GetIcon();
+            Icon = settingsManager.GetIcon();
         }
 
         public void AppendMessage(IAnalogyLogMessage message, string dataSource)

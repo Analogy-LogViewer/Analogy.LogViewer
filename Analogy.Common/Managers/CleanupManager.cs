@@ -9,8 +9,8 @@ namespace Analogy.Common.Managers
 {
     public class CleanupManager
     {
-        private static Lazy<CleanupManager> _instance = new Lazy<CleanupManager>();
-        public static CleanupManager Instance => _instance.Value;
+        private static Lazy<CleanupManager> instance = new Lazy<CleanupManager>();
+        public static CleanupManager Instance => instance.Value;
 
         private List<string> FoldersToClean { get; set; }
 

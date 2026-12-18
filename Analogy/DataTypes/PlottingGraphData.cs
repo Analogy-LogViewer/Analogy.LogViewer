@@ -12,7 +12,7 @@ namespace Analogy.DataTypes
         private List<AnalogyPlottingPointData> rawData;
         private ReaderWriterLockSlim sync;
         private float RefreshIntervalSeconds { get; set; }
-        private Timer RefreshDataTimer;
+        private Timer refreshDataTimer;
         private int lastRawDataIndex;
         public PlottingGraphData(float refreshIntervalSeconds, int dataWindow)
         {
@@ -21,9 +21,9 @@ namespace Analogy.DataTypes
             sync = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
             ViewportData = new ObservableCollection<AnalogyPlottingPointData>();
             rawData = new List<AnalogyPlottingPointData>();
-            RefreshDataTimer = new Timer();
-            RefreshDataTimer.Interval = (int)(RefreshIntervalSeconds * 1000);
-            RefreshDataTimer.Tick += RefreshDataTimerTick;
+            refreshDataTimer = new Timer();
+            refreshDataTimer.Interval = (int)(RefreshIntervalSeconds * 1000);
+            refreshDataTimer.Tick += RefreshDataTimerTick;
         }
 
         private void RefreshDataTimerTick(object sender, EventArgs e)
@@ -71,7 +71,7 @@ namespace Analogy.DataTypes
                 sync.ExitWriteLock();
             }
         }
-        public void SetIntervalValue(float seconds) => RefreshDataTimer.Interval = (int)(seconds * 1000);
+        public void SetIntervalValue(float seconds) => refreshDataTimer.Interval = (int)(seconds * 1000);
         public void Clear()
         {
             try
@@ -88,7 +88,7 @@ namespace Analogy.DataTypes
 
         public void Start()
         {
-            RefreshDataTimer.Enabled = true;
+            refreshDataTimer.Enabled = true;
         }
 
         public void SetWindowValue(int windowValue)

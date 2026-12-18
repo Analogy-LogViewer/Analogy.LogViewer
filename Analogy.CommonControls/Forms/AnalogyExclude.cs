@@ -37,7 +37,7 @@ namespace Analogy.CommonControls.Forms
         public AnalogyExclude(List<string> items, List<string> excludeMostCommon, Icon icon) : this()
         {
             Icon = icon;
-            var group = items.GroupBy(i => i).OrderByDescending(i => i.Count());
+            var group = items.GroupBy(i => i, StringComparer.Ordinal).OrderByDescending(i => i.Count());
             foreach (IGrouping<string, string> grouping in group)
             {
                 bool checkedItem = excludeMostCommon.Contains(grouping.Key);

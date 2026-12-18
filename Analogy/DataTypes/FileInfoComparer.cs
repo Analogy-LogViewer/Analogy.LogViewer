@@ -22,7 +22,7 @@ namespace Analogy.DataTypes
 
         public int GetHashCode(FileInfo obj)
         {
-            return obj.Name.GetHashCode();
+            return StringComparer.Ordinal.GetHashCode(obj.Name);
         }
     }
 }

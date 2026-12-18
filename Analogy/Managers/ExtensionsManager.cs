@@ -36,21 +36,21 @@ namespace Analogy
         public int GetIndexForExtension(IAnalogyExtension extension)
             => extensionsDataColumns.Single(e => e.Item1 == extension).Item3;
 
-        public void RegisterExtension(IAnalogyExtension extension)
+        public void RegisterExtension(IAnalogyExtension analogyExtension)
         {
-            if (extension == null)
+            if (analogyExtension == null)
             {
                 return;
             }
 
-            registeredExtensions.Add(extension);
-            if (extension is IAnalogyExtensionInPlace inPlaceExtension)
+            registeredExtensions.Add(analogyExtension);
+            if (analogyExtension is IAnalogyExtensionInPlace inPlaceExtension)
             {
                 var columns = inPlaceExtension.GetColumnsInfo();
                 foreach (AnalogyColumnInfo column in columns)
                 {
                     extensionsDataColumns.Add(
-                        new Tuple<IAnalogyExtension, AnalogyColumnInfo, int>(extension, column, ColumnIndexes));
+                        new Tuple<IAnalogyExtension, AnalogyColumnInfo, int>(analogyExtension, column, ColumnIndexes));
                     ColumnIndexes++;
                 }
             }

@@ -10,8 +10,8 @@ namespace Analogy.DataTypes
         public static readonly int SizeOf = Marshal.SizeOf(typeof(LASTINPUTINFO));
 
         [MarshalAs(UnmanagedType.U4)]
-        public uint cbSize;
+        public uint CbSize;
         [MarshalAs(UnmanagedType.U4)]
-        public uint dwTime;
+        public uint DwTime;
     }
 }

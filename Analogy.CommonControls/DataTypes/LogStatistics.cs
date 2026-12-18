@@ -10,8 +10,8 @@ namespace Analogy.CommonControls.DataTypes
     {
         private Func<List<IAnalogyLogMessage>> MessagesSource { get; set; }
         private List<IAnalogyLogMessage> Messages => MessagesSource();
-        private List<string> Sources => Messages.Select(m => m.Source).Distinct().ToList();
-        private List<string> Modules => Messages.Select(m => m.Module).Distinct().ToList();
+        private List<string> Sources => Messages.Select(m => m.Source).Distinct(StringComparer.Ordinal).ToList();
+        private List<string> Modules => Messages.Select(m => m.Module).Distinct(StringComparer.Ordinal).ToList();
         public List<string> Texts { get; set; } = new List<string>();
         public LogStatistics(List<IAnalogyLogMessage> messages)
         {
@@ -79,11 +79,11 @@ namespace Analogy.CommonControls.DataTypes
         private int CountSourceMessages(string source, AnalogyLogLevel level) => Messages.Count(m => m.Level == level && source.Equals(m.Source));
 
         /// <summary>
-        /// Case insensitive contains(string)
+        /// Case insensitive contains(string).
         /// </summary>
-        /// <param name="source">the original string</param>
-        /// <param name="toCheck">the string</param>
-        /// <param name="comp">string comparison</param>
+        /// <param name="source">the original string.</param>
+        /// <param name="toCheck">the string.</param>
+        /// <param name="comp">string comparison.</param>
         /// <returns></returns>
         private bool Contains(string source, string toCheck, StringComparison comp)
         {

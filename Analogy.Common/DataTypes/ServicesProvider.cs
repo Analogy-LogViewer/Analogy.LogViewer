@@ -7,17 +7,17 @@ namespace Analogy.DataTypes;
 public class ServicesProvider
 {
     private IServiceProvider ServiceProvider { get; set; }
-    private static Lazy<ServicesProvider> _instance = new Lazy<ServicesProvider>(() => new ServicesProvider());
-    public static ServicesProvider Instance => _instance.Value;
+    private static Lazy<ServicesProvider> instance = new Lazy<ServicesProvider>(() => new ServicesProvider());
+    public static ServicesProvider Instance => instance.Value;
     private IServiceCollection ServiceCollection { get; set; }
     private ILoggerFactory LoggerFactory { get; set; }
 
-    private ILogger? _generic;
+    private ILogger? generic;
 
-    public ILogger? GenericLogger => _generic ??= CreateLogger("Generic");
+    public ILogger? GenericLogger => generic ??= CreateLogger("Generic");
 
     /// <summary>
-    /// The Root URL at the server (example: https://dev2.medicvod.com/MedicastUnitsConfig/OrpheusCAST-Lior)
+    /// Gets or sets the Root URL at the server (example: https://dev2.medicvod.com/MedicastUnitsConfig/OrpheusCAST-Lior).
     /// </summary>
     public string RemoteBase { get; set; }
 

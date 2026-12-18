@@ -37,33 +37,33 @@ namespace Analogy.CommonControls.Managers
     {
         //public List<string> CurrentColumns { get; set; }
         private static ManualResetEvent columnAdderSync = new ManualResetEvent(false);
-        public ReaderWriterLockSlim columnsLockSlim = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
+        public ReaderWriterLockSlim ColumnsLockSlim = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
         private readonly UserControl owner;
         public event EventHandler<AnalogyClearedHistoryEventArgs> OnHistoryCleared;
         public event EventHandler<AnalogyPagingChanged> OnPageChanged;
-        public ReaderWriterLockSlim lockSlim = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
+        public ReaderWriterLockSlim LockSlim = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
+        private static int totalMissedMessages;
+        private readonly List<IAnalogyLogMessage> allMessages;
         private IUserSettingsManager Settings { get; set; }
         private List<DataTable> pages;
-        private readonly List<IAnalogyLogMessage> allMessages;
         private readonly int pageSize;
         private int currentPageStartRowIndex;
         public int CurrentPageNumber { get; set; }
 
         private DataTable currentTable;
-        private static int _totalMissedMessages;
+
+        public static int TotalMissedMessages => totalMissedMessages;
 
         public int TotalPages
         {
             get
             {
-                lockSlim.EnterReadLock();
+                LockSlim.EnterReadLock();
                 var count = pages.Count;
-                lockSlim.ExitReadLock();
+                LockSlim.ExitReadLock();
                 return count;
             }
         }
-
-        public static int TotalMissedMessages => _totalMissedMessages;
 
         public PagingManager(UserControl owner, IUserSettingsManager settings)
         {
@@ -93,7 +93,7 @@ namespace Analogy.CommonControls.Managers
 
         public void ClearLogs()
         {
-            lockSlim.EnterWriteLock();
+            LockSlim.EnterWriteLock();
             var oldMessages = allMessages.ToList();
             try
             {
@@ -106,7 +106,7 @@ namespace Analogy.CommonControls.Managers
             }
             finally
             {
-                lockSlim.ExitWriteLock();
+                LockSlim.ExitWriteLock();
             }
             OnHistoryCleared?.Invoke(this, new AnalogyClearedHistoryEventArgs(oldMessages));
             AnalogyPageInformation analogyPage = new AnalogyPageInformation(currentTable, 1, currentPageStartRowIndex);
@@ -117,12 +117,12 @@ namespace Analogy.CommonControls.Managers
         {
             try
             {
-                lockSlim.EnterWriteLock();
+                LockSlim.EnterWriteLock();
                 allMessages.Add(message);
             }
             finally
             {
-                lockSlim.ExitWriteLock();
+                LockSlim.ExitWriteLock();
             }
             var table = pages.Last();
             if (table.Rows.Count + 1 > pageSize)
@@ -139,14 +139,14 @@ namespace Analogy.CommonControls.Managers
             }
             try
             {
-                lockSlim.EnterWriteLock();
+                LockSlim.EnterWriteLock();
                 DataRow dtr = Utils.CreateRow(table, message, dataSource, Settings.TimeOffsetType, Settings.TimeOffset);
                 table.Rows.Add(dtr);
                 return dtr;
             }
             finally
             {
-                lockSlim.ExitWriteLock();
+                LockSlim.ExitWriteLock();
             }
         }
 
@@ -163,12 +163,12 @@ namespace Analogy.CommonControls.Managers
                 }
                 try
                 {
-                    lockSlim.EnterWriteLock();
+                    LockSlim.EnterWriteLock();
                     allMessages.Add(message);
                 }
                 finally
                 {
-                    lockSlim.ExitWriteLock();
+                    LockSlim.ExitWriteLock();
                 }
                 if (countInsideTable + 1 > pageSize)
                 {
@@ -190,14 +190,14 @@ namespace Analogy.CommonControls.Managers
                 countInsideTable++;
                 try
                 {
-                    lockSlim.EnterWriteLock();
+                    LockSlim.EnterWriteLock();
                     DataRow dtr = Utils.CreateRow(table, message, dataSource, Settings.TimeOffsetType, Settings.TimeOffset);
                     table.Rows.Add(dtr);
                     rows.Add((dtr, message));
                 }
                 finally
                 {
-                    lockSlim.ExitWriteLock();
+                    LockSlim.ExitWriteLock();
                 }
             }
             return rows;
@@ -215,7 +215,7 @@ namespace Analogy.CommonControls.Managers
                         {
                             try
                             {
-                                columnsLockSlim.EnterWriteLock();
+                                ColumnsLockSlim.EnterWriteLock();
                                 if (!table.Columns.Contains(info.Key))
                                 {
                                     DataColumn dt = new DataColumn(info.Key);
@@ -225,7 +225,7 @@ namespace Analogy.CommonControls.Managers
                             }
                             finally
                             {
-                                columnsLockSlim.ExitWriteLock();
+                                ColumnsLockSlim.ExitWriteLock();
                             }
                         }
                         else
@@ -234,10 +234,10 @@ namespace Analogy.CommonControls.Managers
                             {
                                 try
                                 {
-                                    columnsLockSlim.EnterWriteLock();
+                                    ColumnsLockSlim.EnterWriteLock();
                                     if (!table.Columns.Contains(info.Key))
                                     {
-                                        columnsLockSlim.EnterWriteLock();
+                                        ColumnsLockSlim.EnterWriteLock();
                                         if (!table.Columns.Contains(info.Key))
                                         {
                                             table.Columns.Add(info.Key);
@@ -247,7 +247,7 @@ namespace Analogy.CommonControls.Managers
                                 }
                                 finally
                                 {
-                                    columnsLockSlim.ExitWriteLock();
+                                    ColumnsLockSlim.ExitWriteLock();
                                 }
                             }));
                             columnAdderSync.WaitOne();
@@ -260,7 +260,7 @@ namespace Analogy.CommonControls.Managers
 
         public AnalogyPageInformation NextPage()
         {
-            lockSlim.EnterReadLock();
+            LockSlim.EnterReadLock();
 
             if (pages.Last() != currentTable)
             {
@@ -268,37 +268,37 @@ namespace Analogy.CommonControls.Managers
                 currentTable = pages[CurrentPageNumber - 1];
                 currentPageStartRowIndex = pages.IndexOf(currentTable) * pageSize;
             }
-            lockSlim.ExitReadLock();
+            LockSlim.ExitReadLock();
             return new AnalogyPageInformation(currentTable, CurrentPageNumber, currentPageStartRowIndex);
         }
 
         public AnalogyPageInformation PrevPage()
         {
-            lockSlim.EnterReadLock();
+            LockSlim.EnterReadLock();
             if (pages.First() != currentTable)
             {
                 CurrentPageNumber--;
                 currentTable = pages[CurrentPageNumber - 1];
                 currentPageStartRowIndex = pages.IndexOf(currentTable) * pageSize;
             }
-            lockSlim.ExitReadLock();
+            LockSlim.ExitReadLock();
             return new AnalogyPageInformation(currentTable, CurrentPageNumber, currentPageStartRowIndex);
         }
 
         public DataTable FirstPage()
         {
-            lockSlim.EnterReadLock();
+            LockSlim.EnterReadLock();
             currentTable = pages.First();
             CurrentPageNumber = 1;
-            lockSlim.ExitReadLock();
+            LockSlim.ExitReadLock();
             return currentTable;
         }
         public DataTable LastPage()
         {
-            lockSlim.EnterReadLock();
+            LockSlim.EnterReadLock();
             currentTable = pages.Last();
             CurrentPageNumber = pages.Count;
-            lockSlim.ExitReadLock();
+            LockSlim.ExitReadLock();
             return currentTable;
         }
 
@@ -306,45 +306,45 @@ namespace Analogy.CommonControls.Managers
         {
             try
             {
-                lockSlim.EnterReadLock();
+                LockSlim.EnterReadLock();
                 var items = allMessages.ToList();
                 return items;
             }
             finally
             {
-                lockSlim.ExitReadLock();
+                LockSlim.ExitReadLock();
             }
         }
 
         public DataTable CurrentPage()
         {
-            lockSlim.EnterReadLock();
+            LockSlim.EnterReadLock();
             var table = currentTable;
-            lockSlim.ExitReadLock();
+            LockSlim.ExitReadLock();
             return table;
         }
 
         public bool IsCurrentPageInView(DataTable currentView)
         {
-            lockSlim.EnterReadLock();
+            LockSlim.EnterReadLock();
             var current = currentTable == currentView;
-            lockSlim.ExitReadLock();
+            LockSlim.ExitReadLock();
             return current;
         }
 
         public void IncrementTotalMissedMessages()
         {
-            Interlocked.Increment(ref _totalMissedMessages);
+            Interlocked.Increment(ref totalMissedMessages);
         }
 
         public void UpdateOffsets()
         {
-            lockSlim.EnterWriteLock();
+            LockSlim.EnterWriteLock();
             foreach (DataTable dataTable in pages)
             {
                 Utils.ChangeOffset(dataTable, Settings);
             }
-            lockSlim.ExitWriteLock();
+            LockSlim.ExitWriteLock();
         }
     }
 }
