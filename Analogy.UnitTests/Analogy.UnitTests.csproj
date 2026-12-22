@@ -6,7 +6,7 @@
 		<TestProjectType>UnitTest</TestProjectType>
 		<AssemblyTitle>Analogy.UnitTests</AssemblyTitle>
 		<Product>Analogy.UnitTests</Product>
-		<Copyright>Copyright © 2019 -2025</Copyright>
+		<Copyright>Copyright © 2019 -2026</Copyright>
 		<Platforms>AnyCPU;x86;x64</Platforms>
 	</PropertyGroup>
 	<Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />

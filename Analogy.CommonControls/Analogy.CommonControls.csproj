@@ -56,326 +56,326 @@
 
 	</ItemGroup>
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net11.0-windows' or '$(TargetFramework)' == 'net10.0-windows'">
-		<Reference Include="DevExpress.BonusSkins.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.BonusSkins.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.BonusSkins.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.BonusSkins.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Charts.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.Charts.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Charts.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.Charts.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Data.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.Data.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Data.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.Data.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Data.Desktop.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.Data.Desktop.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Data.Desktop.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.Data.Desktop.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Dialogs.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.Dialogs.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Dialogs.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.Dialogs.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.DataVisualization.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.DataVisualization.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.DataVisualization.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.DataVisualization.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Drawing.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.Drawing.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Drawing.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.Drawing.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Images.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.Images.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Images.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.Images.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Mvvm.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.Mvvm.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Mvvm.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.Mvvm.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Mvvm.v26.1.DataModel">
-			<HintPath>..\DevExpress\.net core\DevExpress.Mvvm.v26.1.DataModel.dll</HintPath>
+		<Reference Include="DevExpress.Mvvm.v26.2.DataModel">
+			<HintPath>..\DevExpress\.net core\DevExpress.Mvvm.v26.2.DataModel.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Mvvm.v26.1.ViewModel">
-			<HintPath>..\DevExpress\.net core\DevExpress.Mvvm.v26.1.ViewModel.dll</HintPath>
+		<Reference Include="DevExpress.Mvvm.v26.2.ViewModel">
+			<HintPath>..\DevExpress\.net core\DevExpress.Mvvm.v26.2.ViewModel.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Office.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.Office.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Office.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.Office.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Pdf.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.Pdf.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Pdf.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.Pdf.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Printing.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.Printing.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Printing.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.Printing.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.RichEdit.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.RichEdit.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.RichEdit.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.RichEdit.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Sparkline.v26.1.Core">
-			<HintPath>..\DevExpress\.net core\DevExpress.Sparkline.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Sparkline.v26.2.Core">
+			<HintPath>..\DevExpress\.net core\DevExpress.Sparkline.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Utils.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.Utils.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Utils.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.Utils.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Utils.v26.1.UI">
-			<HintPath>..\DevExpress\.net core\DevExpress.Utils.v26.1.UI.dll</HintPath>
+		<Reference Include="DevExpress.Utils.v26.2.UI">
+			<HintPath>..\DevExpress\.net core\DevExpress.Utils.v26.2.UI.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraBars.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraBars.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraBars.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraBars.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1.Extensions">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.1.Extensions.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2.Extensions">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.2.Extensions.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1.UI">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.1.UI.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2.UI">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.2.UI.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1.Wizard">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.1.Wizard.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2.Wizard">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraCharts.v26.2.Wizard.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraDialogs.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraDialogs.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraDialogs.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraDialogs.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraEditors.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraEditors.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraEditors.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraEditors.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraGrid.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraGrid.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraGrid.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraGrid.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraLayout.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraLayout.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraLayout.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraLayout.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraNavBar.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraNavBar.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraNavBar.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraNavBar.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraPrinting.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraPrinting.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraPrinting.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraPrinting.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraRichEdit.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraRichEdit.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraRichEdit.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraRichEdit.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraTreeList.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraTreeList.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraTreeList.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraTreeList.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraVerticalGrid.v26.1">
-			<HintPath>..\DevExpress\.net core\DevExpress.XtraVerticalGrid.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraVerticalGrid.v26.2">
+			<HintPath>..\DevExpress\.net core\DevExpress.XtraVerticalGrid.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
 	</ItemGroup>
 
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net48' ">
-		<Reference Include="DevExpress.BonusSkins.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.BonusSkins.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.BonusSkins.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.BonusSkins.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Charts.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Charts.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Charts.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Charts.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Data.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Data.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Data.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Data.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Data.Desktop.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Data.Desktop.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Data.Desktop.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Data.Desktop.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Dialogs.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Dialogs.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Dialogs.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Dialogs.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.DataVisualization.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.DataVisualization.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.DataVisualization.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.DataVisualization.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Drawing.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Drawing.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Drawing.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Drawing.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Images.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Images.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Images.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Images.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Mvvm.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Mvvm.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Mvvm.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Mvvm.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Mvvm.v26.1.ViewModel">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Mvvm.v26.1.ViewModel.dll</HintPath>
+		<Reference Include="DevExpress.Mvvm.v26.2.ViewModel">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Mvvm.v26.2.ViewModel.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Office.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Office.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Office.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Office.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Pdf.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Pdf.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Pdf.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Pdf.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Printing.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Printing.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Printing.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Printing.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.RichEdit.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.RichEdit.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.RichEdit.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.RichEdit.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Sparkline.v26.1.Core">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Sparkline.v26.1.Core.dll</HintPath>
+		<Reference Include="DevExpress.Sparkline.v26.2.Core">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Sparkline.v26.2.Core.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Utils.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Utils.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.Utils.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Utils.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.Utils.v26.1.UI">
-			<HintPath>..\DevExpress\.net framework\DevExpress.Utils.v26.1.UI.dll</HintPath>
+		<Reference Include="DevExpress.Utils.v26.2.UI">
+			<HintPath>..\DevExpress\.net framework\DevExpress.Utils.v26.2.UI.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraBars.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraBars.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraBars.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraBars.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1.Extensions">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.1.Extensions.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2.Extensions">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.2.Extensions.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1.UI">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.1.UI.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2.UI">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.2.UI.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1.Web">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.1.Web.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2.Web">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.2.Web.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraCharts.v26.1.Wizard">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.1.Wizard.dll</HintPath>
+		<Reference Include="DevExpress.XtraCharts.v26.2.Wizard">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraCharts.v26.2.Wizard.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraDialogs.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraDialogs.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraDialogs.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraDialogs.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraEditors.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraEditors.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraEditors.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraEditors.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraGrid.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraGrid.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraGrid.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraGrid.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraLayout.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraLayout.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraLayout.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraLayout.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraNavBar.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraNavBar.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraNavBar.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraNavBar.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraPrinting.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraPrinting.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraPrinting.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraPrinting.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraRichEdit.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraRichEdit.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraRichEdit.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraRichEdit.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraTreeList.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraTreeList.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraTreeList.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraTreeList.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
-		<Reference Include="DevExpress.XtraVerticalGrid.v26.1">
-			<HintPath>..\DevExpress\.net framework\DevExpress.XtraVerticalGrid.v26.1.dll</HintPath>
+		<Reference Include="DevExpress.XtraVerticalGrid.v26.2">
+			<HintPath>..\DevExpress\.net framework\DevExpress.XtraVerticalGrid.v26.2.dll</HintPath>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 		</Reference>
