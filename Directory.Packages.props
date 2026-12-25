@@ -31,12 +31,12 @@
     <PackageVersion Include="Analogy.LogViewer.WindowsEventLogs" Version="10.0.2" />
     <PackageVersion Include="Analogy.LogViewer.XMLParser" Version="10.0.2" />
     <PackageVersion Include="LiteDB" Version="5.0.21" />
-    <PackageVersion Include="Markdig" Version="1.6.0" />
-    <PackageVersion Include="MessagePack" Version="4.1.1" />
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.357" />
-    <PackageVersion Include="Meziantou.Polyfill" Version="1.0.176" />
+    <PackageVersion Include="Markdig" Version="1.8.0" />
+    <PackageVersion Include="MessagePack" Version="4.1.2" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.362" />
+    <PackageVersion Include="Meziantou.Polyfill" Version="1.0.177" />
     <PackageVersion Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="5.13.0" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
